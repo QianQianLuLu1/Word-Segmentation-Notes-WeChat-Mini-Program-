@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://chaiciji.local/schemas/word-card.json",
+  "title": "WordCard",
+  "description": "拆词记运行时单词卡（离线，无外部引用）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "word", "phonetic", "pos", "zh", "example", "level", "difficulty", "rarity"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "稳定主键，格式 `${level 小写}:${word}`，例如 cet4:ability",
+      "pattern": "^(cet4|cet6|mixed):[a-zA-Z][a-zA-Z' -]*$"
+    },
+    "word": { "type": "string", "minLength": 1, "maxLength": 48 },
+    "phonetic": { "type": "string", "description": "IPA 音标，含重音符号", "minLength": 1 },
+    "pos": { "type": "string", "description": "词性缩写，如 n. / v. / adj. / prep.", "minLength": 1 },
+    "zh": { "type": "string", "description": "中文释义，多义用「；」分隔", "minLength": 1 },
+    "example": { "type": "string", "description": "英文例句；未匹配到许可允许的开源例句时为空字符串" },
+    "level": { "type": "string", "enum": ["CET4", "CET6", "MIXED"] },
+    "difficulty": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "难度分。构建期按 0.55*词频 + 0.25*级别 + 0.20*词长 计算，再取分位定稀有度"
+    },
+    "rarity": { "type": "string", "enum": ["N", "R", "SR", "SSR"] }
+  },
+  "examples": [
+    {
+      "id": "cet4:ability",
+      "word": "ability",
+      "phonetic": "əˈbɪləti",
+      "pos": "n.",
+      "zh": "能力；才能",
+      "example": "She has the ability to lead the team.",
+      "level": "CET4",
+      "difficulty": 35,
+      "rarity": "N"
+    }
+  ]
+}

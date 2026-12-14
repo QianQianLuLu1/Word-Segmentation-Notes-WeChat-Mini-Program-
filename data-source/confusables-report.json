@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-14T13:42:37.184Z",
+  "threshold": 0.55,
+  "maxPartners": 2,
+  "maxPairs": 1200,
+  "rule": "0.7*spelling + 0.3*phonetic; same POS; zh Jaccard <= 0.34; no morphological/homophone pairs",
+  "totalWords": 6390,
+  "candidates": 2488,
+  "pairs": 1200,
+  "coveredWords": 1623,
+  "samples": [
+    {
+      "id": "c001",
+      "a": "cet4:complement",
+      "b": "cet6:compliment",
+      "pos": "v",
+      "score": 0.91
+    },
+    {
+      "id": "c002",
+      "a": "cet4:preposition",
+      "b": "cet6:proposition",
+      "pos": "n",
+      "score": 0.91
+    },
+    {
+      "id": "c003",
+      "a": "cet6:contention",
+      "b": "cet4:convention",
+      "pos": "n",
+      "score": 0.9
+    },
+    {
+      "id": "c004",
+      "a": "cet6:completion",
+      "b": "cet6:complexion",
+      "pos": "n",
+      "score": 0.9
+    },
+    {
+      "id": "c005",
+      "a": "cet4:emergence",
+      "b": "cet4:emergency",
+      "pos": "n",
+      "score": 0.89
+    },
+    {
+      "id": "c006",
+      "a": "cet4:expensive",
+      "b": "cet4:extensive",
+      "pos": "adj",
+      "score": 0.89
+    },
+    {
+      "id": "c007",
+      "a": "cet4:procession",
+      "b": "cet4:profession",
+      "pos": "n",
+      "score": 0.89
+    },
+    {
+      "id": "c008",
+      "a": "cet4:accessary",
+      "b": "cet6:accessory",
+      "pos": "n",
+      "score": 0.88
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="row">
+    <text class="title">造句（3 选 1 连接词）</text>
+    <text class="muted">{{idx + 1}} / {{queue.length}}</text>
+  </view>
+  <view class="muted">今日 {{today}} / {{limit}} 张{{soft ? '（软上限，可继续）' : ''}}</view>
+
+  <block wx:if="{{item && !done}}">
+    <view class="card">
+      <view class="sentence">{{item.text}}</view>
+      <view class="opt {{judged ? (i === item.answer ? 'opt-correct' : '') : ''}} {{picked === i ? (correct ? 'opt-correct' : 'opt-wrong') : ''}}"
+            wx:for="{{item.options}}" wx:for-item="opt" wx:for-index="i" wx:key="*this" data-idx="{{i}}" bindtap="onPick">
+        <text class="mono">{{i + 1}}</text>
+        <text>{{opt}}</text>
+      </view>
+      <view class="notice {{correct ? 'ok' : 'bad'}}" wx:if="{{judged}}">
+        {{correct ? '正确' : '正确答案：' + item.options[item.answer]}}；{{item.why}}
+      </view>
+      <view class="btn-row" wx:if="{{judged}}">
+        <view class="btn btn-primary" bindtap="onNext">下一题</view>
+      </view>
+    </view>
+    <view class="muted">题库为应用原创（{{bankSize}} 题）；通过线 85%，造句近 5 次正确率需 ≥70%。</view>
+  </block>
+
+  <view class="card" wx:if="{{done}}">
+    <view class="title">本组完成</view>
+    <view class="muted">正确 {{score}} / {{queue.length}}</view>
+    <view class="wrong" wx:for="{{wrongList}}" wx:key="id">
+      <text>你选 {{item.your}}</text>
+      <text class="muted">正确 {{item.correct}}</text>
+    </view>
+    <view class="btn-row">
+      <view class="btn btn-primary" bindtap="onRestart">再来一组</view>
+      <view class="btn btn-ghost" bindtap="onBack">返回</view>
+    </view>
+  </view>
+</view>

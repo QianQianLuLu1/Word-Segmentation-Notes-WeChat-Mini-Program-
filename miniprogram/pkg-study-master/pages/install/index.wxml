@@ -1,0 +1,23 @@
+<view class="page">
+  <text class="title">精通模式</text>
+  <view class="muted">听写 / 造句 / 辨析已可用，三项达标后标记精通。</view>
+
+  <view class="card">
+    <view class="row"><text class="muted">通过线</text><text>{{passLine}}</text></view>
+    <view class="row"><text class="muted">SRS</text><text>{{srs}}</text></view>
+    <view class="row"><text class="muted">每日上限</text><text>{{daily}} 张</text></view>
+    <view class="notice">精通判定：听写 ≥80% 且 辨析 ≥70% 且 造句 ≥70%（A2）。</view>
+  </view>
+
+  <view class="card" wx:for="{{items}}" wx:key="name" bindtap="onOpen" data-url="{{item.url}}">
+    <view class="row">
+      <text class="word">{{item.name}}</text>
+      <text class="muted">进入 ›</text>
+    </view>
+    <view class="muted">{{item.desc}}</view>
+  </view>
+
+  <view class="btn-row">
+    <view class="btn btn-ghost" bindtap="onBack">返回</view>
+  </view>
+</view>

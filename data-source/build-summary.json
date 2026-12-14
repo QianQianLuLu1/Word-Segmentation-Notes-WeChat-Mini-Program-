@@ -1,0 +1,127 @@
+{
+  "total": 6661,
+  "cet4": 4543,
+  "cet6": 2118,
+  "dist": {
+    "N": 1999,
+    "R": 2331,
+    "SR": 1799,
+    "SSR": 532
+  },
+  "missing": {
+    "example": 206,
+    "phonetic": 0,
+    "pos": 3,
+    "freq": 26,
+    "ecdict": 0
+  },
+  "dropped": {
+    "noPhonetic": [
+      "reservior"
+    ]
+  },
+  "shards": [
+    {
+      "name": "cet4-a-c",
+      "level": "CET4",
+      "pkg": "pkg-data-cet4-a-c",
+      "words": 1120,
+      "bytes": 133309,
+      "rarity": {
+        "N": 493,
+        "R": 562,
+        "SR": 65,
+        "SSR": 0
+      }
+    },
+    {
+      "name": "cet4-d-l",
+      "level": "CET4",
+      "pkg": "pkg-data-cet4-d-l",
+      "words": 1570,
+      "bytes": 184349,
+      "rarity": {
+        "N": 703,
+        "R": 793,
+        "SR": 74,
+        "SSR": 0
+      }
+    },
+    {
+      "name": "cet4-m-r",
+      "level": "CET4",
+      "pkg": "pkg-data-cet4-m-r",
+      "words": 1132,
+      "bytes": 134547,
+      "rarity": {
+        "N": 482,
+        "R": 600,
+        "SR": 50,
+        "SSR": 0
+      }
+    },
+    {
+      "name": "cet4-s-z",
+      "level": "CET4",
+      "pkg": "pkg-data-cet4-s-z",
+      "words": 721,
+      "bytes": 85690,
+      "rarity": {
+        "N": 321,
+        "R": 376,
+        "SR": 24,
+        "SSR": 0
+      }
+    },
+    {
+      "name": "cet6-a-f",
+      "level": "CET6",
+      "pkg": "pkg-data-cet6-a-f",
+      "words": 732,
+      "bytes": 91665,
+      "rarity": {
+        "N": 0,
+        "R": 0,
+        "SR": 519,
+        "SSR": 213
+      }
+    },
+    {
+      "name": "cet6-g-p",
+      "level": "CET6",
+      "pkg": "pkg-data-cet6-g-p",
+      "words": 711,
+      "bytes": 86639,
+      "rarity": {
+        "N": 0,
+        "R": 0,
+        "SR": 522,
+        "SSR": 189
+      }
+    },
+    {
+      "name": "cet6-q-z",
+      "level": "CET6",
+      "pkg": "pkg-data-cet6-q-z",
+      "words": 675,
+      "bytes": 82480,
+      "rarity": {
+        "N": 0,
+        "R": 0,
+        "SR": 545,
+        "SSR": 130
+      }
+    }
+  ],
+  "seed": {
+    "count": 300,
+    "bytes": 33880,
+    "rarity": {
+      "N": 271,
+      "R": 20,
+      "SR": 9,
+      "SSR": 0
+    }
+  },
+  "indexBytes": 69834
+}

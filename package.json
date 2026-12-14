@@ -1,0 +1,20 @@
+{
+  "name": "chaiciji-miniprogram",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "拆词记 · 微信小程序版脚手架（完全离线，Canvas 2D 演出）",
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "typecheck": "tsc -p tsconfig.typecheck.json",
+    "test": "node tests/gacha.test.mjs && node tests/timeline.test.mjs && node tests/study.test.mjs && node tests/data.test.mjs && node tests/practice.test.mjs && node tests/dictation.test.mjs && node tests/audio.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/seed.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/resources.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/engine.smoke.mjs",
+    "check:size": "node tools/check-size.mjs",
+    "check:syntax": "node tools/check-syntax.mjs",
+    "check:project": "node tools/check-project.mjs",
+    "verify": "npm run build:data && npm run typecheck && npm run check:syntax && npm run check:project && npm test && npm run check:size"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "4.0.7",
+    "typescript": "5.6.3"
+  }
+}

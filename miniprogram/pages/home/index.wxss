@@ -1,0 +1,64 @@
+.hero {
+  padding: 18px 4px 10px;
+}
+
+.hero-title {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero-sub {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.hero-tags {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.hero-tag {
+  font-size: 11px;
+  color: var(--color-primary);
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mono {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-fg);
+}

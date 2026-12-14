@@ -1,0 +1,6 @@
+<view class="page">
+  <text class="title">{{title}}</text>
+  <view class="muted">{{desc}}</view>
+  <view class="notice">音频仅用于单词发音，不含例句朗读。播放失败时页面会明确提示。</view>
+  <view class="btn-row"><view class="btn btn-ghost" bindtap="onBack">返回</view></view>
+</view>

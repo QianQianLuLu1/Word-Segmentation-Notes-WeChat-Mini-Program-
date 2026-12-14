@@ -1,0 +1,210 @@
+import { cardById, indexPool } from '../../../services/data';
+import { getProgressMap, getProgress, saveProgress, markStudiedToday, bumpDaily, dailyCount, flushAll, loadMeta } from '../../../services/storage';
+import { DAILY_LIMIT, SOFT_LIMIT } from '../../../services/study';
+import { createProgress } from '../../../models/progress';
+import { recordFollow } from '../../../services/study';
+import { pickQueue } from '../../../services/session';
+import { hasAudio, playWord } from '../../../services/audio';
+import type { WordCard } from '../../../models/word';
+
+const NEED = 8;
+
+Page({
+  data: {
+    card: null as WordCard | null,
+    queue: [] as string[],
+    idx: 0,
+    loading: true,
+    error: '',
+    recording: false,
+    recPath: '',
+    playing: false,
+    judged: false,
+    likeIt: false,
+    feedback: '',
+    score: 0,
+    done: false,
+    hasAudio: false,
+    permDenied: false,
+    today: 0,
+    limit: DAILY_LIMIT.pro,
+    soft: false,
+    softNote: SOFT_LIMIT.note,
+  },
+
+  recorder: null as any,
+  player: null as any,
+
+  onLoad(this: any) {
+    this.player = wx.createInnerAudioContext();
+    this.player.onEnded(() => this.setData({ playing: false }));
+    this.recorder = wx.getRecorderManager();
+    this.recorder.onStop((res: any) => {
+      this.setData({ recording: false, recPath: res.tempFilePath, judged: false });
+    });
+    this.recorder.onError(() => {
+      this.setData({ recording: false });
+      wx.showToast({ title: '录音失败，请检查麦克风', icon: 'none' });
+    });
+    const queue = pickQueue('pro', NEED, Date.now(), getProgressMap(), indexPool());
+    const today = dailyCount('pro');
+    this.setData({ queue, today });
+    if (today >= DAILY_LIMIT.pro) {
+      wx.showModal({
+        title: '已达今日上限',
+        content: SOFT_LIMIT.note,
+        confirmText: '继续',
+        cancelText: '返回',
+        success: (res: any) => {
+          if (res.confirm) this.setData({ soft: true });
+          else wx.navigateBack({ delta: 1 });
+        },
+      });
+    }
+    this.loadCurrent();
+  },
+
+  async loadCurrent(this: any) {
+    const id = this.data.queue[this.data.idx];
+    if (!id) {
+      this.setData({ done: true, loading: false });
+      return;
+    }
+    try {
+      const card = await cardById(id);
+      if (!card) throw new Error('empty');
+      this.setData({
+        card,
+        loading: false,
+        recording: false,
+        recPath: '',
+        judged: false,
+        likeIt: false,
+        feedback: '',
+        hasAudio: hasAudio(card.id),
+      });
+      if (loadMeta().audioEnabled && hasAudio(card.id)) this.playWord();
+    } catch (err) {
+      this.setData({ error: '词库分片加载失败，请重试。', loading: false });
+    }
+  },
+
+  playWord(this: any) {
+    const card = this.data.card;
+    if (!card) return;
+    if (!hasAudio(card.id)) {
+      wx.showToast({ title: '该词暂无离线发音', icon: 'none' });
+      return;
+    }
+    playWord(card.id, (reason: string) => wx.showToast({ title: '播放失败：' + reason, icon: 'none' }));
+  },
+
+  startRecord(this: any) {
+    wx.getSetting({
+      success: (res: any) => {
+        const state = res.authSetting && res.authSetting['scope.record'];
+        if (state === false) {
+          this.guidePermission();
+          return;
+        }
+        if (state === true) {
+          this.doRecord();
+          return;
+        }
+        wx.authorize({
+          scope: 'scope.record',
+          success: () => this.doRecord(),
+          fail: () => this.guidePermission(),
+        });
+      },
+      fail: () => this.guidePermission(),
+    });
+  },
+
+  doRecord(this: any) {
+    if (this.data.recording) {
+      this.recorder.stop();
+      return;
+    }
+    this.setData({ recording: true, recPath: '', judged: false, feedback: '' });
+    this.recorder.start({
+      duration: 15000,
+      format: 'mp3',
+      sampleRate: 22050,
+      numberOfChannels: 1,
+      encodeBitRate: 48000,
+    });
+  },
+
+  guidePermission(this: any) {
+    this.setData({ permDenied: true });
+    wx.showModal({
+      title: '需要麦克风权限',
+      content: '跟读只在本机录音与回放，不上传。请在设置中允许录音后重试。',
+      confirmText: '去设置',
+      cancelText: '先不录',
+      success: (res: any) => {
+        if (!res.confirm) return;
+        wx.openSetting({
+          success: (r: any) => {
+            if (r.authSetting && r.authSetting['scope.record']) {
+              this.setData({ permDenied: false });
+              this.doRecord();
+            }
+          },
+        });
+      },
+    });
+  },
+
+  playRecording(this: any) {
+    if (!this.data.recPath) return;
+    this.player.stop();
+    this.player.src = this.data.recPath;
+    this.player.play();
+    this.setData({ playing: true });
+  },
+
+  onSelf(this: any, e: any) {
+    if (!this.data.card) return;
+    const like = e.currentTarget.dataset.like === '1';
+    const now = Date.now();
+    const card = this.data.card;
+    let p = getProgress(card.id) || createProgress(card.id, now);
+    p = recordFollow(p, like);
+    p.lastAt = now;
+    saveProgress(p);
+    markStudiedToday();
+    bumpDaily('pro');
+    this.setData({
+      judged: true,
+      likeIt: like,
+      feedback: like ? '已记录：像（自评）' : '已记录：不太像（自评）',
+      score: this.data.score + (like ? 1 : 0),
+    });
+  },
+
+  onNext(this: any) {
+    if (this.data.idx + 1 >= this.data.queue.length) {
+      this.setData({ done: true });
+      return;
+    }
+    this.setData({ idx: this.data.idx + 1 });
+    this.loadCurrent();
+  },
+
+  onBack() {
+    flushAll();
+    wx.navigateBack({ delta: 1 });
+  },
+
+  onUnload(this: any) {
+    try {
+      if (this.data.recording) this.recorder.stop();
+      if (this.player) this.player.destroy();
+    } catch (e) {
+      // ignore
+    }
+    flushAll();
+  },
+});

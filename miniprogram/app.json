@@ -1,0 +1,95 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/pack/index",
+    "pages/result/index",
+    "pages/collection/index",
+    "pages/study/index",
+    "pages/dictation/index",
+    "pages/review/index",
+    "pages/settings/index",
+    "pages/resources/index"
+  ],
+  "subpackages": [
+    {
+      "root": "pkg-data-cet4-a-c",
+      "pages": ["pages/install/index"]
+    },
+    {
+      "root": "pkg-data-cet4-d-l",
+      "pages": ["pages/install/index"]
+    },
+    {
+      "root": "pkg-data-cet4-m-r",
+      "pages": ["pages/install/index"]
+    },
+    {
+      "root": "pkg-data-cet4-s-z",
+      "pages": ["pages/install/index"]
+    },
+    {
+      "root": "pkg-data-cet6-a-f",
+      "pages": ["pages/install/index"]
+    },
+    {
+      "root": "pkg-data-cet6-g-p",
+      "pages": ["pages/install/index"]
+    },
+    {
+      "root": "pkg-data-cet6-q-z",
+      "pages": ["pages/install/index"]
+    },
+    {
+      "root": "pkg-study-pro",
+      "pages": ["pages/install/index", "pages/spell/index", "pages/follow/index"]
+    },
+    {
+      "root": "pkg-study-master",
+      "pages": ["pages/install/index", "pages/sentence/index", "pages/confusable/index"]
+    },
+    {
+      "root": "pkg-cards",
+      "pages": ["pages/install/index"]
+    },
+    {
+      "root": "pkg-audio-a",
+      "pages": ["pages/install/index"]
+    },
+    {
+      "root": "pkg-audio-b",
+      "pages": ["pages/install/index"]
+    }
+  ],
+  "preloadRule": {
+    "pages/home/index": {
+      "network": "all",
+      "packages": ["pkg-data-cet4-a-c"]
+    },
+    "pages/collection/index": {
+      "network": "all",
+      "packages": ["pkg-data-cet4-d-l"]
+    }
+  },
+  "window": {
+    "navigationBarTitleText": "拆词记",
+    "navigationBarBackgroundColor": "#EEF2FF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#EEF2FF",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#475569",
+    "selectedColor": "#4F46E5",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页" },
+      { "pagePath": "pages/collection/index", "text": "图鉴" },
+      { "pagePath": "pages/study/index", "text": "学习" },
+      { "pagePath": "pages/settings/index", "text": "设置" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

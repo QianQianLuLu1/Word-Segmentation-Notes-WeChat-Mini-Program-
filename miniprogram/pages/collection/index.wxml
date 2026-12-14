@@ -1,0 +1,79 @@
+<view class="page">
+  <view class="row">
+    <text class="title">图鉴</text>
+    <text class="muted">{{owned}} / {{total}} 已获得</text>
+  </view>
+
+  <view class="notice">
+    词库共 {{total}} 词，按 7 个字母分片存放。点开一个分片才会加载对应分包，未加载的分片不占用运行内存。主包另带 {{seedCount}} 张离线种子卡，首次未联网时也能抽卡与查看图鉴。
+  </view>
+
+  <view class="card">
+    <view class="row" bindtap="onToggleSeed">
+      <view class="col">
+        <text class="word">离线种子卡</text>
+        <text class="muted">{{seedCount}} 张 · 已合并 {{seedMerged}} 张到完整分片</text>
+      </view>
+      <text class="muted">{{seedExpanded ? '收起' : '展开'}}</text>
+    </view>
+    <block wx:if="{{seedExpanded}}">
+      <view class="grid">
+        <view class="grid-item" wx:for="{{seedList}}" wx:for-item="card" wx:key="id" bindtap="onSelectSeed" data-id="{{card.id}}">
+          <view class="row">
+            <text class="word">{{card.word}}</text>
+            <text class="badge badge-{{card.rarity}}">{{card.rarity}}</text>
+          </view>
+          <view class="phonetic">{{card.phonetic}}</view>
+          <view class="zh">{{card.zh}}</view>
+          <view class="muted">mastery {{card.mastery}} · 抽到 {{card.count}} 次</view>
+        </view>
+      </view>
+      <view class="muted" wx:if="{{!seedList.length}}">全部种子卡已由完整分片覆盖，无重复卡。</view>
+    </block>
+  </view>
+
+  <view class="card" wx:for="{{shards}}" wx:key="name">
+    <view class="row" bindtap="onToggle" data-name="{{item.name}}">
+      <view class="col">
+        <text class="word">{{item.level}} · {{item.range}}</text>
+        <text class="muted">{{item.words}} 词 · N {{item.rarity[0]}} / R {{item.rarity[1]}} / SR {{item.rarity[2]}} / SSR {{item.rarity[3]}}</text>
+        <text class="muted">含离线种子 {{item.seed}} 张</text>
+      </view>
+      <text class="muted">{{loading === item.name ? '加载中…' : (expanded === item.name ? '收起' : '展开')}}</text>
+    </view>
+
+    <block wx:if="{{expanded === item.name}}">
+      <view class="notice" wx:if="{{fallbackSeed === item.name}}">离线种子卡 · 该分片完整词库尚未下载，先展示已内置的部分</view>
+      <view class="grid">
+        <view class="grid-item" wx:for="{{list}}" wx:key="id" bindtap="onSelect" data-id="{{item.id}}">
+          <view class="row">
+            <text class="word">{{item.word}}</text>
+            <text class="badge badge-{{item.rarity}}">{{item.rarity}}</text>
+          </view>
+          <view class="phonetic">{{item.phonetic}}</view>
+          <view class="zh">{{item.zh}}</view>
+          <view class="muted">mastery {{item.mastery}} · 抽到 {{item.count}} 次</view>
+        </view>
+      </view>
+      <view class="muted" wx:if="{{!list.length}}">该分片暂无词条。</view>
+    </block>
+  </view>
+
+  <view class="notice" wx:if="{{error}}">{{error}}</view>
+
+  <view class="sheet" wx:if="{{selected}}">
+    <view class="sheet-mask" bindtap="onClose"></view>
+    <view class="sheet-body">
+      <view class="row">
+        <text class="word">{{selected.word}}</text>
+        <text class="badge badge-{{selected.rarity}}">{{selected.rarity}}</text>
+      </view>
+      <view class="phonetic">{{selected.phonetic}}</view>
+      <view class="zh">{{selected.pos}} {{selected.zh}}</view>
+      <view class="muted">{{selected.example || '（该词条暂未匹配到开源例句）'}}</view>
+      <view class="divider"></view>
+      <view class="muted">难度分 {{selected.difficulty}} · {{selected.level}} · 已抽到 {{selected.count}} 次</view>
+      <view class="btn btn-ghost" bindtap="onClose">关闭</view>
+    </view>
+  </view>
+</view>

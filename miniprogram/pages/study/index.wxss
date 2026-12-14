@@ -1,0 +1,47 @@
+.mode {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px 16px;
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 0 rgba(79, 70, 229, 0.08);
+  margin-top: 12px;
+}
+
+.mode-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.mode-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--color-muted);
+  margin-top: 6px;
+}
+
+.practice-word {
+  margin-top: 14px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.practice-zh {
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.link {
+  font-size: 13px;
+  color: var(--color-primary);
+  font-weight: 600;
+  padding: 6px 0 6px 12px;
+}

@@ -1,0 +1,50 @@
+<view class="stage">
+  <canvas
+    id="stage"
+    type="2d"
+    class="canvas"
+    bindtouchstart="onCanvasTouchStart"
+    bindtouchmove="onCanvasTouchMove"
+    bindtouchend="onCanvasTouchEnd"
+    bindtouchcancel="onCanvasTouchEnd"
+  ></canvas>
+
+  <view class="topbar">
+    <view class="back" bindtap="onBack">‹</view>
+    <view class="topbar-title">{{title}}</view>
+    <view class="topbar-count" wx:if="{{mode === 'five'}}">{{revealed}} / {{count}}</view>
+  </view>
+
+  <view class="seed-badge" wx:if="{{seedMode}}">离线种子卡</view>
+
+  <view class="hint {{hint && !fallback ? '' : 'hide'}}">
+    <view class="hint-pill">沿封口线划开</view>
+  </view>
+
+  <view class="progress {{cutting ? '' : 'hide'}}">
+    <view class="progress-bar" style="width: {{progress * 100}}%"></view>
+  </view>
+
+  <!-- 静态兜底：Canvas 不可用时直接展示抽取结果 -->
+  <scroll-view class="fallback" wx:if="{{fallback}}" scroll-y>
+    <view class="fallback-title">抽取结果（静态兜底）</view>
+    <view class="fallback-item" wx:for="{{cards}}" wx:key="id">
+      <view class="row">
+        <text class="word">{{item.word}}</text>
+        <text class="badge badge-{{item.rarity}}">{{item.rarity}}</text>
+      </view>
+      <view class="phonetic">{{item.phonetic}}</view>
+      <view class="zh">{{item.pos}} {{item.zh}}</view>
+      <view class="muted">{{item.example}}</view>
+    </view>
+    <view class="notice">Canvas 2D 初始化失败时会出现此视图，动画能力不可用但抽卡结果与学习进度仍然有效。</view>
+  </scroll-view>
+
+  <view class="actions">
+    <view class="action btn-ghost" bindtap="onOpen" wx:if="{{!fallback}}">直接开</view>
+    <view class="action btn-ghost" bindtap="onSkip" wx:if="{{!fallback}}">跳过</view>
+    <view class="action btn-ghost" bindtap="onAdvance" wx:if="{{mode === 'five' && showNext && !fallback}}">下一张</view>
+    <view class="action btn-primary" bindtap="onNext" wx:if="{{showNext}}">查看释义</view>
+    <view class="action btn-accent" bindtap="onAgain" wx:if="{{showNext}}">再抽一次</view>
+  </view>
+</view>

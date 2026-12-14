@@ -1,0 +1,9 @@
+Page({
+  data: {
+    title: "CET-4 · M–R",
+    desc: "词库分片，含 M–R 开头的 CET-4 单词。由 scripts/build-data.mjs 生成。",
+  },
+  onBack() {
+    wx.navigateBack({ delta: 1 });
+  },
+});

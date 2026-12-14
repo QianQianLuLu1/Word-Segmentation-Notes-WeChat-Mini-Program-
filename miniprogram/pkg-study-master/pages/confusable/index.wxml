@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="row">
+    <text class="title">易混词辨析（2 选 1）</text>
+    <text class="muted">{{idx + 1}} / {{queue.length}}</text>
+  </view>
+  <view class="muted">今日 {{today}} / {{limit}} 张{{soft ? '（软上限，可继续）' : ''}} · 题池 {{total}} 对</view>
+
+  <view class="card" wx:if="{{noPair}}">
+    <view class="title">该词暂无可用的辨析对</view>
+    <view class="notice">按词库相似度规则没有找到合格的 2 选 1 词对，已跳过，不做凑题。</view>
+    <view class="btn-row"><view class="btn btn-ghost" bindtap="onBack">返回</view></view>
+  </view>
+
+  <block wx:if="{{target && !done}}">
+    <view class="card">
+      <view class="hint">根据释义选择正确的单词（释义来自词库原文）</view>
+      <view class="practice-zh">{{target.zh}}</view>
+      <view class="muted">{{target.pos}}{{target.phonetic ? ' · /' + target.phonetic + '/' : ''}}</view>
+      <view
+        class="opt {{judged ? (item === target.word ? 'opt-correct' : '') : ''}}"
+        wx:for="{{options}}"
+        wx:for-item="item"
+        wx:key="*this"
+        data-word="{{item}}"
+        bindtap="onPick"
+      >{{item}}</view>
+      <view class="notice {{judged ? (correct ? 'ok' : 'bad') : ''}}" wx:if="{{feedback}}">{{feedback}}</view>
+      <view class="btn-row" wx:if="{{judged || feedback}}">
+        <view class="btn btn-primary" bindtap="onNext">下一题</view>
+        <view class="btn btn-ghost" bindtap="onBack">退出</view>
+      </view>
+    </view>
+    <view class="muted">辨析近 5 次正确率需 ≥70%（A2）；释义与音标只引用词库，不生成新内容。</view>
+  </block>
+
+  <view class="card" wx:if="{{done && !noPair}}">
+    <view class="title">本组完成</view>
+    <view class="muted">正确 {{score}} / {{queue.length}} · 跳过 {{skipped}}</view>
+    <view class="wrong" wx:for="{{wrongList}}" wx:key="id">
+      <text>{{item.word}}</text>
+      <text class="muted">你选 {{item.your}}</text>
+    </view>
+    <view class="btn-row"><view class="btn btn-ghost" bindtap="onBack">返回</view></view>
+  </view>
+</view>

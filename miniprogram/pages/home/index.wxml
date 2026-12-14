@@ -1,0 +1,73 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">拆词记</view>
+    <view class="hero-sub">拆开一张卡，记住一个词</view>
+    <view class="hero-tags">
+      <text class="hero-tag">完全离线</text>
+      <text class="hero-tag">Canvas 2D</text>
+      <text class="hero-tag">CET-4 / CET-6</text>
+    </view>
+  </view>
+
+  <view class="card stats">
+    <view class="stat">
+      <view class="stat-num">{{total}}</view>
+      <view class="stat-label">累计抽卡</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{learned}}</view>
+      <view class="stat-label">已获得词</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{mastered}}</view>
+      <view class="stat-label">已掌握</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{days}}</view>
+      <view class="stat-label">学习天数</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="section-title">开始拆卡</text>
+      <text class="muted">一包 5 张</text>
+    </view>
+    <view class="btn-row">
+      <view class="btn btn-primary" bindtap="onSingle">单抽</view>
+      <view class="btn btn-accent" bindtap="onFive">五连抽</view>
+    </view>
+    <view class="btn-row">
+      <view class="btn btn-ghost" bindtap="onFive" data-fast="1">五连 · 快速</view>
+      <view class="btn btn-ghost" bindtap="onCollection">打开图鉴</view>
+    </view>
+    <view class="notice">
+      当前内置 {{words}} 词（主包含 {{seedWords}} 张离线种子卡），按 7 个分片懒加载；首次联网下载分包后完全离线可用。
+    </view>
+    <view class="btn-row">
+      <view class="btn btn-ghost" bindtap="onResources">资源自检与诊断</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="section-title">已锁定的规则</text>
+      <text class="muted">方案 A1-A11</text>
+    </view>
+    <view class="row">
+      <text class="muted">稀有度概率</text>
+      <text class="mono">{{rate}}</text>
+    </view>
+    <view class="row">
+      <text class="muted">保底（抽）</text>
+      <text class="mono">{{pity}}</text>
+    </view>
+    <view class="row">
+      <text class="muted">每日上限（入门/进阶/精通）</text>
+      <text class="mono">{{limits}}</text>
+    </view>
+    <view class="btn-row">
+      <view class="btn btn-ghost" bindtap="onStudy">去学习</view>
+    </view>
+  </view>
+</view>

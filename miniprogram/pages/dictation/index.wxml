@@ -1,0 +1,85 @@
+<view class="page">
+  <view class="row">
+    <text class="title">听写</text>
+    <text class="muted">音频覆盖 {{coverage}} / 6661 词</text>
+  </view>
+
+  <view class="empty" wx:if="{{loading}}"><view class="muted">正在加载词条…</view></view>
+
+  <view class="empty" wx:elif="{{loadError}}">
+    <view class="muted">{{loadError}}</view>
+    <view class="btn btn-ghost" bindtap="onBack">返回</view>
+  </view>
+
+  <block wx:elif="{{card}}">
+    <view class="card">
+      <view class="row">
+        <text class="section-title">{{card.level}} · 听写练习</text>
+        <text class="badge badge-{{card.rarity}}">{{card.rarity}}</text>
+      </view>
+
+      <block wx:if="{{hasAudio}}">
+        <view class="muted">点击播放，听到单词后输入拼写。</view>
+        <view class="btn-row">
+          <view class="btn btn-primary" bindtap="onPlay">播放发音</view>
+          <view class="btn btn-ghost" bindtap="onStop">停止</view>
+        </view>
+        <view class="notice" wx:if="{{audioError}}">播放失败：{{audioError}}（可重试；仍失败请确认分包已下载）</view>
+      </block>
+
+      <view class="notice" wx:else>
+        该词不在 1,200 词发音覆盖范围内，听写已禁用。原因：离线音频只覆盖词频前 1,200 词（6,661 词中）。
+      </view>
+
+      <input
+        class="input"
+        value="{{input}}"
+        placeholder="输入你听到的单词"
+        bindinput="onInput"
+        bindconfirm="onSubmit"
+        confirm-type="done"
+        disabled="{{!hasAudio || submitted}}"
+      />
+
+      <view class="btn-row">
+        <view class="btn btn-primary {{(!hasAudio || submitted) ? 'disabled' : ''}}" bindtap="onSubmit">提交判定</view>
+        <view class="btn btn-ghost" bindtap="onReplay" wx:if="{{hasAudio}}">{{submitted ? '再听一次' : '重播'}}</view>
+      </view>
+
+      <view class="notice" wx:if="{{submitted}}">
+        <block wx:if="{{correct}}">正确：{{card.word}}</block>
+        <block wx:else>错误：你输入的是 “{{input}}”，正确答案是 {{card.word}}</block>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="row">
+        <text class="section-title">听写记录</text>
+        <text class="muted">SRS 第 {{step}} / 5 档</text>
+      </view>
+      <view class="muted">近 5 次：{{rateText}}</view>
+      <view class="dots">
+        <view class="dot {{item === 1 ? 'dot-ok' : 'dot-bad'}}" wx:for="{{window}}" wx:key="*this"></view>
+        <view class="dot dot-empty" wx:if="{{!window.length}}"></view>
+      </view>
+      <view class="muted">下次复习：{{dueText}}</view>
+      <view class="notice">A2：听写近 5 次 ≥80% 才算听写达标；精通还需辨析/造句（占位页未实现）。</view>
+      <view class="notice">{{masteryNote}}</view>
+    </view>
+
+    <view class="card">
+      <view class="row">
+        <text class="section-title">词条</text>
+        <text class="muted">{{card.pos}}</text>
+      </view>
+      <view class="practice-word">{{card.word}}</view>
+      <view class="phonetic">{{card.phonetic}}</view>
+      <view class="practice-zh">{{card.zh}}</view>
+      <view class="muted">{{card.example || '（该词条暂未匹配到开源例句）'}}</view>
+      <view class="btn-row">
+        <view class="btn btn-ghost" bindtap="onNext">换一个可听写词</view>
+        <view class="btn btn-ghost" bindtap="onBack">返回</view>
+      </view>
+    </view>
+  </block>
+</view>

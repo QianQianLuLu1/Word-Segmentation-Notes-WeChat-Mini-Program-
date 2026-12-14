@@ -1,0 +1,49 @@
+.filters {
+  white-space: nowrap;
+  margin: 14px 0 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  margin-right: 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--color-muted);
+  background: #ffffff;
+  border: 2px solid var(--color-border);
+}
+
+.chip.active {
+  color: #ffffff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.sheet-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.sheet-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #ffffff;
+  border-radius: 22px 22px 0 0;
+  padding: 20px 18px 34px;
+}
+
+.sheet-body .btn {
+  margin-top: 16px;
+}

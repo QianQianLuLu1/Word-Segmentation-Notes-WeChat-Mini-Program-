@@ -1,0 +1,23 @@
+# 依赖与构建产物
+node_modules/
+.build/
+.tts-voice/
+.venv/
+*.log
+
+# 打包产物（zip / bundle 不入库）
+*.zip
+*.bundle
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 完整词库源与生成的分片不入库（体积大、含第三方释义版权）
+data/cet4.source.json
+data/cet6.source.json
+miniprogram/data/shards/
+
+# ECDICT 完整 CSV 66MB（实际路径）：用 scripts/fetch-sources.sh 重新下载；
+# 仅提交抽取后的 data-source/ecdict/ecdict-cet.csv
+data-source/ecdict/ecdict.csv

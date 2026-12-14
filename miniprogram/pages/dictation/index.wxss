@@ -1,0 +1,28 @@
+.dots {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e2e8f0;
+}
+
+.dot-ok {
+  background: #16a34a;
+}
+
+.dot-bad {
+  background: #dc2626;
+}
+
+.dot-empty {
+  background: #e2e8f0;
+}
+
+.disabled {
+  opacity: 0.45;
+}

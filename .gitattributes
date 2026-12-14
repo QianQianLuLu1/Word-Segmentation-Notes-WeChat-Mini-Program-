@@ -1,0 +1,5 @@
+# 文本统一 LF；二进制资源不参与行尾转换
+* text=auto eol=lf
+
+*.mp3 binary
+*.onnx binary

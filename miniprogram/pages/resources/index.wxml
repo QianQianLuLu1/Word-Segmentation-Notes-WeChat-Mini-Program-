@@ -1,0 +1,74 @@
+<view class="page">
+  <view class="row">
+    <text class="title">资源自检</text>
+    <text class="muted">{{summary.ready}} / {{summary.total}} 已就绪</text>
+  </view>
+
+  <view class="notice">
+    首次需联网下载 7 个数据分片与 2 个音频分包，下载完成后完全离线可用。本页不调用 wx.request 等网络 API，下载由微信分包异步化机制完成；主包内置 {{seedCount}} 张种子卡，未下载时也能抽卡与学习。
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="section-title">离线包状态</text>
+      <text class="muted">{{summary.percent}}%</text>
+    </view>
+    <view class="bar"><view class="bar-fill" style="width: {{summary.percent}}%"></view></view>
+    <view class="muted">未下载 {{summary.idle}} · 下载中 {{summary.loading}} · 已就绪 {{summary.ready}} · 失败 {{summary.failed}}</view>
+    <view class="btn-row">
+      <view class="btn btn-primary {{checkingAll ? 'disabled' : ''}}" bindtap="onCheckAll">{{checkingAll ? '正在逐项下载…' : '全部下载'}}</view>
+    </view>
+  </view>
+
+  <view class="card" wx:for="{{items}}" wx:for-item="item" wx:key="key">
+    <view class="row">
+      <view class="col">
+        <text class="word">{{item.name}}</text>
+        <text class="muted">{{item.meta}} · {{item.kind === 'data' ? '数据分片' : '音频分包'}}</text>
+      </view>
+      <text class="state state-{{item.state}}">{{item.label}}</text>
+    </view>
+    <view class="bar" wx:if="{{item.state === 'loading'}}">
+      <view class="bar-fill" style="width: {{item.progress}}%"></view>
+    </view>
+    <view class="muted" wx:if="{{item.state === 'loading'}}">下载进度 {{item.progress}}%（按耗时估算，非真实字节进度）</view>
+    <view class="notice" wx:if="{{item.error}}">{{item.error}}</view>
+    <view class="btn-row">
+      <view class="btn btn-ghost {{item.state === 'loading' || item.state === 'ready' ? 'disabled' : ''}}" bindtap="onCheck" data-key="{{item.key}}">{{item.action}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="section-title">诊断信息</text>
+      <text class="muted">仅本机生成</text>
+    </view>
+    <view class="row" wx:for="{{deviceRows}}" wx:key="label">
+      <text class="muted">{{item.label}}</text>
+      <text class="mono">{{item.value}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="row" wx:for="{{coverageRows}}" wx:key="label">
+      <text class="muted">{{item.label}}</text>
+      <text class="mono">{{item.value}}</text>
+    </view>
+    <view class="row">
+      <text class="muted">存储占用</text>
+      <text class="mono">{{storageText}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="section-title">Canvas 帧率自测</text>
+      <text class="muted">3 秒</text>
+    </view>
+    <canvas type="2d" id="fpsCanvas" class="fps-canvas"></canvas>
+    <view class="muted">仅在页面可见时运行；离开页面会自动停止。</view>
+    <view class="notice">{{fpsText}}</view>
+    <view class="btn-row">
+      <view class="btn btn-primary {{fpsRunning ? 'disabled' : ''}}" bindtap="onStartFps">{{fpsRunning ? '测量中…' : '开始 3 秒自测'}}</view>
+      <view class="btn btn-ghost" bindtap="onCopy">复制诊断报告</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,15 @@
+<view class="page">
+  <text class="title">卡面资源包（占位）</text>
+  <view class="muted">体积预算 {{budget}}，低于单分包 2MB 上限。</view>
+
+  <view class="card">
+    <view class="row" wx:for="{{items}}" wx:key="*this">
+      <text class="muted">{{item}}</text>
+    </view>
+    <view class="notice">{{note}}</view>
+  </view>
+
+  <view class="btn-row">
+    <view class="btn btn-ghost" bindtap="onBack">返回</view>
+  </view>
+</view>

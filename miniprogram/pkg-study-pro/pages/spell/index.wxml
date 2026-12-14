@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="row">
+    <text class="title">{{mode === 'master' ? '全空白拼写' : '拼写测试（首字母提示）'}}</text>
+    <text class="muted">{{idx + 1}} / {{queue.length}}</text>
+  </view>
+  <view class="muted">今日 {{today}} / {{limit}} 张{{soft ? '（软上限，可继续）' : ''}}</view>
+
+  <block wx:if="{{card && !done}}">
+    <view class="card">
+      <view class="row">
+        <text class="phonetic">{{card.phonetic}}</text>
+        <text class="muted">{{card.pos}}</text>
+      </view>
+      <view class="practice-zh">{{card.zh}}</view>
+      <view class="muted" wx:if="{{card.example}}">{{card.example}}</view>
+      <view class="hint" wx:if="{{hint}}">提示：{{mock}}（{{card.word.length}} 个字母）</view>
+      <view class="hint" wx:else>全空白：不提供首字母</view>
+      <input
+        class="input"
+        placeholder="输入单词"
+        value="{{input}}"
+        disabled="{{judged}}"
+        bindinput="onInput"
+        bindconfirm="onSubmit"
+        confirm-type="done"
+      />
+      <view class="notice {{judged ? (correct ? 'ok' : 'bad') : ''}}" wx:if="{{judged}}">{{feedback}}</view>
+      <view class="btn-row">
+        <view class="btn btn-primary {{judged || !input ? 'disabled' : ''}}" bindtap="onSubmit">检查</view>
+        <view class="btn btn-ghost" wx:if="{{judged}}" bindtap="onNext">下一题</view>
+        <view class="btn btn-ghost" bindtap="onBack">退出</view>
+      </view>
+    </view>
+    <view class="muted">A1：进阶通过线 75%，精通 85%；答对推进 SRS，答错 10 分钟后再来。</view>
+  </block>
+
+  <view class="card" wx:if="{{done}}">
+    <view class="title">本组完成</view>
+    <view class="muted">正确 {{score}} / {{queue.length}}</view>
+    <view class="wrong" wx:for="{{wrongList}}" wx:key="id">
+      <text>{{item.word}}</text>
+      <text class="muted">你输入：{{item.your}}</text>
+    </view>
+    <view class="notice" wx:if="{{wrongList.length === 0}}">全对，继续保持。</view>
+    <view class="btn-row">
+      <view class="btn btn-primary" bindtap="onRestart">再来一组</view>
+      <view class="btn btn-ghost" bindtap="onBack">返回</view>
+    </view>
+  </view>
+
+  <view class="notice" wx:if="{{loading}}">词条加载中…</view>
+  <view class="notice" wx:if="{{error}}">{{error}}</view>
+</view>

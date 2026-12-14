@@ -1,0 +1,218 @@
+/* 全局设计令牌：来自 ui-ux-pro-max 检索结果（Claymorphism / 教育类），字体一律系统字族，无远程字体 */
+page {
+  --color-primary: #4f46e5;
+  --color-secondary: #818cf8;
+  --color-accent: #ea580c;
+  --color-bg: #eef2ff;
+  --color-fg: #1e1b4b;
+  --color-muted: #475569;
+  --color-border: #c7d2fe;
+  --color-card: #ffffff;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: -apple-system, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.page {
+  padding: 20px 18px 32px;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.card {
+  background: var(--color-card);
+  border-radius: 18px;
+  padding: 16px;
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 0 rgba(79, 70, 229, 0.08), 0 12px 24px rgba(30, 27, 75, 0.06);
+}
+
+.card + .card {
+  margin-top: 14px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.row + .row {
+  margin-top: 12px;
+}
+
+.muted {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.btn {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-accent {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn-ghost {
+  background: #ffffff;
+  color: var(--color-fg);
+  border: 2px solid var(--color-border);
+}
+
+.btn[disabled] {
+  opacity: 0.45;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.btn-row .btn {
+  flex: 1;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.badge-N { background: #94a3b8; }
+.badge-R { background: #3b82f6; }
+.badge-SR { background: #a855f7; }
+.badge-SSR { background: #f59e0b; }
+
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 14px 0;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.grid-item {
+  width: calc(50% - 5px);
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 12px;
+  border: 2px solid var(--color-border);
+}
+
+.word {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.phonetic {
+  color: var(--color-muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.zh {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--color-muted);
+  background: #eef2ff;
+  border-radius: 6px;
+  padding: 1px 6px;
+  margin-right: 6px;
+}
+
+.notice {
+  font-size: 12px;
+  color: var(--color-muted);
+  background: #f8faff;
+  border: 1px dashed var(--color-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 12px;
+}
+
+.input {
+  margin-top: 14px;
+  height: 48px;
+  padding: 0 14px;
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  background: #f8faff;
+  font-size: 16px;
+}
+
+.disabled {
+  opacity: 0.45;
+}
+
+/* 练习页通用 */
+.practice-zh { margin-top: 6px; font-size: 17px; font-weight: 600; }
+.practice-word { font-size: 34rpx; font-weight: 700; letter-spacing: 1rpx; }
+.section-title { font-size: 16px; font-weight: 700; }
+.mono { font-family: "SF Mono", Menlo, Consolas, monospace; letter-spacing: 1px; }
+.empty { padding: 40rpx 0; text-align: center; color: #64748b; font-size: 26rpx; }
+.bar-row { display: flex; align-items: center; gap: 8rpx; margin: 8rpx 0; }
+.bar { flex: 1; height: 12rpx; background: #E2E8F0; border-radius: 6rpx; overflow: hidden; }
+.bar-fill { height: 100%; background: #4F46E5; border-radius: 6rpx; }
+.bar-ok { background: #16A34A; }
+.opt { padding: 20rpx 24rpx; margin: 10rpx 0; border: 2rpx solid #E2E8F0; border-radius: 16rpx; background: #FFFFFF; }
+.opt-correct { border-color: #16A34A; background: #F0FDF4; }
+.opt-wrong { border-color: #DC2626; background: #FEF2F2; }
+.sentence { font-size: 34rpx; line-height: 1.6; margin-bottom: 16rpx; }
+.hint { margin: 12rpx 0; color: #4F46E5; font-size: 26rpx; }
+.example { margin: 12rpx 0; font-size: 28rpx; color: #334155; }
+.wrong { padding: 12rpx 0; border-bottom: 2rpx solid #F1F5F9; }
+.notice.ok { background: #F0FDF4; color: #166534; }
+.notice.bad { background: #FEF2F2; color: #991B1B; }

@@ -1,0 +1,57 @@
+/** 画质分级与帧看门狗（方案 6.6）：纯逻辑，可 Node 测试 */
+export type QualityTier = 'L0' | 'L1' | 'L2';
+
+const TIERS: QualityTier[] = ['L0', 'L1', 'L2'];
+
+export interface DeviceHint {
+  platform?: string;
+  benchmarkLevel?: number;
+}
+
+export function pickInitialTier(info: DeviceHint): QualityTier {
+  const platform = String(info.platform || '').toLowerCase();
+  const level = Number(info.benchmarkLevel);
+  if (platform === 'ios') return 'L1';
+  if (!isFinite(level) || level < 0) return 'L1';
+  if (level >= 30) return 'L0';
+  if (level >= 15) return 'L1';
+  return 'L2';
+}
+
+export class QualityGuard {
+  tier: QualityTier;
+  samples: number[] = [];
+  window: number;
+  onChange?: (tier: QualityTier) => void;
+
+  constructor(initial: QualityTier, windowSize = 20) {
+    this.tier = initial;
+    this.window = windowSize;
+  }
+
+  /** 每帧传入本帧耗时（ms）；连续 window 帧均值超阈值则降一级 */
+  tick(frameMs: number): QualityTier {
+    this.samples.push(frameMs);
+    if (this.samples.length > this.window) this.samples.shift();
+    if (this.samples.length < this.window) return this.tier;
+    let sum = 0;
+    for (const s of this.samples) sum += s;
+    const avg = sum / this.samples.length;
+    const limit = this.tier === 'L0' ? 40 : this.tier === 'L1' ? 55 : Infinity;
+    if (avg > limit) this.demote();
+    return this.tier;
+  }
+
+  demote(): void {
+    const i = TIERS.indexOf(this.tier);
+    if (i < 0 || i >= TIERS.length - 1) return;
+    this.tier = TIERS[i + 1];
+    this.samples = [];
+    if (this.onChange) this.onChange(this.tier);
+  }
+
+  reset(tier?: QualityTier): void {
+    if (tier) this.tier = tier;
+    this.samples = [];
+  }
+}

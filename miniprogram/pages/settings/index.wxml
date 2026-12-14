@@ -1,0 +1,101 @@
+<view class="page">
+  <text class="title">设置</text>
+
+  <view class="card">
+    <view class="row">
+      <view>
+        <view class="setting-name">自动发音</view>
+        <view class="muted">切换卡片时自动播放离线发音（需先下载音频分包）</view>
+      </view>
+      <switch checked="{{audioEnabled}}" bindchange="onAudioChange" color="#4F46E5" />
+    </view>
+    <view class="divider"></view>
+    <view class="row">
+      <view>
+        <view class="setting-name">低动态模式</view>
+        <view class="muted">关闭粒子与透视，仅保留淡入淡出（L2）</view>
+      </view>
+      <switch checked="{{lowMotion}}" bindchange="onLowMotionChange" color="#4F46E5" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="setting-name">概率公示</text>
+      <text class="muted">免费抽卡，无付费</text>
+    </view>
+    <view class="row" wx:for="{{rateRows}}" wx:key="label">
+      <text class="muted">{{item.label}}</text>
+      <text class="mono">{{item.value}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="row" wx:for="{{pityRows}}" wx:key="label">
+      <text class="muted">{{item.label}}</text>
+      <text class="mono">{{item.value}}</text>
+    </view>
+    <view class="notice">五连抽保证至少 1 张 R 及以上；同一批不重复。</view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="setting-name">学习规则</text>
+      <text class="muted">A1 / A2 / A7</text>
+    </view>
+    <view class="row" wx:for="{{limitRows}}" wx:key="label">
+      <text class="muted">{{item.label}}每日上限</text>
+      <text class="mono">{{item.value}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="muted">{{unlockText}}</view>
+    <view class="muted">通过线 60% / 75% / 85%；SRS 3 / 5 / 7 档；跟读为纯自评。</view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="setting-name">资源状态</text>
+      <text class="muted">离线</text>
+    </view>
+    <view class="row">
+      <text class="muted">资源自检与诊断</text>
+      <text class="link" bindtap="onOpenSub" data-url="/pages/resources/index">打开</text>
+    </view>
+    <view class="row">
+      <text class="muted">内置词库</text>
+      <text class="mono">{{words}} 条</text>
+    </view>
+    <view class="row">
+      <text class="muted">发音覆盖</text>
+      <text class="mono">{{audioWords}} / {{words}} 词</text>
+    </view>
+    <view class="row">
+      <text class="muted">发音来源</text>
+      <text class="mono">Piper · LibriTTS-R (CC BY 4.0)</text>
+    </view>
+    <view class="row">
+      <text class="muted">完整词库目标</text>
+      <text class="mono">{{fullWords}} 词 / 7 片</text>
+    </view>
+    <view class="row">
+      <text class="muted">卡面与特效</text>
+      <text class="link" bindtap="onOpenSub" data-url="/pkg-cards/pages/install/index">说明</text>
+    </view>
+    <view class="row">
+      <text class="muted">单词发音（1,200 词）</text>
+      <text class="link" bindtap="onOpenSub" data-url="/pkg-audio-a/pages/install/index">说明</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="setting-name">数据</text>
+      <text class="muted">{{studyDays}} 天学习记录</text>
+    </view>
+    <view class="btn-row">
+      <view class="btn btn-ghost" bindtap="onClear">清空学习数据</view>
+      <view class="btn btn-ghost" bindtap="onAbout">关于</view>
+    </view>
+    <view class="notice">
+      版本 {{version}} · 所有资源打包在本地，无网络请求、无 CDN、无远程字体与图片。
+    </view>
+  </view>
+</view>

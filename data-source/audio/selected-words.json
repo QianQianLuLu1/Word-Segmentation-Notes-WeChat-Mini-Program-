@@ -1,0 +1,9602 @@
+[
+ {
+  "id": "cet4:be",
+  "word": "be",
+  "level": "CET4",
+  "rank": 2,
+  "pkg": "pkg-audio-a",
+  "file": "0001_be.mp3"
+ },
+ {
+  "id": "cet4:and",
+  "word": "and",
+  "level": "CET4",
+  "rank": 3,
+  "pkg": "pkg-audio-a",
+  "file": "0002_and.mp3"
+ },
+ {
+  "id": "cet4:of",
+  "word": "of",
+  "level": "CET4",
+  "rank": 4,
+  "pkg": "pkg-audio-a",
+  "file": "0003_of.mp3"
+ },
+ {
+  "id": "cet4:a",
+  "word": "a",
+  "level": "CET4",
+  "rank": 5,
+  "pkg": "pkg-audio-a",
+  "file": "0004_a.mp3"
+ },
+ {
+  "id": "cet4:in",
+  "word": "in",
+  "level": "CET4",
+  "rank": 6,
+  "pkg": "pkg-audio-a",
+  "file": "0005_in.mp3"
+ },
+ {
+  "id": "cet4:have",
+  "word": "have",
+  "level": "CET4",
+  "rank": 8,
+  "pkg": "pkg-audio-a",
+  "file": "0006_have.mp3"
+ },
+ {
+  "id": "cet4:it",
+  "word": "it",
+  "level": "CET4",
+  "rank": 10,
+  "pkg": "pkg-audio-a",
+  "file": "0007_it.mp3"
+ },
+ {
+  "id": "cet4:i",
+  "word": "i",
+  "level": "CET4",
+  "rank": 11,
+  "pkg": "pkg-audio-a",
+  "file": "0008_i.mp3"
+ },
+ {
+  "id": "cet4:for",
+  "word": "for",
+  "level": "CET4",
+  "rank": 13,
+  "pkg": "pkg-audio-a",
+  "file": "0009_for.mp3"
+ },
+ {
+  "id": "cet4:he",
+  "word": "he",
+  "level": "CET4",
+  "rank": 15,
+  "pkg": "pkg-audio-a",
+  "file": "0010_he.mp3"
+ },
+ {
+  "id": "cet4:on",
+  "word": "on",
+  "level": "CET4",
+  "rank": 17,
+  "pkg": "pkg-audio-a",
+  "file": "0011_on.mp3"
+ },
+ {
+  "id": "cet4:do",
+  "word": "do",
+  "level": "CET4",
+  "rank": 18,
+  "pkg": "pkg-audio-a",
+  "file": "0012_do.mp3"
+ },
+ {
+  "id": "cet4:say",
+  "word": "say",
+  "level": "CET4",
+  "rank": 19,
+  "pkg": "pkg-audio-a",
+  "file": "0013_say.mp3"
+ },
+ {
+  "id": "cet4:at",
+  "word": "at",
+  "level": "CET4",
+  "rank": 22,
+  "pkg": "pkg-audio-a",
+  "file": "0014_at.mp3"
+ },
+ {
+  "id": "cet4:but",
+  "word": "but",
+  "level": "CET4",
+  "rank": 23,
+  "pkg": "pkg-audio-a",
+  "file": "0015_but.mp3"
+ },
+ {
+  "id": "cet4:his",
+  "word": "his",
+  "level": "CET4",
+  "rank": 25,
+  "pkg": "pkg-audio-a",
+  "file": "0016_his.mp3"
+ },
+ {
+  "id": "cet4:from",
+  "word": "from",
+  "level": "CET4",
+  "rank": 26,
+  "pkg": "pkg-audio-a",
+  "file": "0017_from.mp3"
+ },
+ {
+  "id": "cet4:not",
+  "word": "not",
+  "level": "CET4",
+  "rank": 28,
+  "pkg": "pkg-audio-a",
+  "file": "0018_not.mp3"
+ },
+ {
+  "id": "cet4:by",
+  "word": "by",
+  "level": "CET4",
+  "rank": 30,
+  "pkg": "pkg-audio-a",
+  "file": "0019_by.mp3"
+ },
+ {
+  "id": "cet4:or",
+  "word": "or",
+  "level": "CET4",
+  "rank": 32,
+  "pkg": "pkg-audio-a",
+  "file": "0020_or.mp3"
+ },
+ {
+  "id": "cet4:as",
+  "word": "as",
+  "level": "CET4",
+  "rank": 33,
+  "pkg": "pkg-audio-a",
+  "file": "0021_as.mp3"
+ },
+ {
+  "id": "cet6:what",
+  "word": "what",
+  "level": "CET6",
+  "rank": 34,
+  "pkg": "pkg-audio-a",
+  "file": "0022_what.mp3"
+ },
+ {
+  "id": "cet4:go",
+  "word": "go",
+  "level": "CET4",
+  "rank": 35,
+  "pkg": "pkg-audio-a",
+  "file": "0023_go.mp3"
+ },
+ {
+  "id": "cet4:can",
+  "word": "can",
+  "level": "CET4",
+  "rank": 37,
+  "pkg": "pkg-audio-a",
+  "file": "0024_can.mp3"
+ },
+ {
+  "id": "cet4:get",
+  "word": "get",
+  "level": "CET4",
+  "rank": 39,
+  "pkg": "pkg-audio-a",
+  "file": "0025_get.mp3"
+ },
+ {
+  "id": "cet4:if",
+  "word": "if",
+  "level": "CET4",
+  "rank": 40,
+  "pkg": "pkg-audio-a",
+  "file": "0026_if.mp3"
+ },
+ {
+  "id": "cet4:her",
+  "word": "her",
+  "level": "CET4",
+  "rank": 42,
+  "pkg": "pkg-audio-a",
+  "file": "0027_her.mp3"
+ },
+ {
+  "id": "cet4:all",
+  "word": "all",
+  "level": "CET4",
+  "rank": 43,
+  "pkg": "pkg-audio-a",
+  "file": "0028_all.mp3"
+ },
+ {
+  "id": "cet4:my",
+  "word": "my",
+  "level": "CET4",
+  "rank": 44,
+  "pkg": "pkg-audio-a",
+  "file": "0029_my.mp3"
+ },
+ {
+  "id": "cet4:make",
+  "word": "make",
+  "level": "CET4",
+  "rank": 45,
+  "pkg": "pkg-audio-a",
+  "file": "0030_make.mp3"
+ },
+ {
+  "id": "cet4:about",
+  "word": "about",
+  "level": "CET4",
+  "rank": 46,
+  "pkg": "pkg-audio-a",
+  "file": "0031_about.mp3"
+ },
+ {
+  "id": "cet4:know",
+  "word": "know",
+  "level": "CET4",
+  "rank": 47,
+  "pkg": "pkg-audio-a",
+  "file": "0032_know.mp3"
+ },
+ {
+  "id": "cet4:one",
+  "word": "one",
+  "level": "CET4",
+  "rank": 51,
+  "pkg": "pkg-audio-a",
+  "file": "0033_one.mp3"
+ },
+ {
+  "id": "cet4:me",
+  "word": "me",
+  "level": "CET4",
+  "rank": 61,
+  "pkg": "pkg-audio-a",
+  "file": "0034_me.mp3"
+ },
+ {
+  "id": "cet4:people",
+  "word": "people",
+  "level": "CET4",
+  "rank": 62,
+  "pkg": "pkg-audio-a",
+  "file": "0035_people.mp3"
+ },
+ {
+  "id": "cet4:out",
+  "word": "out",
+  "level": "CET4",
+  "rank": 64,
+  "pkg": "pkg-audio-a",
+  "file": "0036_out.mp3"
+ },
+ {
+  "id": "cet4:into",
+  "word": "into",
+  "level": "CET4",
+  "rank": 65,
+  "pkg": "pkg-audio-a",
+  "file": "0037_into.mp3"
+ },
+ {
+  "id": "cet4:just",
+  "word": "just",
+  "level": "CET4",
+  "rank": 66,
+  "pkg": "pkg-audio-a",
+  "file": "0038_just.mp3"
+ },
+ {
+  "id": "cet4:him",
+  "word": "him",
+  "level": "CET4",
+  "rank": 68,
+  "pkg": "pkg-audio-a",
+  "file": "0039_him.mp3"
+ },
+ {
+  "id": "cet4:come",
+  "word": "come",
+  "level": "CET4",
+  "rank": 70,
+  "pkg": "pkg-audio-a",
+  "file": "0040_come.mp3"
+ },
+ {
+  "id": "cet4:could",
+  "word": "could",
+  "level": "CET4",
+  "rank": 71,
+  "pkg": "pkg-audio-a",
+  "file": "0041_could.mp3"
+ },
+ {
+  "id": "cet4:now",
+  "word": "now",
+  "level": "CET4",
+  "rank": 72,
+  "pkg": "pkg-audio-a",
+  "file": "0042_now.mp3"
+ },
+ {
+  "id": "cet4:like",
+  "word": "like",
+  "level": "CET4",
+  "rank": 74,
+  "pkg": "pkg-audio-a",
+  "file": "0043_like.mp3"
+ },
+ {
+  "id": "cet4:other",
+  "word": "other",
+  "level": "CET4",
+  "rank": 75,
+  "pkg": "pkg-audio-a",
+  "file": "0044_other.mp3"
+ },
+ {
+  "id": "cet4:how",
+  "word": "how",
+  "level": "CET4",
+  "rank": 76,
+  "pkg": "pkg-audio-a",
+  "file": "0045_how.mp3"
+ },
+ {
+  "id": "cet4:its",
+  "word": "its",
+  "level": "CET4",
+  "rank": 78,
+  "pkg": "pkg-audio-a",
+  "file": "0046_its.mp3"
+ },
+ {
+  "id": "cet4:our",
+  "word": "our",
+  "level": "CET4",
+  "rank": 79,
+  "pkg": "pkg-audio-a",
+  "file": "0047_our.mp3"
+ },
+ {
+  "id": "cet4:more",
+  "word": "more",
+  "level": "CET4",
+  "rank": 81,
+  "pkg": "pkg-audio-a",
+  "file": "0048_more.mp3"
+ },
+ {
+  "id": "cet4:want",
+  "word": "want",
+  "level": "CET4",
+  "rank": 83,
+  "pkg": "pkg-audio-a",
+  "file": "0049_want.mp3"
+ },
+ {
+  "id": "cet6:way",
+  "word": "way",
+  "level": "CET6",
+  "rank": 84,
+  "pkg": "pkg-audio-a",
+  "file": "0050_way.mp3"
+ },
+ {
+  "id": "cet4:look",
+  "word": "look",
+  "level": "CET4",
+  "rank": 85,
+  "pkg": "pkg-audio-a",
+  "file": "0051_look.mp3"
+ },
+ {
+  "id": "cet4:first",
+  "word": "first",
+  "level": "CET4",
+  "rank": 86,
+  "pkg": "pkg-audio-a",
+  "file": "0052_first.mp3"
+ },
+ {
+  "id": "cet4:also",
+  "word": "also",
+  "level": "CET4",
+  "rank": 87,
+  "pkg": "pkg-audio-a",
+  "file": "0053_also.mp3"
+ },
+ {
+  "id": "cet4:new",
+  "word": "new",
+  "level": "CET4",
+  "rank": 88,
+  "pkg": "pkg-audio-a",
+  "file": "0054_new.mp3"
+ },
+ {
+  "id": "cet4:because",
+  "word": "because",
+  "level": "CET4",
+  "rank": 89,
+  "pkg": "pkg-audio-a",
+  "file": "0055_because.mp3"
+ },
+ {
+  "id": "cet4:day",
+  "word": "day",
+  "level": "CET4",
+  "rank": 90,
+  "pkg": "pkg-audio-a",
+  "file": "0056_day.mp3"
+ },
+ {
+  "id": "cet4:no",
+  "word": "no",
+  "level": "CET4",
+  "rank": 93,
+  "pkg": "pkg-audio-a",
+  "file": "0057_no.mp3"
+ },
+ {
+  "id": "cet4:man",
+  "word": "man",
+  "level": "CET4",
+  "rank": 94,
+  "pkg": "pkg-audio-a",
+  "file": "0058_man.mp3"
+ },
+ {
+  "id": "cet4:find",
+  "word": "find",
+  "level": "CET4",
+  "rank": 95,
+  "pkg": "pkg-audio-a",
+  "file": "0059_find.mp3"
+ },
+ {
+  "id": "cet4:here",
+  "word": "here",
+  "level": "CET4",
+  "rank": 96,
+  "pkg": "pkg-audio-a",
+  "file": "0060_here.mp3"
+ },
+ {
+  "id": "cet4:give",
+  "word": "give",
+  "level": "CET4",
+  "rank": 98,
+  "pkg": "pkg-audio-a",
+  "file": "0061_give.mp3"
+ },
+ {
+  "id": "cet4:many",
+  "word": "many",
+  "level": "CET4",
+  "rank": 99,
+  "pkg": "pkg-audio-a",
+  "file": "0062_many.mp3"
+ },
+ {
+  "id": "cet4:only",
+  "word": "only",
+  "level": "CET4",
+  "rank": 101,
+  "pkg": "pkg-audio-a",
+  "file": "0063_only.mp3"
+ },
+ {
+  "id": "cet4:even",
+  "word": "even",
+  "level": "CET4",
+  "rank": 107,
+  "pkg": "pkg-audio-a",
+  "file": "0064_even.mp3"
+ },
+ {
+  "id": "cet4:back",
+  "word": "back",
+  "level": "CET4",
+  "rank": 108,
+  "pkg": "pkg-audio-a",
+  "file": "0065_back.mp3"
+ },
+ {
+  "id": "cet4:any",
+  "word": "any",
+  "level": "CET4",
+  "rank": 109,
+  "pkg": "pkg-audio-a",
+  "file": "0066_any.mp3"
+ },
+ {
+  "id": "cet4:good",
+  "word": "good",
+  "level": "CET4",
+  "rank": 110,
+  "pkg": "pkg-audio-a",
+  "file": "0067_good.mp3"
+ },
+ {
+  "id": "cet6:through",
+  "word": "through",
+  "level": "CET6",
+  "rank": 112,
+  "pkg": "pkg-audio-a",
+  "file": "0068_through.mp3"
+ },
+ {
+  "id": "cet4:life",
+  "word": "life",
+  "level": "CET4",
+  "rank": 114,
+  "pkg": "pkg-audio-a",
+  "file": "0069_life.mp3"
+ },
+ {
+  "id": "cet4:child",
+  "word": "child",
+  "level": "CET4",
+  "rank": 115,
+  "pkg": "pkg-audio-a",
+  "file": "0070_child.mp3"
+ },
+ {
+  "id": "cet4:down",
+  "word": "down",
+  "level": "CET4",
+  "rank": 118,
+  "pkg": "pkg-audio-a",
+  "file": "0071_down.mp3"
+ },
+ {
+  "id": "cet4:may",
+  "word": "may",
+  "level": "CET4",
+  "rank": 119,
+  "pkg": "pkg-audio-a",
+  "file": "0072_may.mp3"
+ },
+ {
+  "id": "cet4:after",
+  "word": "after",
+  "level": "CET4",
+  "rank": 120,
+  "pkg": "pkg-audio-a",
+  "file": "0073_after.mp3"
+ },
+ {
+  "id": "cet6:should",
+  "word": "should",
+  "level": "CET6",
+  "rank": 121,
+  "pkg": "pkg-audio-a",
+  "file": "0074_should.mp3"
+ },
+ {
+  "id": "cet4:call",
+  "word": "call",
+  "level": "CET4",
+  "rank": 122,
+  "pkg": "pkg-audio-a",
+  "file": "0075_call.mp3"
+ },
+ {
+  "id": "cet4:over",
+  "word": "over",
+  "level": "CET4",
+  "rank": 124,
+  "pkg": "pkg-audio-a",
+  "file": "0076_over.mp3"
+ },
+ {
+  "id": "cet4:last",
+  "word": "last",
+  "level": "CET4",
+  "rank": 130,
+  "pkg": "pkg-audio-a",
+  "file": "0077_last.mp3"
+ },
+ {
+  "id": "cet4:ask",
+  "word": "ask",
+  "level": "CET4",
+  "rank": 131,
+  "pkg": "pkg-audio-a",
+  "file": "0078_ask.mp3"
+ },
+ {
+  "id": "cet4:need",
+  "word": "need",
+  "level": "CET4",
+  "rank": 132,
+  "pkg": "pkg-audio-a",
+  "file": "0079_need.mp3"
+ },
+ {
+  "id": "cet4:feel",
+  "word": "feel",
+  "level": "CET4",
+  "rank": 134,
+  "pkg": "pkg-audio-a",
+  "file": "0080_feel.mp3"
+ },
+ {
+  "id": "cet4:never",
+  "word": "never",
+  "level": "CET4",
+  "rank": 138,
+  "pkg": "pkg-audio-a",
+  "file": "0081_never.mp3"
+ },
+ {
+  "id": "cet4:become",
+  "word": "become",
+  "level": "CET4",
+  "rank": 139,
+  "pkg": "pkg-audio-a",
+  "file": "0082_become.mp3"
+ },
+ {
+  "id": "cet4:between",
+  "word": "between",
+  "level": "CET4",
+  "rank": 140,
+  "pkg": "pkg-audio-a",
+  "file": "0083_between.mp3"
+ },
+ {
+  "id": "cet4:high",
+  "word": "high",
+  "level": "CET4",
+  "rank": 141,
+  "pkg": "pkg-audio-a",
+  "file": "0084_high.mp3"
+ },
+ {
+  "id": "cet4:really",
+  "word": "really",
+  "level": "CET4",
+  "rank": 143,
+  "pkg": "pkg-audio-a",
+  "file": "0085_really.mp3"
+ },
+ {
+  "id": "cet4:most",
+  "word": "most",
+  "level": "CET4",
+  "rank": 144,
+  "pkg": "pkg-audio-a",
+  "file": "0086_most.mp3"
+ },
+ {
+  "id": "cet4:another",
+  "word": "another",
+  "level": "CET4",
+  "rank": 145,
+  "pkg": "pkg-audio-a",
+  "file": "0087_another.mp3"
+ },
+ {
+  "id": "cet4:much",
+  "word": "much",
+  "level": "CET4",
+  "rank": 146,
+  "pkg": "pkg-audio-a",
+  "file": "0088_much.mp3"
+ },
+ {
+  "id": "cet4:family",
+  "word": "family",
+  "level": "CET4",
+  "rank": 147,
+  "pkg": "pkg-audio-a",
+  "file": "0089_family.mp3"
+ },
+ {
+  "id": "cet4:own",
+  "word": "own",
+  "level": "CET4",
+  "rank": 148,
+  "pkg": "pkg-audio-a",
+  "file": "0090_own.mp3"
+ },
+ {
+  "id": "cet4:leave",
+  "word": "leave",
+  "level": "CET4",
+  "rank": 150,
+  "pkg": "pkg-audio-a",
+  "file": "0091_leave.mp3"
+ },
+ {
+  "id": "cet4:put",
+  "word": "put",
+  "level": "CET4",
+  "rank": 151,
+  "pkg": "pkg-audio-a",
+  "file": "0092_put.mp3"
+ },
+ {
+  "id": "cet4:old",
+  "word": "old",
+  "level": "CET4",
+  "rank": 152,
+  "pkg": "pkg-audio-a",
+  "file": "0093_old.mp3"
+ },
+ {
+  "id": "cet4:mean",
+  "word": "mean",
+  "level": "CET4",
+  "rank": 154,
+  "pkg": "pkg-audio-a",
+  "file": "0094_mean.mp3"
+ },
+ {
+  "id": "cet4:keep",
+  "word": "keep",
+  "level": "CET4",
+  "rank": 156,
+  "pkg": "pkg-audio-a",
+  "file": "0095_keep.mp3"
+ },
+ {
+  "id": "cet4:let",
+  "word": "let",
+  "level": "CET4",
+  "rank": 159,
+  "pkg": "pkg-audio-a",
+  "file": "0096_let.mp3"
+ },
+ {
+  "id": "cet4:great",
+  "word": "great",
+  "level": "CET4",
+  "rank": 160,
+  "pkg": "pkg-audio-a",
+  "file": "0097_great.mp3"
+ },
+ {
+  "id": "cet4:big",
+  "word": "big",
+  "level": "CET4",
+  "rank": 162,
+  "pkg": "pkg-audio-a",
+  "file": "0098_big.mp3"
+ },
+ {
+  "id": "cet4:group",
+  "word": "group",
+  "level": "CET4",
+  "rank": 163,
+  "pkg": "pkg-audio-a",
+  "file": "0099_group.mp3"
+ },
+ {
+  "id": "cet4:begin",
+  "word": "begin",
+  "level": "CET4",
+  "rank": 164,
+  "pkg": "pkg-audio-a",
+  "file": "0100_begin.mp3"
+ },
+ {
+  "id": "cet4:country",
+  "word": "country",
+  "level": "CET4",
+  "rank": 166,
+  "pkg": "pkg-audio-a",
+  "file": "0101_country.mp3"
+ },
+ {
+  "id": "cet4:help",
+  "word": "help",
+  "level": "CET4",
+  "rank": 167,
+  "pkg": "pkg-audio-a",
+  "file": "0102_help.mp3"
+ },
+ {
+  "id": "cet4:talk",
+  "word": "talk",
+  "level": "CET4",
+  "rank": 168,
+  "pkg": "pkg-audio-a",
+  "file": "0103_talk.mp3"
+ },
+ {
+  "id": "cet4:problem",
+  "word": "problem",
+  "level": "CET4",
+  "rank": 171,
+  "pkg": "pkg-audio-a",
+  "file": "0104_problem.mp3"
+ },
+ {
+  "id": "cet4:every",
+  "word": "every",
+  "level": "CET4",
+  "rank": 172,
+  "pkg": "pkg-audio-a",
+  "file": "0105_every.mp3"
+ },
+ {
+  "id": "cet6:start",
+  "word": "start",
+  "level": "CET6",
+  "rank": 173,
+  "pkg": "pkg-audio-a",
+  "file": "0106_start.mp3"
+ },
+ {
+  "id": "cet4:hand",
+  "word": "hand",
+  "level": "CET4",
+  "rank": 174,
+  "pkg": "pkg-audio-a",
+  "file": "0107_hand.mp3"
+ },
+ {
+  "id": "cet4:might",
+  "word": "might",
+  "level": "CET4",
+  "rank": 175,
+  "pkg": "pkg-audio-a",
+  "file": "0108_might.mp3"
+ },
+ {
+  "id": "cet4:american",
+  "word": "american",
+  "level": "CET4",
+  "rank": 176,
+  "pkg": "pkg-audio-a",
+  "file": "0109_american.mp3"
+ },
+ {
+  "id": "cet4:part",
+  "word": "part",
+  "level": "CET4",
+  "rank": 178,
+  "pkg": "pkg-audio-a",
+  "file": "0110_part.mp3"
+ },
+ {
+  "id": "cet4:against",
+  "word": "against",
+  "level": "CET4",
+  "rank": 180,
+  "pkg": "pkg-audio-a",
+  "file": "0111_against.mp3"
+ },
+ {
+  "id": "cet4:place",
+  "word": "place",
+  "level": "CET4",
+  "rank": 181,
+  "pkg": "pkg-audio-a",
+  "file": "0112_place.mp3"
+ },
+ {
+  "id": "cet4:again",
+  "word": "again",
+  "level": "CET4",
+  "rank": 184,
+  "pkg": "pkg-audio-a",
+  "file": "0113_again.mp3"
+ },
+ {
+  "id": "cet4:few",
+  "word": "few",
+  "level": "CET4",
+  "rank": 185,
+  "pkg": "pkg-audio-a",
+  "file": "0114_few.mp3"
+ },
+ {
+  "id": "cet4:case",
+  "word": "case",
+  "level": "CET4",
+  "rank": 186,
+  "pkg": "pkg-audio-a",
+  "file": "0115_case.mp3"
+ },
+ {
+  "id": "cet4:company",
+  "word": "company",
+  "level": "CET4",
+  "rank": 189,
+  "pkg": "pkg-audio-a",
+  "file": "0116_company.mp3"
+ },
+ {
+  "id": "cet4:system",
+  "word": "system",
+  "level": "CET4",
+  "rank": 191,
+  "pkg": "pkg-audio-a",
+  "file": "0117_system.mp3"
+ },
+ {
+  "id": "cet4:each",
+  "word": "each",
+  "level": "CET4",
+  "rank": 192,
+  "pkg": "pkg-audio-a",
+  "file": "0118_each.mp3"
+ },
+ {
+  "id": "cet4:program",
+  "word": "program",
+  "level": "CET4",
+  "rank": 194,
+  "pkg": "pkg-audio-a",
+  "file": "0119_program.mp3"
+ },
+ {
+  "id": "cet4:hear",
+  "word": "hear",
+  "level": "CET4",
+  "rank": 195,
+  "pkg": "pkg-audio-a",
+  "file": "0120_hear.mp3"
+ },
+ {
+  "id": "cet4:question",
+  "word": "question",
+  "level": "CET4",
+  "rank": 197,
+  "pkg": "pkg-audio-a",
+  "file": "0121_question.mp3"
+ },
+ {
+  "id": "cet4:during",
+  "word": "during",
+  "level": "CET4",
+  "rank": 198,
+  "pkg": "pkg-audio-a",
+  "file": "0122_during.mp3"
+ },
+ {
+  "id": "cet4:play",
+  "word": "play",
+  "level": "CET4",
+  "rank": 200,
+  "pkg": "pkg-audio-a",
+  "file": "0123_play.mp3"
+ },
+ {
+  "id": "cet4:government",
+  "word": "government",
+  "level": "CET4",
+  "rank": 201,
+  "pkg": "pkg-audio-a",
+  "file": "0124_government.mp3"
+ },
+ {
+  "id": "cet4:number",
+  "word": "number",
+  "level": "CET4",
+  "rank": 204,
+  "pkg": "pkg-audio-a",
+  "file": "0125_number.mp3"
+ },
+ {
+  "id": "cet4:off",
+  "word": "off",
+  "level": "CET4",
+  "rank": 205,
+  "pkg": "pkg-audio-a",
+  "file": "0126_off.mp3"
+ },
+ {
+  "id": "cet4:always",
+  "word": "always",
+  "level": "CET4",
+  "rank": 206,
+  "pkg": "pkg-audio-a",
+  "file": "0127_always.mp3"
+ },
+ {
+  "id": "cet4:move",
+  "word": "move",
+  "level": "CET4",
+  "rank": 207,
+  "pkg": "pkg-audio-a",
+  "file": "0128_move.mp3"
+ },
+ {
+  "id": "cet4:night",
+  "word": "night",
+  "level": "CET4",
+  "rank": 209,
+  "pkg": "pkg-audio-a",
+  "file": "0129_night.mp3"
+ },
+ {
+  "id": "cet4:live",
+  "word": "live",
+  "level": "CET4",
+  "rank": 210,
+  "pkg": "pkg-audio-a",
+  "file": "0130_live.mp3"
+ },
+ {
+  "id": "cet4:point",
+  "word": "point",
+  "level": "CET4",
+  "rank": 211,
+  "pkg": "pkg-audio-a",
+  "file": "0131_point.mp3"
+ },
+ {
+  "id": "cet4:believe",
+  "word": "believe",
+  "level": "CET4",
+  "rank": 212,
+  "pkg": "pkg-audio-a",
+  "file": "0132_believe.mp3"
+ },
+ {
+  "id": "cet4:hold",
+  "word": "hold",
+  "level": "CET4",
+  "rank": 213,
+  "pkg": "pkg-audio-a",
+  "file": "0133_hold.mp3"
+ },
+ {
+  "id": "cet4:bring",
+  "word": "bring",
+  "level": "CET4",
+  "rank": 215,
+  "pkg": "pkg-audio-a",
+  "file": "0134_bring.mp3"
+ },
+ {
+  "id": "cet4:happen",
+  "word": "happen",
+  "level": "CET4",
+  "rank": 216,
+  "pkg": "pkg-audio-a",
+  "file": "0135_happen.mp3"
+ },
+ {
+  "id": "cet4:next",
+  "word": "next",
+  "level": "CET4",
+  "rank": 217,
+  "pkg": "pkg-audio-a",
+  "file": "0136_next.mp3"
+ },
+ {
+  "id": "cet4:before",
+  "word": "before",
+  "level": "CET4",
+  "rank": 219,
+  "pkg": "pkg-audio-a",
+  "file": "0137_before.mp3"
+ },
+ {
+  "id": "cet4:large",
+  "word": "large",
+  "level": "CET4",
+  "rank": 220,
+  "pkg": "pkg-audio-a",
+  "file": "0138_large.mp3"
+ },
+ {
+  "id": "cet4:million",
+  "word": "million",
+  "level": "CET4",
+  "rank": 222,
+  "pkg": "pkg-audio-a",
+  "file": "0139_million.mp3"
+ },
+ {
+  "id": "cet4:must",
+  "word": "must",
+  "level": "CET4",
+  "rank": 223,
+  "pkg": "pkg-audio-a",
+  "file": "0140_must.mp3"
+ },
+ {
+  "id": "cet4:home",
+  "word": "home",
+  "level": "CET4",
+  "rank": 224,
+  "pkg": "pkg-audio-a",
+  "file": "0141_home.mp3"
+ },
+ {
+  "id": "cet4:water",
+  "word": "water",
+  "level": "CET4",
+  "rank": 226,
+  "pkg": "pkg-audio-a",
+  "file": "0142_water.mp3"
+ },
+ {
+  "id": "cet4:mother",
+  "word": "mother",
+  "level": "CET4",
+  "rank": 229,
+  "pkg": "pkg-audio-a",
+  "file": "0143_mother.mp3"
+ },
+ {
+  "id": "cet4:area",
+  "word": "area",
+  "level": "CET4",
+  "rank": 230,
+  "pkg": "pkg-audio-a",
+  "file": "0144_area.mp3"
+ },
+ {
+  "id": "cet4:national",
+  "word": "national",
+  "level": "CET4",
+  "rank": 231,
+  "pkg": "pkg-audio-a",
+  "file": "0145_national.mp3"
+ },
+ {
+  "id": "cet4:money",
+  "word": "money",
+  "level": "CET4",
+  "rank": 232,
+  "pkg": "pkg-audio-a",
+  "file": "0146_money.mp3"
+ },
+ {
+  "id": "cet4:fact",
+  "word": "fact",
+  "level": "CET4",
+  "rank": 235,
+  "pkg": "pkg-audio-a",
+  "file": "0147_fact.mp3"
+ },
+ {
+  "id": "cet4:month",
+  "word": "month",
+  "level": "CET4",
+  "rank": 236,
+  "pkg": "pkg-audio-a",
+  "file": "0148_month.mp3"
+ },
+ {
+  "id": "cet4:different",
+  "word": "different",
+  "level": "CET4",
+  "rank": 237,
+  "pkg": "pkg-audio-a",
+  "file": "0149_different.mp3"
+ },
+ {
+  "id": "cet4:lot",
+  "word": "lot",
+  "level": "CET4",
+  "rank": 238,
+  "pkg": "pkg-audio-a",
+  "file": "0150_lot.mp3"
+ },
+ {
+  "id": "cet4:book",
+  "word": "book",
+  "level": "CET4",
+  "rank": 241,
+  "pkg": "pkg-audio-a",
+  "file": "0151_book.mp3"
+ },
+ {
+  "id": "cet4:eye",
+  "word": "eye",
+  "level": "CET4",
+  "rank": 242,
+  "pkg": "pkg-audio-a",
+  "file": "0152_eye.mp3"
+ },
+ {
+  "id": "cet4:job",
+  "word": "job",
+  "level": "CET4",
+  "rank": 243,
+  "pkg": "pkg-audio-a",
+  "file": "0153_job.mp3"
+ },
+ {
+  "id": "cet4:business",
+  "word": "business",
+  "level": "CET4",
+  "rank": 246,
+  "pkg": "pkg-audio-a",
+  "file": "0154_business.mp3"
+ },
+ {
+  "id": "cet4:four",
+  "word": "four",
+  "level": "CET4",
+  "rank": 247,
+  "pkg": "pkg-audio-a",
+  "file": "0155_four.mp3"
+ },
+ {
+  "id": "cet4:issue",
+  "word": "issue",
+  "level": "CET4",
+  "rank": 248,
+  "pkg": "pkg-audio-a",
+  "file": "0156_issue.mp3"
+ },
+ {
+  "id": "cet4:kind",
+  "word": "kind",
+  "level": "CET4",
+  "rank": 250,
+  "pkg": "pkg-audio-a",
+  "file": "0157_kind.mp3"
+ },
+ {
+  "id": "cet4:head",
+  "word": "head",
+  "level": "CET4",
+  "rank": 251,
+  "pkg": "pkg-audio-a",
+  "file": "0158_head.mp3"
+ },
+ {
+  "id": "cet4:far",
+  "word": "far",
+  "level": "CET4",
+  "rank": 252,
+  "pkg": "pkg-audio-a",
+  "file": "0159_far.mp3"
+ },
+ {
+  "id": "cet4:black",
+  "word": "black",
+  "level": "CET4",
+  "rank": 253,
+  "pkg": "pkg-audio-a",
+  "file": "0160_black.mp3"
+ },
+ {
+  "id": "cet4:long",
+  "word": "long",
+  "level": "CET4",
+  "rank": 254,
+  "pkg": "pkg-audio-a",
+  "file": "0161_long.mp3"
+ },
+ {
+  "id": "cet4:both",
+  "word": "both",
+  "level": "CET4",
+  "rank": 255,
+  "pkg": "pkg-audio-a",
+  "file": "0162_both.mp3"
+ },
+ {
+  "id": "cet4:little",
+  "word": "little",
+  "level": "CET4",
+  "rank": 256,
+  "pkg": "pkg-audio-a",
+  "file": "0163_little.mp3"
+ },
+ {
+  "id": "cet4:house",
+  "word": "house",
+  "level": "CET4",
+  "rank": 257,
+  "pkg": "pkg-audio-a",
+  "file": "0164_house.mp3"
+ },
+ {
+  "id": "cet4:provide",
+  "word": "provide",
+  "level": "CET4",
+  "rank": 262,
+  "pkg": "pkg-audio-a",
+  "file": "0165_provide.mp3"
+ },
+ {
+  "id": "cet4:around",
+  "word": "around",
+  "level": "CET4",
+  "rank": 264,
+  "pkg": "pkg-audio-a",
+  "file": "0166_around.mp3"
+ },
+ {
+  "id": "cet4:friend",
+  "word": "friend",
+  "level": "CET4",
+  "rank": 265,
+  "pkg": "pkg-audio-a",
+  "file": "0167_friend.mp3"
+ },
+ {
+  "id": "cet4:important",
+  "word": "important",
+  "level": "CET4",
+  "rank": 266,
+  "pkg": "pkg-audio-a",
+  "file": "0168_important.mp3"
+ },
+ {
+  "id": "cet4:father",
+  "word": "father",
+  "level": "CET4",
+  "rank": 267,
+  "pkg": "pkg-audio-a",
+  "file": "0169_father.mp3"
+ },
+ {
+  "id": "cet4:away",
+  "word": "away",
+  "level": "CET4",
+  "rank": 269,
+  "pkg": "pkg-audio-a",
+  "file": "0170_away.mp3"
+ },
+ {
+  "id": "cet4:power",
+  "word": "power",
+  "level": "CET4",
+  "rank": 271,
+  "pkg": "pkg-audio-a",
+  "file": "0171_power.mp3"
+ },
+ {
+  "id": "cet4:hour",
+  "word": "hour",
+  "level": "CET4",
+  "rank": 272,
+  "pkg": "pkg-audio-a",
+  "file": "0172_hour.mp3"
+ },
+ {
+  "id": "cet4:game",
+  "word": "game",
+  "level": "CET4",
+  "rank": 273,
+  "pkg": "pkg-audio-a",
+  "file": "0173_game.mp3"
+ },
+ {
+  "id": "cet4:often",
+  "word": "often",
+  "level": "CET4",
+  "rank": 274,
+  "pkg": "pkg-audio-a",
+  "file": "0174_often.mp3"
+ },
+ {
+  "id": "cet4:line",
+  "word": "line",
+  "level": "CET4",
+  "rank": 276,
+  "pkg": "pkg-audio-a",
+  "file": "0175_line.mp3"
+ },
+ {
+  "id": "cet4:political",
+  "word": "political",
+  "level": "CET4",
+  "rank": 277,
+  "pkg": "pkg-audio-a",
+  "file": "0176_political.mp3"
+ },
+ {
+  "id": "cet4:end",
+  "word": "end",
+  "level": "CET4",
+  "rank": 278,
+  "pkg": "pkg-audio-a",
+  "file": "0177_end.mp3"
+ },
+ {
+  "id": "cet4:among",
+  "word": "among",
+  "level": "CET4",
+  "rank": 279,
+  "pkg": "pkg-audio-a",
+  "file": "0178_among.mp3"
+ },
+ {
+  "id": "cet4:ever",
+  "word": "ever",
+  "level": "CET4",
+  "rank": 280,
+  "pkg": "pkg-audio-a",
+  "file": "0179_ever.mp3"
+ },
+ {
+  "id": "cet4:bad",
+  "word": "bad",
+  "level": "CET4",
+  "rank": 282,
+  "pkg": "pkg-audio-a",
+  "file": "0180_bad.mp3"
+ },
+ {
+  "id": "cet4:lose",
+  "word": "lose",
+  "level": "CET4",
+  "rank": 283,
+  "pkg": "pkg-audio-a",
+  "file": "0181_lose.mp3"
+ },
+ {
+  "id": "cet4:however",
+  "word": "however",
+  "level": "CET4",
+  "rank": 284,
+  "pkg": "pkg-audio-a",
+  "file": "0182_however.mp3"
+ },
+ {
+  "id": "cet4:member",
+  "word": "member",
+  "level": "CET4",
+  "rank": 285,
+  "pkg": "pkg-audio-a",
+  "file": "0183_member.mp3"
+ },
+ {
+  "id": "cet4:pay",
+  "word": "pay",
+  "level": "CET4",
+  "rank": 286,
+  "pkg": "pkg-audio-a",
+  "file": "0184_pay.mp3"
+ },
+ {
+  "id": "cet4:law",
+  "word": "law",
+  "level": "CET4",
+  "rank": 287,
+  "pkg": "pkg-audio-a",
+  "file": "0185_law.mp3"
+ },
+ {
+  "id": "cet4:meet",
+  "word": "meet",
+  "level": "CET4",
+  "rank": 288,
+  "pkg": "pkg-audio-a",
+  "file": "0186_meet.mp3"
+ },
+ {
+  "id": "cet4:car",
+  "word": "car",
+  "level": "CET4",
+  "rank": 289,
+  "pkg": "pkg-audio-a",
+  "file": "0187_car.mp3"
+ },
+ {
+  "id": "cet4:city",
+  "word": "city",
+  "level": "CET4",
+  "rank": 290,
+  "pkg": "pkg-audio-a",
+  "file": "0188_city.mp3"
+ },
+ {
+  "id": "cet4:almost",
+  "word": "almost",
+  "level": "CET4",
+  "rank": 291,
+  "pkg": "pkg-audio-a",
+  "file": "0189_almost.mp3"
+ },
+ {
+  "id": "cet4:include",
+  "word": "include",
+  "level": "CET4",
+  "rank": 292,
+  "pkg": "pkg-audio-a",
+  "file": "0190_include.mp3"
+ },
+ {
+  "id": "cet4:continue",
+  "word": "continue",
+  "level": "CET4",
+  "rank": 293,
+  "pkg": "pkg-audio-a",
+  "file": "0191_continue.mp3"
+ },
+ {
+  "id": "cet6:set",
+  "word": "set",
+  "level": "CET6",
+  "rank": 294,
+  "pkg": "pkg-audio-a",
+  "file": "0192_set.mp3"
+ },
+ {
+  "id": "cet4:later",
+  "word": "later",
+  "level": "CET4",
+  "rank": 295,
+  "pkg": "pkg-audio-a",
+  "file": "0193_later.mp3"
+ },
+ {
+  "id": "cet4:community",
+  "word": "community",
+  "level": "CET4",
+  "rank": 296,
+  "pkg": "pkg-audio-a",
+  "file": "0194_community.mp3"
+ },
+ {
+  "id": "cet4:name",
+  "word": "name",
+  "level": "CET4",
+  "rank": 298,
+  "pkg": "pkg-audio-a",
+  "file": "0195_name.mp3"
+ },
+ {
+  "id": "cet4:five",
+  "word": "five",
+  "level": "CET4",
+  "rank": 299,
+  "pkg": "pkg-audio-a",
+  "file": "0196_five.mp3"
+ },
+ {
+  "id": "cet4:once",
+  "word": "once",
+  "level": "CET4",
+  "rank": 300,
+  "pkg": "pkg-audio-a",
+  "file": "0197_once.mp3"
+ },
+ {
+  "id": "cet6:white",
+  "word": "white",
+  "level": "CET6",
+  "rank": 301,
+  "pkg": "pkg-audio-a",
+  "file": "0198_white.mp3"
+ },
+ {
+  "id": "cet4:least",
+  "word": "least",
+  "level": "CET4",
+  "rank": 302,
+  "pkg": "pkg-audio-a",
+  "file": "0199_least.mp3"
+ },
+ {
+  "id": "cet4:president",
+  "word": "president",
+  "level": "CET4",
+  "rank": 303,
+  "pkg": "pkg-audio-a",
+  "file": "0200_president.mp3"
+ },
+ {
+  "id": "cet4:learn",
+  "word": "learn",
+  "level": "CET4",
+  "rank": 304,
+  "pkg": "pkg-audio-a",
+  "file": "0201_learn.mp3"
+ },
+ {
+  "id": "cet4:real",
+  "word": "real",
+  "level": "CET4",
+  "rank": 305,
+  "pkg": "pkg-audio-a",
+  "file": "0202_real.mp3"
+ },
+ {
+  "id": "cet4:change",
+  "word": "change",
+  "level": "CET4",
+  "rank": 306,
+  "pkg": "pkg-audio-a",
+  "file": "0203_change.mp3"
+ },
+ {
+  "id": "cet6:team",
+  "word": "team",
+  "level": "CET6",
+  "rank": 307,
+  "pkg": "pkg-audio-a",
+  "file": "0204_team.mp3"
+ },
+ {
+  "id": "cet4:minute",
+  "word": "minute",
+  "level": "CET4",
+  "rank": 308,
+  "pkg": "pkg-audio-a",
+  "file": "0205_minute.mp3"
+ },
+ {
+  "id": "cet4:best",
+  "word": "best",
+  "level": "CET4",
+  "rank": 309,
+  "pkg": "pkg-audio-a",
+  "file": "0206_best.mp3"
+ },
+ {
+  "id": "cet4:idea",
+  "word": "idea",
+  "level": "CET4",
+  "rank": 311,
+  "pkg": "pkg-audio-a",
+  "file": "0207_idea.mp3"
+ },
+ {
+  "id": "cet4:kid",
+  "word": "kid",
+  "level": "CET4",
+  "rank": 312,
+  "pkg": "pkg-audio-a",
+  "file": "0208_kid.mp3"
+ },
+ {
+  "id": "cet4:body",
+  "word": "body",
+  "level": "CET4",
+  "rank": 313,
+  "pkg": "pkg-audio-a",
+  "file": "0209_body.mp3"
+ },
+ {
+  "id": "cet4:information",
+  "word": "information",
+  "level": "CET4",
+  "rank": 314,
+  "pkg": "pkg-audio-a",
+  "file": "0210_information.mp3"
+ },
+ {
+  "id": "cet4:nothing",
+  "word": "nothing",
+  "level": "CET4",
+  "rank": 315,
+  "pkg": "pkg-audio-a",
+  "file": "0211_nothing.mp3"
+ },
+ {
+  "id": "cet4:ago",
+  "word": "ago",
+  "level": "CET4",
+  "rank": 316,
+  "pkg": "pkg-audio-a",
+  "file": "0212_ago.mp3"
+ },
+ {
+  "id": "cet4:lead",
+  "word": "lead",
+  "level": "CET4",
+  "rank": 318,
+  "pkg": "pkg-audio-a",
+  "file": "0213_lead.mp3"
+ },
+ {
+  "id": "cet4:social",
+  "word": "social",
+  "level": "CET4",
+  "rank": 319,
+  "pkg": "pkg-audio-a",
+  "file": "0214_social.mp3"
+ },
+ {
+  "id": "cet4:follow",
+  "word": "follow",
+  "level": "CET4",
+  "rank": 325,
+  "pkg": "pkg-audio-a",
+  "file": "0215_follow.mp3"
+ },
+ {
+  "id": "cet4:centre",
+  "word": "centre",
+  "level": "CET4",
+  "rank": 327,
+  "pkg": "pkg-audio-a",
+  "file": "0216_centre.mp3"
+ },
+ {
+  "id": "cet4:parent",
+  "word": "parent",
+  "level": "CET4",
+  "rank": 327,
+  "pkg": "pkg-audio-a",
+  "file": "0217_parent.mp3"
+ },
+ {
+  "id": "cet4:face",
+  "word": "face",
+  "level": "CET4",
+  "rank": 330,
+  "pkg": "pkg-audio-a",
+  "file": "0218_face.mp3"
+ },
+ {
+  "id": "cet4:anything",
+  "word": "anything",
+  "level": "CET4",
+  "rank": 331,
+  "pkg": "pkg-audio-a",
+  "file": "0219_anything.mp3"
+ },
+ {
+  "id": "cet4:create",
+  "word": "create",
+  "level": "CET4",
+  "rank": 332,
+  "pkg": "pkg-audio-a",
+  "file": "0220_create.mp3"
+ },
+ {
+  "id": "cet4:public",
+  "word": "public",
+  "level": "CET4",
+  "rank": 333,
+  "pkg": "pkg-audio-a",
+  "file": "0221_public.mp3"
+ },
+ {
+  "id": "cet4:already",
+  "word": "already",
+  "level": "CET4",
+  "rank": 334,
+  "pkg": "pkg-audio-a",
+  "file": "0222_already.mp3"
+ },
+ {
+  "id": "cet4:read",
+  "word": "read",
+  "level": "CET4",
+  "rank": 337,
+  "pkg": "pkg-audio-a",
+  "file": "0223_read.mp3"
+ },
+ {
+  "id": "cet4:level",
+  "word": "level",
+  "level": "CET4",
+  "rank": 338,
+  "pkg": "pkg-audio-a",
+  "file": "0224_level.mp3"
+ },
+ {
+  "id": "cet4:allow",
+  "word": "allow",
+  "level": "CET4",
+  "rank": 339,
+  "pkg": "pkg-audio-a",
+  "file": "0225_allow.mp3"
+ },
+ {
+  "id": "cet4:add",
+  "word": "add",
+  "level": "CET4",
+  "rank": 340,
+  "pkg": "pkg-audio-a",
+  "file": "0226_add.mp3"
+ },
+ {
+  "id": "cet4:office",
+  "word": "office",
+  "level": "CET4",
+  "rank": 341,
+  "pkg": "pkg-audio-a",
+  "file": "0227_office.mp3"
+ },
+ {
+  "id": "cet4:door",
+  "word": "door",
+  "level": "CET4",
+  "rank": 343,
+  "pkg": "pkg-audio-a",
+  "file": "0228_door.mp3"
+ },
+ {
+  "id": "cet4:health",
+  "word": "health",
+  "level": "CET4",
+  "rank": 344,
+  "pkg": "pkg-audio-a",
+  "file": "0229_health.mp3"
+ },
+ {
+  "id": "cet4:person",
+  "word": "person",
+  "level": "CET4",
+  "rank": 345,
+  "pkg": "pkg-audio-a",
+  "file": "0230_person.mp3"
+ },
+ {
+  "id": "cet4:art",
+  "word": "art",
+  "level": "CET4",
+  "rank": 346,
+  "pkg": "pkg-audio-a",
+  "file": "0231_art.mp3"
+ },
+ {
+  "id": "cet4:history",
+  "word": "history",
+  "level": "CET4",
+  "rank": 350,
+  "pkg": "pkg-audio-a",
+  "file": "0232_history.mp3"
+ },
+ {
+  "id": "cet4:party",
+  "word": "party",
+  "level": "CET4",
+  "rank": 351,
+  "pkg": "pkg-audio-a",
+  "file": "0233_party.mp3"
+ },
+ {
+  "id": "cet4:grow",
+  "word": "grow",
+  "level": "CET4",
+  "rank": 353,
+  "pkg": "pkg-audio-a",
+  "file": "0234_grow.mp3"
+ },
+ {
+  "id": "cet4:result",
+  "word": "result",
+  "level": "CET4",
+  "rank": 354,
+  "pkg": "pkg-audio-a",
+  "file": "0235_result.mp3"
+ },
+ {
+  "id": "cet4:open",
+  "word": "open",
+  "level": "CET4",
+  "rank": 355,
+  "pkg": "pkg-audio-a",
+  "file": "0236_open.mp3"
+ },
+ {
+  "id": "cet4:morning",
+  "word": "morning",
+  "level": "CET4",
+  "rank": 357,
+  "pkg": "pkg-audio-a",
+  "file": "0237_morning.mp3"
+ },
+ {
+  "id": "cet4:reason",
+  "word": "reason",
+  "level": "CET4",
+  "rank": 359,
+  "pkg": "pkg-audio-a",
+  "file": "0238_reason.mp3"
+ },
+ {
+  "id": "cet4:low",
+  "word": "low",
+  "level": "CET4",
+  "rank": 360,
+  "pkg": "pkg-audio-a",
+  "file": "0239_low.mp3"
+ },
+ {
+  "id": "cet4:girl",
+  "word": "girl",
+  "level": "CET4",
+  "rank": 363,
+  "pkg": "pkg-audio-a",
+  "file": "0240_girl.mp3"
+ },
+ {
+  "id": "cet4:guy",
+  "word": "guy",
+  "level": "CET4",
+  "rank": 364,
+  "pkg": "pkg-audio-a",
+  "file": "0241_guy.mp3"
+ },
+ {
+  "id": "cet4:britain",
+  "word": "britain",
+  "level": "CET4",
+  "rank": 365,
+  "pkg": "pkg-audio-a",
+  "file": "0242_britain.mp3"
+ },
+ {
+  "id": "cet4:early",
+  "word": "early",
+  "level": "CET4",
+  "rank": 365,
+  "pkg": "pkg-audio-a",
+  "file": "0243_early.mp3"
+ },
+ {
+  "id": "cet4:food",
+  "word": "food",
+  "level": "CET4",
+  "rank": 366,
+  "pkg": "pkg-audio-a",
+  "file": "0244_food.mp3"
+ },
+ {
+  "id": "cet4:himself",
+  "word": "himself",
+  "level": "CET4",
+  "rank": 367,
+  "pkg": "pkg-audio-a",
+  "file": "0245_himself.mp3"
+ },
+ {
+  "id": "cet4:moment",
+  "word": "moment",
+  "level": "CET4",
+  "rank": 369,
+  "pkg": "pkg-audio-a",
+  "file": "0246_moment.mp3"
+ },
+ {
+  "id": "cet4:air",
+  "word": "air",
+  "level": "CET4",
+  "rank": 370,
+  "pkg": "pkg-audio-a",
+  "file": "0247_air.mp3"
+ },
+ {
+  "id": "cet4:force",
+  "word": "force",
+  "level": "CET4",
+  "rank": 372,
+  "pkg": "pkg-audio-a",
+  "file": "0248_force.mp3"
+ },
+ {
+  "id": "cet4:offer",
+  "word": "offer",
+  "level": "CET4",
+  "rank": 373,
+  "pkg": "pkg-audio-a",
+  "file": "0249_offer.mp3"
+ },
+ {
+  "id": "cet4:enough",
+  "word": "enough",
+  "level": "CET4",
+  "rank": 374,
+  "pkg": "pkg-audio-a",
+  "file": "0250_enough.mp3"
+ },
+ {
+  "id": "cet4:education",
+  "word": "education",
+  "level": "CET4",
+  "rank": 376,
+  "pkg": "pkg-audio-a",
+  "file": "0251_education.mp3"
+ },
+ {
+  "id": "cet4:across",
+  "word": "across",
+  "level": "CET4",
+  "rank": 377,
+  "pkg": "pkg-audio-a",
+  "file": "0252_across.mp3"
+ },
+ {
+  "id": "cet4:although",
+  "word": "although",
+  "level": "CET4",
+  "rank": 378,
+  "pkg": "pkg-audio-a",
+  "file": "0253_although.mp3"
+ },
+ {
+  "id": "cet4:remember",
+  "word": "remember",
+  "level": "CET4",
+  "rank": 379,
+  "pkg": "pkg-audio-a",
+  "file": "0254_remember.mp3"
+ },
+ {
+  "id": "cet4:foot",
+  "word": "foot",
+  "level": "CET4",
+  "rank": 380,
+  "pkg": "pkg-audio-a",
+  "file": "0255_foot.mp3"
+ },
+ {
+  "id": "cet6:second",
+  "word": "second",
+  "level": "CET6",
+  "rank": 381,
+  "pkg": "pkg-audio-a",
+  "file": "0256_second.mp3"
+ },
+ {
+  "id": "cet4:boy",
+  "word": "boy",
+  "level": "CET4",
+  "rank": 382,
+  "pkg": "pkg-audio-a",
+  "file": "0257_boy.mp3"
+ },
+ {
+  "id": "cet4:maybe",
+  "word": "maybe",
+  "level": "CET4",
+  "rank": 383,
+  "pkg": "pkg-audio-a",
+  "file": "0258_maybe.mp3"
+ },
+ {
+  "id": "cet4:able",
+  "word": "able",
+  "level": "CET4",
+  "rank": 385,
+  "pkg": "pkg-audio-a",
+  "file": "0259_able.mp3"
+ },
+ {
+  "id": "cet4:age",
+  "word": "age",
+  "level": "CET4",
+  "rank": 386,
+  "pkg": "pkg-audio-a",
+  "file": "0260_age.mp3"
+ },
+ {
+  "id": "cet4:policy",
+  "word": "policy",
+  "level": "CET4",
+  "rank": 388,
+  "pkg": "pkg-audio-a",
+  "file": "0261_policy.mp3"
+ },
+ {
+  "id": "cet4:everything",
+  "word": "everything",
+  "level": "CET4",
+  "rank": 389,
+  "pkg": "pkg-audio-a",
+  "file": "0262_everything.mp3"
+ },
+ {
+  "id": "cet4:love",
+  "word": "love",
+  "level": "CET4",
+  "rank": 390,
+  "pkg": "pkg-audio-a",
+  "file": "0263_love.mp3"
+ },
+ {
+  "id": "cet4:process",
+  "word": "process",
+  "level": "CET4",
+  "rank": 391,
+  "pkg": "pkg-audio-a",
+  "file": "0264_process.mp3"
+ },
+ {
+  "id": "cet4:music",
+  "word": "music",
+  "level": "CET4",
+  "rank": 392,
+  "pkg": "pkg-audio-a",
+  "file": "0265_music.mp3"
+ },
+ {
+  "id": "cet4:consider",
+  "word": "consider",
+  "level": "CET4",
+  "rank": 394,
+  "pkg": "pkg-audio-a",
+  "file": "0266_consider.mp3"
+ },
+ {
+  "id": "cet4:appear",
+  "word": "appear",
+  "level": "CET4",
+  "rank": 395,
+  "pkg": "pkg-audio-a",
+  "file": "0267_appear.mp3"
+ },
+ {
+  "id": "cet4:actually",
+  "word": "actually",
+  "level": "CET4",
+  "rank": 396,
+  "pkg": "pkg-audio-a",
+  "file": "0268_actually.mp3"
+ },
+ {
+  "id": "cet4:buy",
+  "word": "buy",
+  "level": "CET4",
+  "rank": 397,
+  "pkg": "pkg-audio-a",
+  "file": "0269_buy.mp3"
+ },
+ {
+  "id": "cet4:probably",
+  "word": "probably",
+  "level": "CET4",
+  "rank": 398,
+  "pkg": "pkg-audio-a",
+  "file": "0270_probably.mp3"
+ },
+ {
+  "id": "cet4:human",
+  "word": "human",
+  "level": "CET4",
+  "rank": 399,
+  "pkg": "pkg-audio-a",
+  "file": "0271_human.mp3"
+ },
+ {
+  "id": "cet4:serve",
+  "word": "serve",
+  "level": "CET4",
+  "rank": 401,
+  "pkg": "pkg-audio-a",
+  "file": "0272_serve.mp3"
+ },
+ {
+  "id": "cet4:market",
+  "word": "market",
+  "level": "CET4",
+  "rank": 402,
+  "pkg": "pkg-audio-a",
+  "file": "0273_market.mp3"
+ },
+ {
+  "id": "cet4:die",
+  "word": "die",
+  "level": "CET4",
+  "rank": 403,
+  "pkg": "pkg-audio-a",
+  "file": "0274_die.mp3"
+ },
+ {
+  "id": "cet4:expect",
+  "word": "expect",
+  "level": "CET4",
+  "rank": 405,
+  "pkg": "pkg-audio-a",
+  "file": "0275_expect.mp3"
+ },
+ {
+  "id": "cet4:build",
+  "word": "build",
+  "level": "CET4",
+  "rank": 408,
+  "pkg": "pkg-audio-a",
+  "file": "0276_build.mp3"
+ },
+ {
+  "id": "cet4:fall",
+  "word": "fall",
+  "level": "CET4",
+  "rank": 410,
+  "pkg": "pkg-audio-a",
+  "file": "0277_fall.mp3"
+ },
+ {
+  "id": "cet4:england",
+  "word": "england",
+  "level": "CET4",
+  "rank": 411,
+  "pkg": "pkg-audio-a",
+  "file": "0278_england.mp3"
+ },
+ {
+  "id": "cet4:oh",
+  "word": "oh",
+  "level": "CET4",
+  "rank": 411,
+  "pkg": "pkg-audio-a",
+  "file": "0279_oh.mp3"
+ },
+ {
+  "id": "cet4:nation",
+  "word": "nation",
+  "level": "CET4",
+  "rank": 412,
+  "pkg": "pkg-audio-a",
+  "file": "0280_nation.mp3"
+ },
+ {
+  "id": "cet4:plan",
+  "word": "plan",
+  "level": "CET4",
+  "rank": 413,
+  "pkg": "pkg-audio-a",
+  "file": "0281_plan.mp3"
+ },
+ {
+  "id": "cet4:cut",
+  "word": "cut",
+  "level": "CET4",
+  "rank": 414,
+  "pkg": "pkg-audio-a",
+  "file": "0282_cut.mp3"
+ },
+ {
+  "id": "cet4:college",
+  "word": "college",
+  "level": "CET4",
+  "rank": 415,
+  "pkg": "pkg-audio-a",
+  "file": "0283_college.mp3"
+ },
+ {
+  "id": "cet4:interest",
+  "word": "interest",
+  "level": "CET4",
+  "rank": 416,
+  "pkg": "pkg-audio-a",
+  "file": "0284_interest.mp3"
+ },
+ {
+  "id": "cet4:death",
+  "word": "death",
+  "level": "CET4",
+  "rank": 417,
+  "pkg": "pkg-audio-a",
+  "file": "0285_death.mp3"
+ },
+ {
+  "id": "cet4:course",
+  "word": "course",
+  "level": "CET4",
+  "rank": 418,
+  "pkg": "pkg-audio-a",
+  "file": "0286_course.mp3"
+ },
+ {
+  "id": "cet4:experience",
+  "word": "experience",
+  "level": "CET4",
+  "rank": 420,
+  "pkg": "pkg-audio-a",
+  "file": "0287_experience.mp3"
+ },
+ {
+  "id": "cet4:behind",
+  "word": "behind",
+  "level": "CET4",
+  "rank": 421,
+  "pkg": "pkg-audio-a",
+  "file": "0288_behind.mp3"
+ },
+ {
+  "id": "cet4:reach",
+  "word": "reach",
+  "level": "CET4",
+  "rank": 422,
+  "pkg": "pkg-audio-a",
+  "file": "0289_reach.mp3"
+ },
+ {
+  "id": "cet4:local",
+  "word": "local",
+  "level": "CET4",
+  "rank": 423,
+  "pkg": "pkg-audio-a",
+  "file": "0290_local.mp3"
+ },
+ {
+  "id": "cet4:kill",
+  "word": "kill",
+  "level": "CET4",
+  "rank": 425,
+  "pkg": "pkg-audio-a",
+  "file": "0291_kill.mp3"
+ },
+ {
+  "id": "cet4:remain",
+  "word": "remain",
+  "level": "CET4",
+  "rank": 426,
+  "pkg": "pkg-audio-a",
+  "file": "0292_remain.mp3"
+ },
+ {
+  "id": "cet4:effect",
+  "word": "effect",
+  "level": "CET4",
+  "rank": 427,
+  "pkg": "pkg-audio-a",
+  "file": "0293_effect.mp3"
+ },
+ {
+  "id": "cet4:class",
+  "word": "class",
+  "level": "CET4",
+  "rank": 431,
+  "pkg": "pkg-audio-a",
+  "file": "0294_class.mp3"
+ },
+ {
+  "id": "cet4:control",
+  "word": "control",
+  "level": "CET4",
+  "rank": 432,
+  "pkg": "pkg-audio-a",
+  "file": "0295_control.mp3"
+ },
+ {
+  "id": "cet4:raise",
+  "word": "raise",
+  "level": "CET4",
+  "rank": 433,
+  "pkg": "pkg-audio-a",
+  "file": "0296_raise.mp3"
+ },
+ {
+  "id": "cet4:care",
+  "word": "care",
+  "level": "CET4",
+  "rank": 434,
+  "pkg": "pkg-audio-a",
+  "file": "0297_care.mp3"
+ },
+ {
+  "id": "cet4:perhaps",
+  "word": "perhaps",
+  "level": "CET4",
+  "rank": 435,
+  "pkg": "pkg-audio-a",
+  "file": "0298_perhaps.mp3"
+ },
+ {
+  "id": "cet4:late",
+  "word": "late",
+  "level": "CET4",
+  "rank": 437,
+  "pkg": "pkg-audio-a",
+  "file": "0299_late.mp3"
+ },
+ {
+  "id": "cet4:hard",
+  "word": "hard",
+  "level": "CET4",
+  "rank": 438,
+  "pkg": "pkg-audio-a",
+  "file": "0300_hard.mp3"
+ },
+ {
+  "id": "cet4:field",
+  "word": "field",
+  "level": "CET4",
+  "rank": 439,
+  "pkg": "pkg-audio-a",
+  "file": "0301_field.mp3"
+ },
+ {
+  "id": "cet4:else",
+  "word": "else",
+  "level": "CET4",
+  "rank": 440,
+  "pkg": "pkg-audio-a",
+  "file": "0302_else.mp3"
+ },
+ {
+  "id": "cet4:pass",
+  "word": "pass",
+  "level": "CET4",
+  "rank": 441,
+  "pkg": "pkg-audio-a",
+  "file": "0303_pass.mp3"
+ },
+ {
+  "id": "cet4:former",
+  "word": "former",
+  "level": "CET4",
+  "rank": 442,
+  "pkg": "pkg-audio-a",
+  "file": "0304_former.mp3"
+ },
+ {
+  "id": "cet4:major",
+  "word": "major",
+  "level": "CET4",
+  "rank": 444,
+  "pkg": "pkg-audio-a",
+  "file": "0305_major.mp3"
+ },
+ {
+  "id": "cet4:require",
+  "word": "require",
+  "level": "CET4",
+  "rank": 446,
+  "pkg": "pkg-audio-a",
+  "file": "0306_require.mp3"
+ },
+ {
+  "id": "cet4:along",
+  "word": "along",
+  "level": "CET4",
+  "rank": 447,
+  "pkg": "pkg-audio-a",
+  "file": "0307_along.mp3"
+ },
+ {
+  "id": "cet4:development",
+  "word": "development",
+  "level": "CET4",
+  "rank": 448,
+  "pkg": "pkg-audio-a",
+  "file": "0308_development.mp3"
+ },
+ {
+  "id": "cet4:report",
+  "word": "report",
+  "level": "CET4",
+  "rank": 450,
+  "pkg": "pkg-audio-a",
+  "file": "0309_report.mp3"
+ },
+ {
+  "id": "cet4:better",
+  "word": "better",
+  "level": "CET4",
+  "rank": 452,
+  "pkg": "pkg-audio-a",
+  "file": "0310_better.mp3"
+ },
+ {
+  "id": "cet4:economic",
+  "word": "economic",
+  "level": "CET4",
+  "rank": 453,
+  "pkg": "pkg-audio-a",
+  "file": "0311_economic.mp3"
+ },
+ {
+  "id": "cet4:effort",
+  "word": "effort",
+  "level": "CET4",
+  "rank": 454,
+  "pkg": "pkg-audio-a",
+  "file": "0312_effort.mp3"
+ },
+ {
+  "id": "cet4:decide",
+  "word": "decide",
+  "level": "CET4",
+  "rank": 456,
+  "pkg": "pkg-audio-a",
+  "file": "0313_decide.mp3"
+ },
+ {
+  "id": "cet4:rate",
+  "word": "rate",
+  "level": "CET4",
+  "rank": 457,
+  "pkg": "pkg-audio-a",
+  "file": "0314_rate.mp3"
+ },
+ {
+  "id": "cet4:possible",
+  "word": "possible",
+  "level": "CET4",
+  "rank": 459,
+  "pkg": "pkg-audio-a",
+  "file": "0315_possible.mp3"
+ },
+ {
+  "id": "cet4:heart",
+  "word": "heart",
+  "level": "CET4",
+  "rank": 460,
+  "pkg": "pkg-audio-a",
+  "file": "0316_heart.mp3"
+ },
+ {
+  "id": "cet4:drug",
+  "word": "drug",
+  "level": "CET4",
+  "rank": 461,
+  "pkg": "pkg-audio-a",
+  "file": "0317_drug.mp3"
+ },
+ {
+  "id": "cet4:leader",
+  "word": "leader",
+  "level": "CET4",
+  "rank": 463,
+  "pkg": "pkg-audio-a",
+  "file": "0318_leader.mp3"
+ },
+ {
+  "id": "cet4:light",
+  "word": "light",
+  "level": "CET4",
+  "rank": 464,
+  "pkg": "pkg-audio-a",
+  "file": "0319_light.mp3"
+ },
+ {
+  "id": "cet4:police",
+  "word": "police",
+  "level": "CET4",
+  "rank": 468,
+  "pkg": "pkg-audio-a",
+  "file": "0320_police.mp3"
+ },
+ {
+  "id": "cet4:mind",
+  "word": "mind",
+  "level": "CET4",
+  "rank": 469,
+  "pkg": "pkg-audio-a",
+  "file": "0321_mind.mp3"
+ },
+ {
+  "id": "cet4:finally",
+  "word": "finally",
+  "level": "CET4",
+  "rank": 470,
+  "pkg": "pkg-audio-a",
+  "file": "0322_finally.mp3"
+ },
+ {
+  "id": "cet4:pull",
+  "word": "pull",
+  "level": "CET4",
+  "rank": 471,
+  "pkg": "pkg-audio-a",
+  "file": "0323_pull.mp3"
+ },
+ {
+  "id": "cet4:free",
+  "word": "free",
+  "level": "CET4",
+  "rank": 473,
+  "pkg": "pkg-audio-a",
+  "file": "0324_free.mp3"
+ },
+ {
+  "id": "cet4:military",
+  "word": "military",
+  "level": "CET4",
+  "rank": 474,
+  "pkg": "pkg-audio-a",
+  "file": "0325_military.mp3"
+ },
+ {
+  "id": "cet4:price",
+  "word": "price",
+  "level": "CET4",
+  "rank": 475,
+  "pkg": "pkg-audio-a",
+  "file": "0326_price.mp3"
+ },
+ {
+  "id": "cet4:less",
+  "word": "less",
+  "level": "CET4",
+  "rank": 477,
+  "pkg": "pkg-audio-a",
+  "file": "0327_less.mp3"
+ },
+ {
+  "id": "cet4:according",
+  "word": "according",
+  "level": "CET4",
+  "rank": 478,
+  "pkg": "pkg-audio-a",
+  "file": "0328_according.mp3"
+ },
+ {
+  "id": "cet4:decision",
+  "word": "decision",
+  "level": "CET4",
+  "rank": 479,
+  "pkg": "pkg-audio-a",
+  "file": "0329_decision.mp3"
+ },
+ {
+  "id": "cet4:explain",
+  "word": "explain",
+  "level": "CET4",
+  "rank": 480,
+  "pkg": "pkg-audio-a",
+  "file": "0330_explain.mp3"
+ },
+ {
+  "id": "cet4:hope",
+  "word": "hope",
+  "level": "CET4",
+  "rank": 482,
+  "pkg": "pkg-audio-a",
+  "file": "0331_hope.mp3"
+ },
+ {
+  "id": "cet4:develop",
+  "word": "develop",
+  "level": "CET4",
+  "rank": 484,
+  "pkg": "pkg-audio-a",
+  "file": "0332_develop.mp3"
+ },
+ {
+  "id": "cet4:view",
+  "word": "view",
+  "level": "CET4",
+  "rank": 485,
+  "pkg": "pkg-audio-a",
+  "file": "0333_view.mp3"
+ },
+ {
+  "id": "cet4:relationship",
+  "word": "relationship",
+  "level": "CET4",
+  "rank": 486,
+  "pkg": "pkg-audio-a",
+  "file": "0334_relationship.mp3"
+ },
+ {
+  "id": "cet4:carry",
+  "word": "carry",
+  "level": "CET4",
+  "rank": 487,
+  "pkg": "pkg-audio-a",
+  "file": "0335_carry.mp3"
+ },
+ {
+  "id": "cet4:drive",
+  "word": "drive",
+  "level": "CET4",
+  "rank": 490,
+  "pkg": "pkg-audio-a",
+  "file": "0336_drive.mp3"
+ },
+ {
+  "id": "cet4:arm",
+  "word": "arm",
+  "level": "CET4",
+  "rank": 491,
+  "pkg": "pkg-audio-a",
+  "file": "0337_arm.mp3"
+ },
+ {
+  "id": "cet4:federal",
+  "word": "federal",
+  "level": "CET4",
+  "rank": 493,
+  "pkg": "pkg-audio-a",
+  "file": "0338_federal.mp3"
+ },
+ {
+  "id": "cet4:break",
+  "word": "break",
+  "level": "CET4",
+  "rank": 494,
+  "pkg": "pkg-audio-a",
+  "file": "0339_break.mp3"
+ },
+ {
+  "id": "cet4:difference",
+  "word": "difference",
+  "level": "CET4",
+  "rank": 496,
+  "pkg": "pkg-audio-a",
+  "file": "0340_difference.mp3"
+ },
+ {
+  "id": "cet4:receive",
+  "word": "receive",
+  "level": "CET4",
+  "rank": 497,
+  "pkg": "pkg-audio-a",
+  "file": "0341_receive.mp3"
+ },
+ {
+  "id": "cet4:value",
+  "word": "value",
+  "level": "CET4",
+  "rank": 499,
+  "pkg": "pkg-audio-a",
+  "file": "0342_value.mp3"
+ },
+ {
+  "id": "cet4:international",
+  "word": "international",
+  "level": "CET4",
+  "rank": 500,
+  "pkg": "pkg-audio-a",
+  "file": "0343_international.mp3"
+ },
+ {
+  "id": "cet4:building",
+  "word": "building",
+  "level": "CET4",
+  "rank": 501,
+  "pkg": "pkg-audio-a",
+  "file": "0344_building.mp3"
+ },
+ {
+  "id": "cet4:action",
+  "word": "action",
+  "level": "CET4",
+  "rank": 502,
+  "pkg": "pkg-audio-a",
+  "file": "0345_action.mp3"
+ },
+ {
+  "id": "cet4:full",
+  "word": "full",
+  "level": "CET4",
+  "rank": 503,
+  "pkg": "pkg-audio-a",
+  "file": "0346_full.mp3"
+ },
+ {
+  "id": "cet4:model",
+  "word": "model",
+  "level": "CET4",
+  "rank": 504,
+  "pkg": "pkg-audio-a",
+  "file": "0347_model.mp3"
+ },
+ {
+  "id": "cet4:join",
+  "word": "join",
+  "level": "CET4",
+  "rank": 505,
+  "pkg": "pkg-audio-a",
+  "file": "0348_join.mp3"
+ },
+ {
+  "id": "cet4:tax",
+  "word": "tax",
+  "level": "CET4",
+  "rank": 509,
+  "pkg": "pkg-audio-a",
+  "file": "0349_tax.mp3"
+ },
+ {
+  "id": "cet4:director",
+  "word": "director",
+  "level": "CET4",
+  "rank": 510,
+  "pkg": "pkg-audio-a",
+  "file": "0350_director.mp3"
+ },
+ {
+  "id": "cet4:position",
+  "word": "position",
+  "level": "CET4",
+  "rank": 512,
+  "pkg": "pkg-audio-a",
+  "file": "0351_position.mp3"
+ },
+ {
+  "id": "cet4:player",
+  "word": "player",
+  "level": "CET4",
+  "rank": 513,
+  "pkg": "pkg-audio-a",
+  "file": "0352_player.mp3"
+ },
+ {
+  "id": "cet4:agree",
+  "word": "agree",
+  "level": "CET4",
+  "rank": 514,
+  "pkg": "pkg-audio-a",
+  "file": "0353_agree.mp3"
+ },
+ {
+  "id": "cet4:especially",
+  "word": "especially",
+  "level": "CET4",
+  "rank": 515,
+  "pkg": "pkg-audio-a",
+  "file": "0354_especially.mp3"
+ },
+ {
+  "id": "cet4:record",
+  "word": "record",
+  "level": "CET4",
+  "rank": 516,
+  "pkg": "pkg-audio-a",
+  "file": "0355_record.mp3"
+ },
+ {
+  "id": "cet4:pick",
+  "word": "pick",
+  "level": "CET4",
+  "rank": 517,
+  "pkg": "pkg-audio-a",
+  "file": "0356_pick.mp3"
+ },
+ {
+  "id": "cet4:wear",
+  "word": "wear",
+  "level": "CET4",
+  "rank": 518,
+  "pkg": "pkg-audio-a",
+  "file": "0357_wear.mp3"
+ },
+ {
+  "id": "cet4:paper",
+  "word": "paper",
+  "level": "CET4",
+  "rank": 519,
+  "pkg": "pkg-audio-a",
+  "file": "0358_paper.mp3"
+ },
+ {
+  "id": "cet4:ground",
+  "word": "ground",
+  "level": "CET4",
+  "rank": 522,
+  "pkg": "pkg-audio-a",
+  "file": "0359_ground.mp3"
+ },
+ {
+  "id": "cet4:form",
+  "word": "form",
+  "level": "CET4",
+  "rank": 523,
+  "pkg": "pkg-audio-a",
+  "file": "0360_form.mp3"
+ },
+ {
+  "id": "cet4:support",
+  "word": "support",
+  "level": "CET4",
+  "rank": 524,
+  "pkg": "pkg-audio-a",
+  "file": "0361_support.mp3"
+ },
+ {
+  "id": "cet4:event",
+  "word": "event",
+  "level": "CET4",
+  "rank": 525,
+  "pkg": "pkg-audio-a",
+  "file": "0362_event.mp3"
+ },
+ {
+  "id": "cet4:official",
+  "word": "official",
+  "level": "CET4",
+  "rank": 526,
+  "pkg": "pkg-audio-a",
+  "file": "0363_official.mp3"
+ },
+ {
+  "id": "cet4:matter",
+  "word": "matter",
+  "level": "CET4",
+  "rank": 528,
+  "pkg": "pkg-audio-a",
+  "file": "0364_matter.mp3"
+ },
+ {
+  "id": "cet4:everyone",
+  "word": "everyone",
+  "level": "CET4",
+  "rank": 529,
+  "pkg": "pkg-audio-a",
+  "file": "0365_everyone.mp3"
+ },
+ {
+  "id": "cet4:center",
+  "word": "center",
+  "level": "CET4",
+  "rank": 530,
+  "pkg": "pkg-audio-a",
+  "file": "0366_center.mp3"
+ },
+ {
+  "id": "cet4:couple",
+  "word": "couple",
+  "level": "CET4",
+  "rank": 531,
+  "pkg": "pkg-audio-a",
+  "file": "0367_couple.mp3"
+ },
+ {
+  "id": "cet4:site",
+  "word": "site",
+  "level": "CET4",
+  "rank": 532,
+  "pkg": "pkg-audio-a",
+  "file": "0368_site.mp3"
+ },
+ {
+  "id": "cet4:project",
+  "word": "project",
+  "level": "CET4",
+  "rank": 534,
+  "pkg": "pkg-audio-a",
+  "file": "0369_project.mp3"
+ },
+ {
+  "id": "cet4:hit",
+  "word": "hit",
+  "level": "CET4",
+  "rank": 535,
+  "pkg": "pkg-audio-a",
+  "file": "0370_hit.mp3"
+ },
+ {
+  "id": "cet4:base",
+  "word": "base",
+  "level": "CET4",
+  "rank": 536,
+  "pkg": "pkg-audio-a",
+  "file": "0371_base.mp3"
+ },
+ {
+  "id": "cet4:activity",
+  "word": "activity",
+  "level": "CET4",
+  "rank": 537,
+  "pkg": "pkg-audio-a",
+  "file": "0372_activity.mp3"
+ },
+ {
+  "id": "cet4:court",
+  "word": "court",
+  "level": "CET4",
+  "rank": 541,
+  "pkg": "pkg-audio-a",
+  "file": "0373_court.mp3"
+ },
+ {
+  "id": "cet4:produce",
+  "word": "produce",
+  "level": "CET4",
+  "rank": 542,
+  "pkg": "pkg-audio-a",
+  "file": "0374_produce.mp3"
+ },
+ {
+  "id": "cet4:eat",
+  "word": "eat",
+  "level": "CET4",
+  "rank": 543,
+  "pkg": "pkg-audio-a",
+  "file": "0375_eat.mp3"
+ },
+ {
+  "id": "cet4:oil",
+  "word": "oil",
+  "level": "CET4",
+  "rank": 546,
+  "pkg": "pkg-audio-a",
+  "file": "0376_oil.mp3"
+ },
+ {
+  "id": "cet4:half",
+  "word": "half",
+  "level": "CET4",
+  "rank": 547,
+  "pkg": "pkg-audio-a",
+  "file": "0377_half.mp3"
+ },
+ {
+  "id": "cet4:situation",
+  "word": "situation",
+  "level": "CET4",
+  "rank": 548,
+  "pkg": "pkg-audio-a",
+  "file": "0378_situation.mp3"
+ },
+ {
+  "id": "cet4:easy",
+  "word": "easy",
+  "level": "CET4",
+  "rank": 549,
+  "pkg": "pkg-audio-a",
+  "file": "0379_easy.mp3"
+ },
+ {
+  "id": "cet4:cost",
+  "word": "cost",
+  "level": "CET4",
+  "rank": 550,
+  "pkg": "pkg-audio-a",
+  "file": "0380_cost.mp3"
+ },
+ {
+  "id": "cet4:industry",
+  "word": "industry",
+  "level": "CET4",
+  "rank": 551,
+  "pkg": "pkg-audio-a",
+  "file": "0381_industry.mp3"
+ },
+ {
+  "id": "cet4:figure",
+  "word": "figure",
+  "level": "CET4",
+  "rank": 552,
+  "pkg": "pkg-audio-a",
+  "file": "0382_figure.mp3"
+ },
+ {
+  "id": "cet4:image",
+  "word": "image",
+  "level": "CET4",
+  "rank": 555,
+  "pkg": "pkg-audio-a",
+  "file": "0383_image.mp3"
+ },
+ {
+  "id": "cet4:itself",
+  "word": "itself",
+  "level": "CET4",
+  "rank": 556,
+  "pkg": "pkg-audio-a",
+  "file": "0384_itself.mp3"
+ },
+ {
+  "id": "cet4:phone",
+  "word": "phone",
+  "level": "CET4",
+  "rank": 557,
+  "pkg": "pkg-audio-a",
+  "file": "0385_phone.mp3"
+ },
+ {
+  "id": "cet4:either",
+  "word": "either",
+  "level": "CET4",
+  "rank": 558,
+  "pkg": "pkg-audio-a",
+  "file": "0386_either.mp3"
+ },
+ {
+  "id": "cet4:europe",
+  "word": "europe",
+  "level": "CET4",
+  "rank": 558,
+  "pkg": "pkg-audio-a",
+  "file": "0387_europe.mp3"
+ },
+ {
+  "id": "cet4:data",
+  "word": "data",
+  "level": "CET4",
+  "rank": 559,
+  "pkg": "pkg-audio-a",
+  "file": "0388_data.mp3"
+ },
+ {
+  "id": "cet4:cover",
+  "word": "cover",
+  "level": "CET4",
+  "rank": 560,
+  "pkg": "pkg-audio-a",
+  "file": "0389_cover.mp3"
+ },
+ {
+  "id": "cet4:quite",
+  "word": "quite",
+  "level": "CET4",
+  "rank": 561,
+  "pkg": "pkg-audio-a",
+  "file": "0390_quite.mp3"
+ },
+ {
+  "id": "cet4:picture",
+  "word": "picture",
+  "level": "CET4",
+  "rank": 562,
+  "pkg": "pkg-audio-a",
+  "file": "0391_picture.mp3"
+ },
+ {
+  "id": "cet4:clear",
+  "word": "clear",
+  "level": "CET4",
+  "rank": 563,
+  "pkg": "pkg-audio-a",
+  "file": "0392_clear.mp3"
+ },
+ {
+  "id": "cet4:practice",
+  "word": "practice",
+  "level": "CET4",
+  "rank": 564,
+  "pkg": "pkg-audio-a",
+  "file": "0393_practice.mp3"
+ },
+ {
+  "id": "cet4:piece",
+  "word": "piece",
+  "level": "CET4",
+  "rank": 565,
+  "pkg": "pkg-audio-a",
+  "file": "0394_piece.mp3"
+ },
+ {
+  "id": "cet4:land",
+  "word": "land",
+  "level": "CET4",
+  "rank": 566,
+  "pkg": "pkg-audio-a",
+  "file": "0395_land.mp3"
+ },
+ {
+  "id": "cet4:recent",
+  "word": "recent",
+  "level": "CET4",
+  "rank": 567,
+  "pkg": "pkg-audio-a",
+  "file": "0396_recent.mp3"
+ },
+ {
+  "id": "cet4:describe",
+  "word": "describe",
+  "level": "CET4",
+  "rank": 568,
+  "pkg": "pkg-audio-a",
+  "file": "0397_describe.mp3"
+ },
+ {
+  "id": "cet4:product",
+  "word": "product",
+  "level": "CET4",
+  "rank": 569,
+  "pkg": "pkg-audio-a",
+  "file": "0398_product.mp3"
+ },
+ {
+  "id": "cet4:doctor",
+  "word": "doctor",
+  "level": "CET4",
+  "rank": 570,
+  "pkg": "pkg-audio-a",
+  "file": "0399_doctor.mp3"
+ },
+ {
+  "id": "cet4:patient",
+  "word": "patient",
+  "level": "CET4",
+  "rank": 572,
+  "pkg": "pkg-audio-a",
+  "file": "0400_patient.mp3"
+ },
+ {
+  "id": "cet4:news",
+  "word": "news",
+  "level": "CET4",
+  "rank": 574,
+  "pkg": "pkg-audio-a",
+  "file": "0401_news.mp3"
+ },
+ {
+  "id": "cet4:movie",
+  "word": "movie",
+  "level": "CET4",
+  "rank": 576,
+  "pkg": "pkg-audio-a",
+  "file": "0402_movie.mp3"
+ },
+ {
+  "id": "cet4:certain",
+  "word": "certain",
+  "level": "CET4",
+  "rank": 577,
+  "pkg": "pkg-audio-a",
+  "file": "0403_certain.mp3"
+ },
+ {
+  "id": "cet4:north",
+  "word": "north",
+  "level": "CET4",
+  "rank": 578,
+  "pkg": "pkg-audio-a",
+  "file": "0404_north.mp3"
+ },
+ {
+  "id": "cet4:personal",
+  "word": "personal",
+  "level": "CET4",
+  "rank": 580,
+  "pkg": "pkg-audio-a",
+  "file": "0405_personal.mp3"
+ },
+ {
+  "id": "cet4:simply",
+  "word": "simply",
+  "level": "CET4",
+  "rank": 583,
+  "pkg": "pkg-audio-a",
+  "file": "0406_simply.mp3"
+ },
+ {
+  "id": "cet4:technology",
+  "word": "technology",
+  "level": "CET4",
+  "rank": 585,
+  "pkg": "pkg-audio-a",
+  "file": "0407_technology.mp3"
+ },
+ {
+  "id": "cet4:catch",
+  "word": "catch",
+  "level": "CET4",
+  "rank": 586,
+  "pkg": "pkg-audio-a",
+  "file": "0408_catch.mp3"
+ },
+ {
+  "id": "cet4:baby",
+  "word": "baby",
+  "level": "CET4",
+  "rank": 588,
+  "pkg": "pkg-audio-a",
+  "file": "0409_baby.mp3"
+ },
+ {
+  "id": "cet4:computer",
+  "word": "computer",
+  "level": "CET4",
+  "rank": 589,
+  "pkg": "pkg-audio-a",
+  "file": "0410_computer.mp3"
+ },
+ {
+  "id": "cet4:type",
+  "word": "type",
+  "level": "CET4",
+  "rank": 590,
+  "pkg": "pkg-audio-a",
+  "file": "0411_type.mp3"
+ },
+ {
+  "id": "cet4:attention",
+  "word": "attention",
+  "level": "CET4",
+  "rank": 591,
+  "pkg": "pkg-audio-a",
+  "file": "0412_attention.mp3"
+ },
+ {
+  "id": "cet4:draw",
+  "word": "draw",
+  "level": "CET4",
+  "rank": 592,
+  "pkg": "pkg-audio-a",
+  "file": "0413_draw.mp3"
+ },
+ {
+  "id": "cet4:film",
+  "word": "film",
+  "level": "CET4",
+  "rank": 593,
+  "pkg": "pkg-audio-a",
+  "file": "0414_film.mp3"
+ },
+ {
+  "id": "cet4:republican",
+  "word": "republican",
+  "level": "CET4",
+  "rank": 594,
+  "pkg": "pkg-audio-a",
+  "file": "0415_republican.mp3"
+ },
+ {
+  "id": "cet4:organization",
+  "word": "organization",
+  "level": "CET4",
+  "rank": 595,
+  "pkg": "pkg-audio-a",
+  "file": "0416_organization.mp3"
+ },
+ {
+  "id": "cet4:source",
+  "word": "source",
+  "level": "CET4",
+  "rank": 597,
+  "pkg": "pkg-audio-a",
+  "file": "0417_source.mp3"
+ },
+ {
+  "id": "cet4:red",
+  "word": "red",
+  "level": "CET4",
+  "rank": 598,
+  "pkg": "pkg-audio-a",
+  "file": "0418_red.mp3"
+ },
+ {
+  "id": "cet4:nearly",
+  "word": "nearly",
+  "level": "CET4",
+  "rank": 599,
+  "pkg": "pkg-audio-a",
+  "file": "0419_nearly.mp3"
+ },
+ {
+  "id": "cet4:choose",
+  "word": "choose",
+  "level": "CET4",
+  "rank": 600,
+  "pkg": "pkg-audio-a",
+  "file": "0420_choose.mp3"
+ },
+ {
+  "id": "cet4:cause",
+  "word": "cause",
+  "level": "CET4",
+  "rank": 601,
+  "pkg": "pkg-audio-a",
+  "file": "0421_cause.mp3"
+ },
+ {
+  "id": "cet4:hair",
+  "word": "hair",
+  "level": "CET4",
+  "rank": 602,
+  "pkg": "pkg-audio-a",
+  "file": "0422_hair.mp3"
+ },
+ {
+  "id": "cet4:century",
+  "word": "century",
+  "level": "CET4",
+  "rank": 605,
+  "pkg": "pkg-audio-a",
+  "file": "0423_century.mp3"
+ },
+ {
+  "id": "cet4:evidence",
+  "word": "evidence",
+  "level": "CET4",
+  "rank": 606,
+  "pkg": "pkg-audio-a",
+  "file": "0424_evidence.mp3"
+ },
+ {
+  "id": "cet4:difficult",
+  "word": "difficult",
+  "level": "CET4",
+  "rank": 608,
+  "pkg": "pkg-audio-a",
+  "file": "0425_difficult.mp3"
+ },
+ {
+  "id": "cet4:listen",
+  "word": "listen",
+  "level": "CET4",
+  "rank": 609,
+  "pkg": "pkg-audio-a",
+  "file": "0426_listen.mp3"
+ },
+ {
+  "id": "cet4:culture",
+  "word": "culture",
+  "level": "CET4",
+  "rank": 611,
+  "pkg": "pkg-audio-a",
+  "file": "0427_culture.mp3"
+ },
+ {
+  "id": "cet4:billion",
+  "word": "billion",
+  "level": "CET4",
+  "rank": 612,
+  "pkg": "pkg-audio-a",
+  "file": "0428_billion.mp3"
+ },
+ {
+  "id": "cet4:chance",
+  "word": "chance",
+  "level": "CET4",
+  "rank": 613,
+  "pkg": "pkg-audio-a",
+  "file": "0429_chance.mp3"
+ },
+ {
+  "id": "cet4:brother",
+  "word": "brother",
+  "level": "CET4",
+  "rank": 614,
+  "pkg": "pkg-audio-a",
+  "file": "0430_brother.mp3"
+ },
+ {
+  "id": "cet4:energy",
+  "word": "energy",
+  "level": "CET4",
+  "rank": 615,
+  "pkg": "pkg-audio-a",
+  "file": "0431_energy.mp3"
+ },
+ {
+  "id": "cet4:realize",
+  "word": "realize",
+  "level": "CET4",
+  "rank": 616,
+  "pkg": "pkg-audio-a",
+  "file": "0432_realize.mp3"
+ },
+ {
+  "id": "cet4:period",
+  "word": "period",
+  "level": "CET4",
+  "rank": 617,
+  "pkg": "pkg-audio-a",
+  "file": "0433_period.mp3"
+ },
+ {
+  "id": "cet4:hundred",
+  "word": "hundred",
+  "level": "CET4",
+  "rank": 621,
+  "pkg": "pkg-audio-a",
+  "file": "0434_hundred.mp3"
+ },
+ {
+  "id": "cet4:available",
+  "word": "available",
+  "level": "CET4",
+  "rank": 622,
+  "pkg": "pkg-audio-a",
+  "file": "0435_available.mp3"
+ },
+ {
+  "id": "cet4:plant",
+  "word": "plant",
+  "level": "CET4",
+  "rank": 623,
+  "pkg": "pkg-audio-a",
+  "file": "0436_plant.mp3"
+ },
+ {
+  "id": "cet4:likely",
+  "word": "likely",
+  "level": "CET4",
+  "rank": 624,
+  "pkg": "pkg-audio-a",
+  "file": "0437_likely.mp3"
+ },
+ {
+  "id": "cet4:opportunity",
+  "word": "opportunity",
+  "level": "CET4",
+  "rank": 625,
+  "pkg": "pkg-audio-a",
+  "file": "0438_opportunity.mp3"
+ },
+ {
+  "id": "cet4:letter",
+  "word": "letter",
+  "level": "CET4",
+  "rank": 628,
+  "pkg": "pkg-audio-a",
+  "file": "0439_letter.mp3"
+ },
+ {
+  "id": "cet4:condition",
+  "word": "condition",
+  "level": "CET4",
+  "rank": 629,
+  "pkg": "pkg-audio-a",
+  "file": "0440_condition.mp3"
+ },
+ {
+  "id": "cet4:choice",
+  "word": "choice",
+  "level": "CET4",
+  "rank": 630,
+  "pkg": "pkg-audio-a",
+  "file": "0441_choice.mp3"
+ },
+ {
+  "id": "cet4:single",
+  "word": "single",
+  "level": "CET4",
+  "rank": 632,
+  "pkg": "pkg-audio-a",
+  "file": "0442_single.mp3"
+ },
+ {
+  "id": "cet6:rule",
+  "word": "rule",
+  "level": "CET6",
+  "rank": 633,
+  "pkg": "pkg-audio-a",
+  "file": "0443_rule.mp3"
+ },
+ {
+  "id": "cet4:daughter",
+  "word": "daughter",
+  "level": "CET4",
+  "rank": 634,
+  "pkg": "pkg-audio-a",
+  "file": "0444_daughter.mp3"
+ },
+ {
+  "id": "cet4:administration",
+  "word": "administration",
+  "level": "CET4",
+  "rank": 635,
+  "pkg": "pkg-audio-a",
+  "file": "0445_administration.mp3"
+ },
+ {
+  "id": "cet4:husband",
+  "word": "husband",
+  "level": "CET4",
+  "rank": 637,
+  "pkg": "pkg-audio-a",
+  "file": "0446_husband.mp3"
+ },
+ {
+  "id": "cet4:congress",
+  "word": "congress",
+  "level": "CET4",
+  "rank": 638,
+  "pkg": "pkg-audio-a",
+  "file": "0447_congress.mp3"
+ },
+ {
+  "id": "cet4:floor",
+  "word": "floor",
+  "level": "CET4",
+  "rank": 639,
+  "pkg": "pkg-audio-a",
+  "file": "0448_floor.mp3"
+ },
+ {
+  "id": "cet4:campaign",
+  "word": "campaign",
+  "level": "CET4",
+  "rank": 640,
+  "pkg": "pkg-audio-a",
+  "file": "0449_campaign.mp3"
+ },
+ {
+  "id": "cet4:material",
+  "word": "material",
+  "level": "CET4",
+  "rank": 641,
+  "pkg": "pkg-audio-a",
+  "file": "0450_material.mp3"
+ },
+ {
+  "id": "cet4:population",
+  "word": "population",
+  "level": "CET4",
+  "rank": 642,
+  "pkg": "pkg-audio-a",
+  "file": "0451_population.mp3"
+ },
+ {
+  "id": "cet4:economy",
+  "word": "economy",
+  "level": "CET4",
+  "rank": 645,
+  "pkg": "pkg-audio-a",
+  "file": "0452_economy.mp3"
+ },
+ {
+  "id": "cet4:medical",
+  "word": "medical",
+  "level": "CET4",
+  "rank": 646,
+  "pkg": "pkg-audio-a",
+  "file": "0453_medical.mp3"
+ },
+ {
+  "id": "cet4:hospital",
+  "word": "hospital",
+  "level": "CET4",
+  "rank": 647,
+  "pkg": "pkg-audio-a",
+  "file": "0454_hospital.mp3"
+ },
+ {
+  "id": "cet4:church",
+  "word": "church",
+  "level": "CET4",
+  "rank": 648,
+  "pkg": "pkg-audio-a",
+  "file": "0455_church.mp3"
+ },
+ {
+  "id": "cet4:close",
+  "word": "close",
+  "level": "CET4",
+  "rank": 649,
+  "pkg": "pkg-audio-a",
+  "file": "0456_close.mp3"
+ },
+ {
+  "id": "cet4:risk",
+  "word": "risk",
+  "level": "CET4",
+  "rank": 650,
+  "pkg": "pkg-audio-a",
+  "file": "0457_risk.mp3"
+ },
+ {
+  "id": "cet4:current",
+  "word": "current",
+  "level": "CET4",
+  "rank": 652,
+  "pkg": "pkg-audio-a",
+  "file": "0458_current.mp3"
+ },
+ {
+  "id": "cet4:fire",
+  "word": "fire",
+  "level": "CET4",
+  "rank": 653,
+  "pkg": "pkg-audio-a",
+  "file": "0459_fire.mp3"
+ },
+ {
+  "id": "cet4:future",
+  "word": "future",
+  "level": "CET4",
+  "rank": 654,
+  "pkg": "pkg-audio-a",
+  "file": "0460_future.mp3"
+ },
+ {
+  "id": "cet4:involve",
+  "word": "involve",
+  "level": "CET4",
+  "rank": 656,
+  "pkg": "pkg-audio-a",
+  "file": "0461_involve.mp3"
+ },
+ {
+  "id": "cet4:behavior",
+  "word": "behavior",
+  "level": "CET4",
+  "rank": 658,
+  "pkg": "pkg-audio-a",
+  "file": "0462_behavior.mp3"
+ },
+ {
+  "id": "cet4:anyone",
+  "word": "anyone",
+  "level": "CET4",
+  "rank": 659,
+  "pkg": "pkg-audio-a",
+  "file": "0463_anyone.mp3"
+ },
+ {
+  "id": "cet4:increase",
+  "word": "increase",
+  "level": "CET4",
+  "rank": 660,
+  "pkg": "pkg-audio-a",
+  "file": "0464_increase.mp3"
+ },
+ {
+  "id": "cet4:security",
+  "word": "security",
+  "level": "CET4",
+  "rank": 661,
+  "pkg": "pkg-audio-a",
+  "file": "0465_security.mp3"
+ },
+ {
+  "id": "cet4:myself",
+  "word": "myself",
+  "level": "CET4",
+  "rank": 662,
+  "pkg": "pkg-audio-a",
+  "file": "0466_myself.mp3"
+ },
+ {
+  "id": "cet4:bank",
+  "word": "bank",
+  "level": "CET4",
+  "rank": 663,
+  "pkg": "pkg-audio-a",
+  "file": "0467_bank.mp3"
+ },
+ {
+  "id": "cet4:certainly",
+  "word": "certainly",
+  "level": "CET4",
+  "rank": 664,
+  "pkg": "pkg-audio-a",
+  "file": "0468_certainly.mp3"
+ },
+ {
+  "id": "cet4:board",
+  "word": "board",
+  "level": "CET4",
+  "rank": 667,
+  "pkg": "pkg-audio-a",
+  "file": "0469_board.mp3"
+ },
+ {
+  "id": "cet4:seek",
+  "word": "seek",
+  "level": "CET4",
+  "rank": 668,
+  "pkg": "pkg-audio-a",
+  "file": "0470_seek.mp3"
+ },
+ {
+  "id": "cet4:per",
+  "word": "per",
+  "level": "CET4",
+  "rank": 669,
+  "pkg": "pkg-audio-a",
+  "file": "0471_per.mp3"
+ },
+ {
+  "id": "cet4:subject",
+  "word": "subject",
+  "level": "CET4",
+  "rank": 670,
+  "pkg": "pkg-audio-a",
+  "file": "0472_subject.mp3"
+ },
+ {
+  "id": "cet4:officer",
+  "word": "officer",
+  "level": "CET4",
+  "rank": 671,
+  "pkg": "pkg-audio-a",
+  "file": "0473_officer.mp3"
+ },
+ {
+  "id": "cet4:private",
+  "word": "private",
+  "level": "CET4",
+  "rank": 672,
+  "pkg": "pkg-audio-a",
+  "file": "0474_private.mp3"
+ },
+ {
+  "id": "cet4:deal",
+  "word": "deal",
+  "level": "CET4",
+  "rank": 674,
+  "pkg": "pkg-audio-a",
+  "file": "0475_deal.mp3"
+ },
+ {
+  "id": "cet4:performance",
+  "word": "performance",
+  "level": "CET4",
+  "rank": 675,
+  "pkg": "pkg-audio-a",
+  "file": "0476_performance.mp3"
+ },
+ {
+  "id": "cet4:fight",
+  "word": "fight",
+  "level": "CET4",
+  "rank": 676,
+  "pkg": "pkg-audio-a",
+  "file": "0477_fight.mp3"
+ },
+ {
+  "id": "cet4:past",
+  "word": "past",
+  "level": "CET4",
+  "rank": 680,
+  "pkg": "pkg-audio-a",
+  "file": "0478_past.mp3"
+ },
+ {
+  "id": "cet4:goal",
+  "word": "goal",
+  "level": "CET4",
+  "rank": 681,
+  "pkg": "pkg-audio-a",
+  "file": "0479_goal.mp3"
+ },
+ {
+  "id": "cet4:bed",
+  "word": "bed",
+  "level": "CET4",
+  "rank": 683,
+  "pkg": "pkg-audio-a",
+  "file": "0480_bed.mp3"
+ },
+ {
+  "id": "cet4:april",
+  "word": "april",
+  "level": "CET4",
+  "rank": 684,
+  "pkg": "pkg-audio-a",
+  "file": "0481_april.mp3"
+ },
+ {
+  "id": "cet4:order",
+  "word": "order",
+  "level": "CET4",
+  "rank": 684,
+  "pkg": "pkg-audio-a",
+  "file": "0482_order.mp3"
+ },
+ {
+  "id": "cet4:author",
+  "word": "author",
+  "level": "CET4",
+  "rank": 685,
+  "pkg": "pkg-audio-a",
+  "file": "0483_author.mp3"
+ },
+ {
+  "id": "cet4:fill",
+  "word": "fill",
+  "level": "CET4",
+  "rank": 686,
+  "pkg": "pkg-audio-a",
+  "file": "0484_fill.mp3"
+ },
+ {
+  "id": "cet4:represent",
+  "word": "represent",
+  "level": "CET4",
+  "rank": 687,
+  "pkg": "pkg-audio-a",
+  "file": "0485_represent.mp3"
+ },
+ {
+  "id": "cet4:focus",
+  "word": "focus",
+  "level": "CET4",
+  "rank": 688,
+  "pkg": "pkg-audio-a",
+  "file": "0486_focus.mp3"
+ },
+ {
+  "id": "cet4:foreign",
+  "word": "foreign",
+  "level": "CET4",
+  "rank": 689,
+  "pkg": "pkg-audio-a",
+  "file": "0487_foreign.mp3"
+ },
+ {
+  "id": "cet4:drop",
+  "word": "drop",
+  "level": "CET4",
+  "rank": 690,
+  "pkg": "pkg-audio-a",
+  "file": "0488_drop.mp3"
+ },
+ {
+  "id": "cet4:june",
+  "word": "june",
+  "level": "CET4",
+  "rank": 691,
+  "pkg": "pkg-audio-a",
+  "file": "0489_june.mp3"
+ },
+ {
+  "id": "cet4:blood",
+  "word": "blood",
+  "level": "CET4",
+  "rank": 692,
+  "pkg": "pkg-audio-a",
+  "file": "0490_blood.mp3"
+ },
+ {
+  "id": "cet4:agency",
+  "word": "agency",
+  "level": "CET4",
+  "rank": 694,
+  "pkg": "pkg-audio-a",
+  "file": "0491_agency.mp3"
+ },
+ {
+  "id": "cet4:push",
+  "word": "push",
+  "level": "CET4",
+  "rank": 695,
+  "pkg": "pkg-audio-a",
+  "file": "0492_push.mp3"
+ },
+ {
+  "id": "cet4:nature",
+  "word": "nature",
+  "level": "CET4",
+  "rank": 696,
+  "pkg": "pkg-audio-a",
+  "file": "0493_nature.mp3"
+ },
+ {
+  "id": "cet4:color",
+  "word": "color",
+  "level": "CET4",
+  "rank": 697,
+  "pkg": "pkg-audio-a",
+  "file": "0494_color.mp3"
+ },
+ {
+  "id": "cet4:recently",
+  "word": "recently",
+  "level": "CET4",
+  "rank": 699,
+  "pkg": "pkg-audio-a",
+  "file": "0495_recently.mp3"
+ },
+ {
+  "id": "cet4:store",
+  "word": "store",
+  "level": "CET4",
+  "rank": 700,
+  "pkg": "pkg-audio-a",
+  "file": "0496_store.mp3"
+ },
+ {
+  "id": "cet4:reduce",
+  "word": "reduce",
+  "level": "CET4",
+  "rank": 701,
+  "pkg": "pkg-audio-a",
+  "file": "0497_reduce.mp3"
+ },
+ {
+  "id": "cet4:sound",
+  "word": "sound",
+  "level": "CET4",
+  "rank": 702,
+  "pkg": "pkg-audio-a",
+  "file": "0498_sound.mp3"
+ },
+ {
+  "id": "cet4:note",
+  "word": "note",
+  "level": "CET4",
+  "rank": 703,
+  "pkg": "pkg-audio-a",
+  "file": "0499_note.mp3"
+ },
+ {
+  "id": "cet4:fine",
+  "word": "fine",
+  "level": "CET4",
+  "rank": 704,
+  "pkg": "pkg-audio-a",
+  "file": "0500_fine.mp3"
+ },
+ {
+  "id": "cet4:near",
+  "word": "near",
+  "level": "CET4",
+  "rank": 706,
+  "pkg": "pkg-audio-a",
+  "file": "0501_near.mp3"
+ },
+ {
+  "id": "cet4:movement",
+  "word": "movement",
+  "level": "CET4",
+  "rank": 707,
+  "pkg": "pkg-audio-a",
+  "file": "0502_movement.mp3"
+ },
+ {
+  "id": "cet4:page",
+  "word": "page",
+  "level": "CET4",
+  "rank": 708,
+  "pkg": "pkg-audio-a",
+  "file": "0503_page.mp3"
+ },
+ {
+  "id": "cet4:enter",
+  "word": "enter",
+  "level": "CET4",
+  "rank": 709,
+  "pkg": "pkg-audio-a",
+  "file": "0504_enter.mp3"
+ },
+ {
+  "id": "cet4:common",
+  "word": "common",
+  "level": "CET4",
+  "rank": 710,
+  "pkg": "pkg-audio-a",
+  "file": "0505_common.mp3"
+ },
+ {
+  "id": "cet4:poor",
+  "word": "poor",
+  "level": "CET4",
+  "rank": 713,
+  "pkg": "pkg-audio-a",
+  "file": "0506_poor.mp3"
+ },
+ {
+  "id": "cet4:natural",
+  "word": "natural",
+  "level": "CET4",
+  "rank": 715,
+  "pkg": "pkg-audio-a",
+  "file": "0507_natural.mp3"
+ },
+ {
+  "id": "cet4:race",
+  "word": "race",
+  "level": "CET4",
+  "rank": 716,
+  "pkg": "pkg-audio-a",
+  "file": "0508_race.mp3"
+ },
+ {
+  "id": "cet4:concern",
+  "word": "concern",
+  "level": "CET4",
+  "rank": 717,
+  "pkg": "pkg-audio-a",
+  "file": "0509_concern.mp3"
+ },
+ {
+  "id": "cet4:series",
+  "word": "series",
+  "level": "CET4",
+  "rank": 718,
+  "pkg": "pkg-audio-a",
+  "file": "0510_series.mp3"
+ },
+ {
+  "id": "cet4:significant",
+  "word": "significant",
+  "level": "CET4",
+  "rank": 719,
+  "pkg": "pkg-audio-a",
+  "file": "0511_significant.mp3"
+ },
+ {
+  "id": "cet4:similar",
+  "word": "similar",
+  "level": "CET4",
+  "rank": 720,
+  "pkg": "pkg-audio-a",
+  "file": "0512_similar.mp3"
+ },
+ {
+  "id": "cet4:hot",
+  "word": "hot",
+  "level": "CET4",
+  "rank": 721,
+  "pkg": "pkg-audio-a",
+  "file": "0513_hot.mp3"
+ },
+ {
+  "id": "cet4:language",
+  "word": "language",
+  "level": "CET4",
+  "rank": 722,
+  "pkg": "pkg-audio-a",
+  "file": "0514_language.mp3"
+ },
+ {
+  "id": "cet4:response",
+  "word": "response",
+  "level": "CET4",
+  "rank": 725,
+  "pkg": "pkg-audio-a",
+  "file": "0515_response.mp3"
+ },
+ {
+  "id": "cet4:dead",
+  "word": "dead",
+  "level": "CET4",
+  "rank": 726,
+  "pkg": "pkg-audio-a",
+  "file": "0516_dead.mp3"
+ },
+ {
+  "id": "cet4:animal",
+  "word": "animal",
+  "level": "CET4",
+  "rank": 728,
+  "pkg": "pkg-audio-a",
+  "file": "0517_animal.mp3"
+ },
+ {
+  "id": "cet4:factor",
+  "word": "factor",
+  "level": "CET4",
+  "rank": 729,
+  "pkg": "pkg-audio-a",
+  "file": "0518_factor.mp3"
+ },
+ {
+  "id": "cet4:decade",
+  "word": "decade",
+  "level": "CET4",
+  "rank": 730,
+  "pkg": "pkg-audio-a",
+  "file": "0519_decade.mp3"
+ },
+ {
+  "id": "cet4:article",
+  "word": "article",
+  "level": "CET4",
+  "rank": 731,
+  "pkg": "pkg-audio-a",
+  "file": "0520_article.mp3"
+ },
+ {
+  "id": "cet4:shoot",
+  "word": "shoot",
+  "level": "CET4",
+  "rank": 732,
+  "pkg": "pkg-audio-a",
+  "file": "0521_shoot.mp3"
+ },
+ {
+  "id": "cet4:east",
+  "word": "east",
+  "level": "CET4",
+  "rank": 733,
+  "pkg": "pkg-audio-a",
+  "file": "0522_east.mp3"
+ },
+ {
+  "id": "cet4:save",
+  "word": "save",
+  "level": "CET4",
+  "rank": 735,
+  "pkg": "pkg-audio-a",
+  "file": "0523_save.mp3"
+ },
+ {
+  "id": "cet4:artist",
+  "word": "artist",
+  "level": "CET4",
+  "rank": 736,
+  "pkg": "pkg-audio-a",
+  "file": "0524_artist.mp3"
+ },
+ {
+  "id": "cet4:eight",
+  "word": "eight",
+  "level": "CET4",
+  "rank": 739,
+  "pkg": "pkg-audio-a",
+  "file": "0525_eight.mp3"
+ },
+ {
+  "id": "cet4:stock",
+  "word": "stock",
+  "level": "CET4",
+  "rank": 740,
+  "pkg": "pkg-audio-a",
+  "file": "0526_stock.mp3"
+ },
+ {
+  "id": "cet4:career",
+  "word": "career",
+  "level": "CET4",
+  "rank": 741,
+  "pkg": "pkg-audio-a",
+  "file": "0527_career.mp3"
+ },
+ {
+  "id": "cet4:despite",
+  "word": "despite",
+  "level": "CET4",
+  "rank": 742,
+  "pkg": "pkg-audio-a",
+  "file": "0528_despite.mp3"
+ },
+ {
+  "id": "cet4:central",
+  "word": "central",
+  "level": "CET4",
+  "rank": 743,
+  "pkg": "pkg-audio-a",
+  "file": "0529_central.mp3"
+ },
+ {
+  "id": "cet4:thus",
+  "word": "thus",
+  "level": "CET4",
+  "rank": 744,
+  "pkg": "pkg-audio-a",
+  "file": "0530_thus.mp3"
+ },
+ {
+  "id": "cet4:treatment",
+  "word": "treatment",
+  "level": "CET4",
+  "rank": 745,
+  "pkg": "pkg-audio-a",
+  "file": "0531_treatment.mp3"
+ },
+ {
+  "id": "cet4:beyond",
+  "word": "beyond",
+  "level": "CET4",
+  "rank": 746,
+  "pkg": "pkg-audio-a",
+  "file": "0532_beyond.mp3"
+ },
+ {
+  "id": "cet4:happy",
+  "word": "happy",
+  "level": "CET4",
+  "rank": 747,
+  "pkg": "pkg-audio-a",
+  "file": "0533_happy.mp3"
+ },
+ {
+  "id": "cet4:exactly",
+  "word": "exactly",
+  "level": "CET4",
+  "rank": 748,
+  "pkg": "pkg-audio-a",
+  "file": "0534_exactly.mp3"
+ },
+ {
+  "id": "cet4:protect",
+  "word": "protect",
+  "level": "CET4",
+  "rank": 749,
+  "pkg": "pkg-audio-a",
+  "file": "0535_protect.mp3"
+ },
+ {
+  "id": "cet4:approach",
+  "word": "approach",
+  "level": "CET4",
+  "rank": 750,
+  "pkg": "pkg-audio-a",
+  "file": "0536_approach.mp3"
+ },
+ {
+  "id": "cet4:lie",
+  "word": "lie",
+  "level": "CET4",
+  "rank": 751,
+  "pkg": "pkg-audio-a",
+  "file": "0537_lie.mp3"
+ },
+ {
+  "id": "cet4:dog",
+  "word": "dog",
+  "level": "CET4",
+  "rank": 753,
+  "pkg": "pkg-audio-a",
+  "file": "0538_dog.mp3"
+ },
+ {
+  "id": "cet4:fund",
+  "word": "fund",
+  "level": "CET4",
+  "rank": 754,
+  "pkg": "pkg-audio-a",
+  "file": "0539_fund.mp3"
+ },
+ {
+  "id": "cet4:occur",
+  "word": "occur",
+  "level": "CET4",
+  "rank": 756,
+  "pkg": "pkg-audio-a",
+  "file": "0540_occur.mp3"
+ },
+ {
+  "id": "cet4:media",
+  "word": "media",
+  "level": "CET4",
+  "rank": 757,
+  "pkg": "pkg-audio-a",
+  "file": "0541_media.mp3"
+ },
+ {
+  "id": "cet4:ready",
+  "word": "ready",
+  "level": "CET4",
+  "rank": 758,
+  "pkg": "pkg-audio-a",
+  "file": "0542_ready.mp3"
+ },
+ {
+  "id": "cet4:sign",
+  "word": "sign",
+  "level": "CET4",
+  "rank": 759,
+  "pkg": "pkg-audio-a",
+  "file": "0543_sign.mp3"
+ },
+ {
+  "id": "cet4:list",
+  "word": "list",
+  "level": "CET4",
+  "rank": 761,
+  "pkg": "pkg-audio-a",
+  "file": "0544_list.mp3"
+ },
+ {
+  "id": "cet4:individual",
+  "word": "individual",
+  "level": "CET4",
+  "rank": 762,
+  "pkg": "pkg-audio-a",
+  "file": "0545_individual.mp3"
+ },
+ {
+  "id": "cet6:simple",
+  "word": "simple",
+  "level": "CET6",
+  "rank": 763,
+  "pkg": "pkg-audio-a",
+  "file": "0546_simple.mp3"
+ },
+ {
+  "id": "cet4:quality",
+  "word": "quality",
+  "level": "CET4",
+  "rank": 764,
+  "pkg": "pkg-audio-a",
+  "file": "0547_quality.mp3"
+ },
+ {
+  "id": "cet4:pressure",
+  "word": "pressure",
+  "level": "CET4",
+  "rank": 765,
+  "pkg": "pkg-audio-a",
+  "file": "0548_pressure.mp3"
+ },
+ {
+  "id": "cet4:accept",
+  "word": "accept",
+  "level": "CET4",
+  "rank": 766,
+  "pkg": "pkg-audio-a",
+  "file": "0549_accept.mp3"
+ },
+ {
+  "id": "cet4:answer",
+  "word": "answer",
+  "level": "CET4",
+  "rank": 767,
+  "pkg": "pkg-audio-a",
+  "file": "0550_answer.mp3"
+ },
+ {
+  "id": "cet4:resource",
+  "word": "resource",
+  "level": "CET4",
+  "rank": 769,
+  "pkg": "pkg-audio-a",
+  "file": "0551_resource.mp3"
+ },
+ {
+  "id": "cet4:identify",
+  "word": "identify",
+  "level": "CET4",
+  "rank": 770,
+  "pkg": "pkg-audio-a",
+  "file": "0552_identify.mp3"
+ },
+ {
+  "id": "cet4:left",
+  "word": "left",
+  "level": "CET4",
+  "rank": 771,
+  "pkg": "pkg-audio-a",
+  "file": "0553_left.mp3"
+ },
+ {
+  "id": "cet4:meeting",
+  "word": "meeting",
+  "level": "CET4",
+  "rank": 772,
+  "pkg": "pkg-audio-a",
+  "file": "0554_meeting.mp3"
+ },
+ {
+  "id": "cet4:mile",
+  "word": "mile",
+  "level": "CET4",
+  "rank": 772,
+  "pkg": "pkg-audio-a",
+  "file": "0555_mile.mp3"
+ },
+ {
+  "id": "cet4:determine",
+  "word": "determine",
+  "level": "CET4",
+  "rank": 773,
+  "pkg": "pkg-audio-a",
+  "file": "0556_determine.mp3"
+ },
+ {
+  "id": "cet4:prepare",
+  "word": "prepare",
+  "level": "CET4",
+  "rank": 774,
+  "pkg": "pkg-audio-a",
+  "file": "0557_prepare.mp3"
+ },
+ {
+  "id": "cet4:disease",
+  "word": "disease",
+  "level": "CET4",
+  "rank": 775,
+  "pkg": "pkg-audio-a",
+  "file": "0558_disease.mp3"
+ },
+ {
+  "id": "cet4:whatever",
+  "word": "whatever",
+  "level": "CET4",
+  "rank": 776,
+  "pkg": "pkg-audio-a",
+  "file": "0559_whatever.mp3"
+ },
+ {
+  "id": "cet4:argue",
+  "word": "argue",
+  "level": "CET4",
+  "rank": 778,
+  "pkg": "pkg-audio-a",
+  "file": "0560_argue.mp3"
+ },
+ {
+  "id": "cet4:recognize",
+  "word": "recognize",
+  "level": "CET4",
+  "rank": 779,
+  "pkg": "pkg-audio-a",
+  "file": "0561_recognize.mp3"
+ },
+ {
+  "id": "cet4:cup",
+  "word": "cup",
+  "level": "CET4",
+  "rank": 780,
+  "pkg": "pkg-audio-a",
+  "file": "0562_cup.mp3"
+ },
+ {
+  "id": "cet4:particularly",
+  "word": "particularly",
+  "level": "CET4",
+  "rank": 781,
+  "pkg": "pkg-audio-a",
+  "file": "0563_particularly.mp3"
+ },
+ {
+  "id": "cet4:amount",
+  "word": "amount",
+  "level": "CET4",
+  "rank": 782,
+  "pkg": "pkg-audio-a",
+  "file": "0564_amount.mp3"
+ },
+ {
+  "id": "cet4:ability",
+  "word": "ability",
+  "level": "CET4",
+  "rank": 783,
+  "pkg": "pkg-audio-a",
+  "file": "0565_ability.mp3"
+ },
+ {
+  "id": "cet4:staff",
+  "word": "staff",
+  "level": "CET4",
+  "rank": 784,
+  "pkg": "pkg-audio-a",
+  "file": "0566_staff.mp3"
+ },
+ {
+  "id": "cet4:indicate",
+  "word": "indicate",
+  "level": "CET4",
+  "rank": 785,
+  "pkg": "pkg-audio-a",
+  "file": "0567_indicate.mp3"
+ },
+ {
+  "id": "cet4:character",
+  "word": "character",
+  "level": "CET4",
+  "rank": 786,
+  "pkg": "pkg-audio-a",
+  "file": "0568_character.mp3"
+ },
+ {
+  "id": "cet4:growth",
+  "word": "growth",
+  "level": "CET4",
+  "rank": 787,
+  "pkg": "pkg-audio-a",
+  "file": "0569_growth.mp3"
+ },
+ {
+  "id": "cet4:loss",
+  "word": "loss",
+  "level": "CET4",
+  "rank": 788,
+  "pkg": "pkg-audio-a",
+  "file": "0570_loss.mp3"
+ },
+ {
+  "id": "cet4:degree",
+  "word": "degree",
+  "level": "CET4",
+  "rank": 789,
+  "pkg": "pkg-audio-a",
+  "file": "0571_degree.mp3"
+ },
+ {
+  "id": "cet6:wonder",
+  "word": "wonder",
+  "level": "CET6",
+  "rank": 790,
+  "pkg": "pkg-audio-a",
+  "file": "0572_wonder.mp3"
+ },
+ {
+  "id": "cet4:attack",
+  "word": "attack",
+  "level": "CET4",
+  "rank": 791,
+  "pkg": "pkg-audio-a",
+  "file": "0573_attack.mp3"
+ },
+ {
+  "id": "cet4:herself",
+  "word": "herself",
+  "level": "CET4",
+  "rank": 792,
+  "pkg": "pkg-audio-a",
+  "file": "0574_herself.mp3"
+ },
+ {
+  "id": "cet4:region",
+  "word": "region",
+  "level": "CET4",
+  "rank": 793,
+  "pkg": "pkg-audio-a",
+  "file": "0575_region.mp3"
+ },
+ {
+  "id": "cet4:box",
+  "word": "box",
+  "level": "CET4",
+  "rank": 795,
+  "pkg": "pkg-audio-a",
+  "file": "0576_box.mp3"
+ },
+ {
+  "id": "cet4:pretty",
+  "word": "pretty",
+  "level": "CET4",
+  "rank": 797,
+  "pkg": "pkg-audio-a",
+  "file": "0577_pretty.mp3"
+ },
+ {
+  "id": "cet4:everybody",
+  "word": "everybody",
+  "level": "CET4",
+  "rank": 799,
+  "pkg": "pkg-audio-a",
+  "file": "0578_everybody.mp3"
+ },
+ {
+  "id": "cet4:trade",
+  "word": "trade",
+  "level": "CET4",
+  "rank": 800,
+  "pkg": "pkg-audio-a",
+  "file": "0579_trade.mp3"
+ },
+ {
+  "id": "cet4:election",
+  "word": "election",
+  "level": "CET4",
+  "rank": 801,
+  "pkg": "pkg-audio-a",
+  "file": "0580_election.mp3"
+ },
+ {
+  "id": "cet4:physical",
+  "word": "physical",
+  "level": "CET4",
+  "rank": 802,
+  "pkg": "pkg-audio-a",
+  "file": "0581_physical.mp3"
+ },
+ {
+  "id": "cet4:lay",
+  "word": "lay",
+  "level": "CET4",
+  "rank": 803,
+  "pkg": "pkg-audio-a",
+  "file": "0582_lay.mp3"
+ },
+ {
+  "id": "cet4:general",
+  "word": "general",
+  "level": "CET4",
+  "rank": 804,
+  "pkg": "pkg-audio-a",
+  "file": "0583_general.mp3"
+ },
+ {
+  "id": "cet4:feeling",
+  "word": "feeling",
+  "level": "CET4",
+  "rank": 805,
+  "pkg": "pkg-audio-a",
+  "file": "0584_feeling.mp3"
+ },
+ {
+  "id": "cet4:message",
+  "word": "message",
+  "level": "CET4",
+  "rank": 807,
+  "pkg": "pkg-audio-a",
+  "file": "0585_message.mp3"
+ },
+ {
+  "id": "cet4:fail",
+  "word": "fail",
+  "level": "CET4",
+  "rank": 808,
+  "pkg": "pkg-audio-a",
+  "file": "0586_fail.mp3"
+ },
+ {
+  "id": "cet4:outside",
+  "word": "outside",
+  "level": "CET4",
+  "rank": 809,
+  "pkg": "pkg-audio-a",
+  "file": "0587_outside.mp3"
+ },
+ {
+  "id": "cet4:arrive",
+  "word": "arrive",
+  "level": "CET4",
+  "rank": 810,
+  "pkg": "pkg-audio-a",
+  "file": "0588_arrive.mp3"
+ },
+ {
+  "id": "cet4:analysis",
+  "word": "analysis",
+  "level": "CET4",
+  "rank": 811,
+  "pkg": "pkg-audio-a",
+  "file": "0589_analysis.mp3"
+ },
+ {
+  "id": "cet4:benefit",
+  "word": "benefit",
+  "level": "CET4",
+  "rank": 812,
+  "pkg": "pkg-audio-a",
+  "file": "0590_benefit.mp3"
+ },
+ {
+  "id": "cet4:forward",
+  "word": "forward",
+  "level": "CET4",
+  "rank": 815,
+  "pkg": "pkg-audio-a",
+  "file": "0591_forward.mp3"
+ },
+ {
+  "id": "cet4:lawyer",
+  "word": "lawyer",
+  "level": "CET4",
+  "rank": 816,
+  "pkg": "pkg-audio-a",
+  "file": "0592_lawyer.mp3"
+ },
+ {
+  "id": "cet4:present",
+  "word": "present",
+  "level": "CET4",
+  "rank": 817,
+  "pkg": "pkg-audio-a",
+  "file": "0593_present.mp3"
+ },
+ {
+  "id": "cet4:section",
+  "word": "section",
+  "level": "CET4",
+  "rank": 818,
+  "pkg": "pkg-audio-a",
+  "file": "0594_section.mp3"
+ },
+ {
+  "id": "cet6:environmental",
+  "word": "environmental",
+  "level": "CET6",
+  "rank": 819,
+  "pkg": "pkg-audio-a",
+  "file": "0595_environmental.mp3"
+ },
+ {
+  "id": "cet4:glass",
+  "word": "glass",
+  "level": "CET4",
+  "rank": 820,
+  "pkg": "pkg-audio-a",
+  "file": "0596_glass.mp3"
+ },
+ {
+  "id": "cet4:professor",
+  "word": "professor",
+  "level": "CET4",
+  "rank": 825,
+  "pkg": "pkg-audio-a",
+  "file": "0597_professor.mp3"
+ },
+ {
+  "id": "cet4:operation",
+  "word": "operation",
+  "level": "CET4",
+  "rank": 826,
+  "pkg": "pkg-audio-a",
+  "file": "0598_operation.mp3"
+ },
+ {
+  "id": "cet4:financial",
+  "word": "financial",
+  "level": "CET4",
+  "rank": 827,
+  "pkg": "pkg-audio-a",
+  "file": "0599_financial.mp3"
+ },
+ {
+  "id": "cet4:crime",
+  "word": "crime",
+  "level": "CET4",
+  "rank": 828,
+  "pkg": "pkg-audio-a",
+  "file": "0600_crime.mp3"
+ },
+ {
+  "id": "cet4:france",
+  "word": "france",
+  "level": "CET4",
+  "rank": 829,
+  "pkg": "pkg-audio-b",
+  "file": "0601_france.mp3"
+ },
+ {
+  "id": "cet4:stage",
+  "word": "stage",
+  "level": "CET4",
+  "rank": 829,
+  "pkg": "pkg-audio-b",
+  "file": "0602_stage.mp3"
+ },
+ {
+  "id": "cet4:compare",
+  "word": "compare",
+  "level": "CET4",
+  "rank": 831,
+  "pkg": "pkg-audio-b",
+  "file": "0603_compare.mp3"
+ },
+ {
+  "id": "cet4:authority",
+  "word": "authority",
+  "level": "CET4",
+  "rank": 832,
+  "pkg": "pkg-audio-b",
+  "file": "0604_authority.mp3"
+ },
+ {
+  "id": "cet4:miss",
+  "word": "miss",
+  "level": "CET4",
+  "rank": 833,
+  "pkg": "pkg-audio-b",
+  "file": "0605_miss.mp3"
+ },
+ {
+  "id": "cet4:design",
+  "word": "design",
+  "level": "CET4",
+  "rank": 834,
+  "pkg": "pkg-audio-b",
+  "file": "0606_design.mp3"
+ },
+ {
+  "id": "cet4:sort",
+  "word": "sort",
+  "level": "CET4",
+  "rank": 835,
+  "pkg": "pkg-audio-b",
+  "file": "0607_sort.mp3"
+ },
+ {
+  "id": "cet4:act",
+  "word": "act",
+  "level": "CET4",
+  "rank": 837,
+  "pkg": "pkg-audio-b",
+  "file": "0608_act.mp3"
+ },
+ {
+  "id": "cet4:knowledge",
+  "word": "knowledge",
+  "level": "CET4",
+  "rank": 839,
+  "pkg": "pkg-audio-b",
+  "file": "0609_knowledge.mp3"
+ },
+ {
+  "id": "cet4:gun",
+  "word": "gun",
+  "level": "CET4",
+  "rank": 840,
+  "pkg": "pkg-audio-b",
+  "file": "0610_gun.mp3"
+ },
+ {
+  "id": "cet4:blue",
+  "word": "blue",
+  "level": "CET4",
+  "rank": 842,
+  "pkg": "pkg-audio-b",
+  "file": "0611_blue.mp3"
+ },
+ {
+  "id": "cet4:strategy",
+  "word": "strategy",
+  "level": "CET4",
+  "rank": 844,
+  "pkg": "pkg-audio-b",
+  "file": "0612_strategy.mp3"
+ },
+ {
+  "id": "cet4:clearly",
+  "word": "clearly",
+  "level": "CET4",
+  "rank": 846,
+  "pkg": "pkg-audio-b",
+  "file": "0613_clearly.mp3"
+ },
+ {
+  "id": "cet4:discuss",
+  "word": "discuss",
+  "level": "CET4",
+  "rank": 847,
+  "pkg": "pkg-audio-b",
+  "file": "0614_discuss.mp3"
+ },
+ {
+  "id": "cet4:july",
+  "word": "july",
+  "level": "CET4",
+  "rank": 847,
+  "pkg": "pkg-audio-b",
+  "file": "0615_july.mp3"
+ },
+ {
+  "id": "cet4:indeed",
+  "word": "indeed",
+  "level": "CET4",
+  "rank": 848,
+  "pkg": "pkg-audio-b",
+  "file": "0616_indeed.mp3"
+ },
+ {
+  "id": "cet4:truth",
+  "word": "truth",
+  "level": "CET4",
+  "rank": 850,
+  "pkg": "pkg-audio-b",
+  "file": "0617_truth.mp3"
+ },
+ {
+  "id": "cet4:example",
+  "word": "example",
+  "level": "CET4",
+  "rank": 852,
+  "pkg": "pkg-audio-b",
+  "file": "0618_example.mp3"
+ },
+ {
+  "id": "cet4:democratic",
+  "word": "democratic",
+  "level": "CET4",
+  "rank": 853,
+  "pkg": "pkg-audio-b",
+  "file": "0619_democratic.mp3"
+ },
+ {
+  "id": "cet4:check",
+  "word": "check",
+  "level": "CET4",
+  "rank": 854,
+  "pkg": "pkg-audio-b",
+  "file": "0620_check.mp3"
+ },
+ {
+  "id": "cet4:environment",
+  "word": "environment",
+  "level": "CET4",
+  "rank": 855,
+  "pkg": "pkg-audio-b",
+  "file": "0621_environment.mp3"
+ },
+ {
+  "id": "cet4:leg",
+  "word": "leg",
+  "level": "CET4",
+  "rank": 856,
+  "pkg": "pkg-audio-b",
+  "file": "0622_leg.mp3"
+ },
+ {
+  "id": "cet4:dark",
+  "word": "dark",
+  "level": "CET4",
+  "rank": 857,
+  "pkg": "pkg-audio-b",
+  "file": "0623_dark.mp3"
+ },
+ {
+  "id": "cet4:various",
+  "word": "various",
+  "level": "CET4",
+  "rank": 859,
+  "pkg": "pkg-audio-b",
+  "file": "0624_various.mp3"
+ },
+ {
+  "id": "cet4:rather",
+  "word": "rather",
+  "level": "CET4",
+  "rank": 860,
+  "pkg": "pkg-audio-b",
+  "file": "0625_rather.mp3"
+ },
+ {
+  "id": "cet4:laugh",
+  "word": "laugh",
+  "level": "CET4",
+  "rank": 861,
+  "pkg": "pkg-audio-b",
+  "file": "0626_laugh.mp3"
+ },
+ {
+  "id": "cet4:guess",
+  "word": "guess",
+  "level": "CET4",
+  "rank": 862,
+  "pkg": "pkg-audio-b",
+  "file": "0627_guess.mp3"
+ },
+ {
+  "id": "cet4:executive",
+  "word": "executive",
+  "level": "CET4",
+  "rank": 863,
+  "pkg": "pkg-audio-b",
+  "file": "0628_executive.mp3"
+ },
+ {
+  "id": "cet4:prove",
+  "word": "prove",
+  "level": "CET4",
+  "rank": 866,
+  "pkg": "pkg-audio-b",
+  "file": "0629_prove.mp3"
+ },
+ {
+  "id": "cet4:hang",
+  "word": "hang",
+  "level": "CET4",
+  "rank": 867,
+  "pkg": "pkg-audio-b",
+  "file": "0630_hang.mp3"
+ },
+ {
+  "id": "cet4:entire",
+  "word": "entire",
+  "level": "CET4",
+  "rank": 868,
+  "pkg": "pkg-audio-b",
+  "file": "0631_entire.mp3"
+ },
+ {
+  "id": "cet4:forget",
+  "word": "forget",
+  "level": "CET4",
+  "rank": 872,
+  "pkg": "pkg-audio-b",
+  "file": "0632_forget.mp3"
+ },
+ {
+  "id": "cet4:claim",
+  "word": "claim",
+  "level": "CET4",
+  "rank": 874,
+  "pkg": "pkg-audio-b",
+  "file": "0633_claim.mp3"
+ },
+ {
+  "id": "cet4:remove",
+  "word": "remove",
+  "level": "CET4",
+  "rank": 876,
+  "pkg": "pkg-audio-b",
+  "file": "0634_remove.mp3"
+ },
+ {
+  "id": "cet4:manager",
+  "word": "manager",
+  "level": "CET4",
+  "rank": 877,
+  "pkg": "pkg-audio-b",
+  "file": "0635_manager.mp3"
+ },
+ {
+  "id": "cet4:enjoy",
+  "word": "enjoy",
+  "level": "CET4",
+  "rank": 881,
+  "pkg": "pkg-audio-b",
+  "file": "0636_enjoy.mp3"
+ },
+ {
+  "id": "cet4:network",
+  "word": "network",
+  "level": "CET4",
+  "rank": 882,
+  "pkg": "pkg-audio-b",
+  "file": "0637_network.mp3"
+ },
+ {
+  "id": "cet4:legal",
+  "word": "legal",
+  "level": "CET4",
+  "rank": 883,
+  "pkg": "pkg-audio-b",
+  "file": "0638_legal.mp3"
+ },
+ {
+  "id": "cet4:religious",
+  "word": "religious",
+  "level": "CET4",
+  "rank": 884,
+  "pkg": "pkg-audio-b",
+  "file": "0639_religious.mp3"
+ },
+ {
+  "id": "cet4:cold",
+  "word": "cold",
+  "level": "CET4",
+  "rank": 885,
+  "pkg": "pkg-audio-b",
+  "file": "0640_cold.mp3"
+ },
+ {
+  "id": "cet4:final",
+  "word": "final",
+  "level": "CET4",
+  "rank": 887,
+  "pkg": "pkg-audio-b",
+  "file": "0641_final.mp3"
+ },
+ {
+  "id": "cet4:main",
+  "word": "main",
+  "level": "CET4",
+  "rank": 888,
+  "pkg": "pkg-audio-b",
+  "file": "0642_main.mp3"
+ },
+ {
+  "id": "cet4:green",
+  "word": "green",
+  "level": "CET4",
+  "rank": 890,
+  "pkg": "pkg-audio-b",
+  "file": "0643_green.mp3"
+ },
+ {
+  "id": "cet4:memory",
+  "word": "memory",
+  "level": "CET4",
+  "rank": 891,
+  "pkg": "pkg-audio-b",
+  "file": "0644_memory.mp3"
+ },
+ {
+  "id": "cet4:card",
+  "word": "card",
+  "level": "CET4",
+  "rank": 892,
+  "pkg": "pkg-audio-b",
+  "file": "0645_card.mp3"
+ },
+ {
+  "id": "cet4:above",
+  "word": "above",
+  "level": "CET4",
+  "rank": 893,
+  "pkg": "pkg-audio-b",
+  "file": "0646_above.mp3"
+ },
+ {
+  "id": "cet4:cell",
+  "word": "cell",
+  "level": "CET4",
+  "rank": 895,
+  "pkg": "pkg-audio-b",
+  "file": "0647_cell.mp3"
+ },
+ {
+  "id": "cet4:establish",
+  "word": "establish",
+  "level": "CET4",
+  "rank": 896,
+  "pkg": "pkg-audio-b",
+  "file": "0648_establish.mp3"
+ },
+ {
+  "id": "cet4:nice",
+  "word": "nice",
+  "level": "CET4",
+  "rank": 897,
+  "pkg": "pkg-audio-b",
+  "file": "0649_nice.mp3"
+ },
+ {
+  "id": "cet4:trial",
+  "word": "trial",
+  "level": "CET4",
+  "rank": 898,
+  "pkg": "pkg-audio-b",
+  "file": "0650_trial.mp3"
+ },
+ {
+  "id": "cet4:expert",
+  "word": "expert",
+  "level": "CET4",
+  "rank": 899,
+  "pkg": "pkg-audio-b",
+  "file": "0651_expert.mp3"
+ },
+ {
+  "id": "cet4:spring",
+  "word": "spring",
+  "level": "CET4",
+  "rank": 901,
+  "pkg": "pkg-audio-b",
+  "file": "0652_spring.mp3"
+ },
+ {
+  "id": "cet4:firm",
+  "word": "firm",
+  "level": "CET4",
+  "rank": 902,
+  "pkg": "pkg-audio-b",
+  "file": "0653_firm.mp3"
+ },
+ {
+  "id": "cet4:radio",
+  "word": "radio",
+  "level": "CET4",
+  "rank": 904,
+  "pkg": "pkg-audio-b",
+  "file": "0654_radio.mp3"
+ },
+ {
+  "id": "cet6:visit",
+  "word": "visit",
+  "level": "CET6",
+  "rank": 905,
+  "pkg": "pkg-audio-b",
+  "file": "0655_visit.mp3"
+ },
+ {
+  "id": "cet4:management",
+  "word": "management",
+  "level": "CET4",
+  "rank": 906,
+  "pkg": "pkg-audio-b",
+  "file": "0656_management.mp3"
+ },
+ {
+  "id": "cet4:avoid",
+  "word": "avoid",
+  "level": "CET4",
+  "rank": 908,
+  "pkg": "pkg-audio-b",
+  "file": "0657_avoid.mp3"
+ },
+ {
+  "id": "cet4:imagine",
+  "word": "imagine",
+  "level": "CET4",
+  "rank": 909,
+  "pkg": "pkg-audio-b",
+  "file": "0658_imagine.mp3"
+ },
+ {
+  "id": "cet4:huge",
+  "word": "huge",
+  "level": "CET4",
+  "rank": 911,
+  "pkg": "pkg-audio-b",
+  "file": "0659_huge.mp3"
+ },
+ {
+  "id": "cet4:ball",
+  "word": "ball",
+  "level": "CET4",
+  "rank": 912,
+  "pkg": "pkg-audio-b",
+  "file": "0660_ball.mp3"
+ },
+ {
+  "id": "cet4:finish",
+  "word": "finish",
+  "level": "CET4",
+  "rank": 916,
+  "pkg": "pkg-audio-b",
+  "file": "0661_finish.mp3"
+ },
+ {
+  "id": "cet4:theory",
+  "word": "theory",
+  "level": "CET4",
+  "rank": 918,
+  "pkg": "pkg-audio-b",
+  "file": "0662_theory.mp3"
+ },
+ {
+  "id": "cet4:impact",
+  "word": "impact",
+  "level": "CET4",
+  "rank": 919,
+  "pkg": "pkg-audio-b",
+  "file": "0663_impact.mp3"
+ },
+ {
+  "id": "cet4:respond",
+  "word": "respond",
+  "level": "CET4",
+  "rank": 920,
+  "pkg": "pkg-audio-b",
+  "file": "0664_respond.mp3"
+ },
+ {
+  "id": "cet4:statement",
+  "word": "statement",
+  "level": "CET4",
+  "rank": 921,
+  "pkg": "pkg-audio-b",
+  "file": "0665_statement.mp3"
+ },
+ {
+  "id": "cet4:maintain",
+  "word": "maintain",
+  "level": "CET4",
+  "rank": 922,
+  "pkg": "pkg-audio-b",
+  "file": "0666_maintain.mp3"
+ },
+ {
+  "id": "cet4:charge",
+  "word": "charge",
+  "level": "CET4",
+  "rank": 923,
+  "pkg": "pkg-audio-b",
+  "file": "0667_charge.mp3"
+ },
+ {
+  "id": "cet4:popular",
+  "word": "popular",
+  "level": "CET4",
+  "rank": 924,
+  "pkg": "pkg-audio-b",
+  "file": "0668_popular.mp3"
+ },
+ {
+  "id": "cet4:onto",
+  "word": "onto",
+  "level": "CET4",
+  "rank": 926,
+  "pkg": "pkg-audio-b",
+  "file": "0669_onto.mp3"
+ },
+ {
+  "id": "cet4:reveal",
+  "word": "reveal",
+  "level": "CET4",
+  "rank": 927,
+  "pkg": "pkg-audio-b",
+  "file": "0670_reveal.mp3"
+ },
+ {
+  "id": "cet4:direction",
+  "word": "direction",
+  "level": "CET4",
+  "rank": 928,
+  "pkg": "pkg-audio-b",
+  "file": "0671_direction.mp3"
+ },
+ {
+  "id": "cet4:germany",
+  "word": "germany",
+  "level": "CET4",
+  "rank": 929,
+  "pkg": "pkg-audio-b",
+  "file": "0672_germany.mp3"
+ },
+ {
+  "id": "cet4:weapon",
+  "word": "weapon",
+  "level": "CET4",
+  "rank": 929,
+  "pkg": "pkg-audio-b",
+  "file": "0673_weapon.mp3"
+ },
+ {
+  "id": "cet4:employee",
+  "word": "employee",
+  "level": "CET4",
+  "rank": 930,
+  "pkg": "pkg-audio-b",
+  "file": "0674_employee.mp3"
+ },
+ {
+  "id": "cet4:contain",
+  "word": "contain",
+  "level": "CET4",
+  "rank": 931,
+  "pkg": "pkg-audio-b",
+  "file": "0675_contain.mp3"
+ },
+ {
+  "id": "cet4:peace",
+  "word": "peace",
+  "level": "CET4",
+  "rank": 933,
+  "pkg": "pkg-audio-b",
+  "file": "0676_peace.mp3"
+ },
+ {
+  "id": "cet4:pain",
+  "word": "pain",
+  "level": "CET4",
+  "rank": 937,
+  "pkg": "pkg-audio-b",
+  "file": "0677_pain.mp3"
+ },
+ {
+  "id": "cet4:apply",
+  "word": "apply",
+  "level": "CET4",
+  "rank": 938,
+  "pkg": "pkg-audio-b",
+  "file": "0678_apply.mp3"
+ },
+ {
+  "id": "cet4:october",
+  "word": "october",
+  "level": "CET4",
+  "rank": 940,
+  "pkg": "pkg-audio-b",
+  "file": "0679_october.mp3"
+ },
+ {
+  "id": "cet4:measure",
+  "word": "measure",
+  "level": "CET4",
+  "rank": 941,
+  "pkg": "pkg-audio-b",
+  "file": "0680_measure.mp3"
+ },
+ {
+  "id": "cet4:fly",
+  "word": "fly",
+  "level": "CET4",
+  "rank": 943,
+  "pkg": "pkg-audio-b",
+  "file": "0681_fly.mp3"
+ },
+ {
+  "id": "cet4:interview",
+  "word": "interview",
+  "level": "CET4",
+  "rank": 944,
+  "pkg": "pkg-audio-b",
+  "file": "0682_interview.mp3"
+ },
+ {
+  "id": "cet4:manage",
+  "word": "manage",
+  "level": "CET4",
+  "rank": 945,
+  "pkg": "pkg-audio-b",
+  "file": "0683_manage.mp3"
+ },
+ {
+  "id": "cet4:chair",
+  "word": "chair",
+  "level": "CET4",
+  "rank": 946,
+  "pkg": "pkg-audio-b",
+  "file": "0684_chair.mp3"
+ },
+ {
+  "id": "cet4:fish",
+  "word": "fish",
+  "level": "CET4",
+  "rank": 947,
+  "pkg": "pkg-audio-b",
+  "file": "0685_fish.mp3"
+ },
+ {
+  "id": "cet4:particular",
+  "word": "particular",
+  "level": "CET4",
+  "rank": 948,
+  "pkg": "pkg-audio-b",
+  "file": "0686_particular.mp3"
+ },
+ {
+  "id": "cet4:camera",
+  "word": "camera",
+  "level": "CET4",
+  "rank": 949,
+  "pkg": "pkg-audio-b",
+  "file": "0687_camera.mp3"
+ },
+ {
+  "id": "cet4:structure",
+  "word": "structure",
+  "level": "CET4",
+  "rank": 950,
+  "pkg": "pkg-audio-b",
+  "file": "0688_structure.mp3"
+ },
+ {
+  "id": "cet4:politics",
+  "word": "politics",
+  "level": "CET4",
+  "rank": 951,
+  "pkg": "pkg-audio-b",
+  "file": "0689_politics.mp3"
+ },
+ {
+  "id": "cet4:bit",
+  "word": "bit",
+  "level": "CET4",
+  "rank": 952,
+  "pkg": "pkg-audio-b",
+  "file": "0690_bit.mp3"
+ },
+ {
+  "id": "cet4:perform",
+  "word": "perform",
+  "level": "CET4",
+  "rank": 953,
+  "pkg": "pkg-audio-b",
+  "file": "0691_perform.mp3"
+ },
+ {
+  "id": "cet4:discover",
+  "word": "discover",
+  "level": "CET4",
+  "rank": 956,
+  "pkg": "pkg-audio-b",
+  "file": "0692_discover.mp3"
+ },
+ {
+  "id": "cet4:candidate",
+  "word": "candidate",
+  "level": "CET4",
+  "rank": 957,
+  "pkg": "pkg-audio-b",
+  "file": "0693_candidate.mp3"
+ },
+ {
+  "id": "cet4:production",
+  "word": "production",
+  "level": "CET4",
+  "rank": 959,
+  "pkg": "pkg-audio-b",
+  "file": "0694_production.mp3"
+ },
+ {
+  "id": "cet4:treat",
+  "word": "treat",
+  "level": "CET4",
+  "rank": 960,
+  "pkg": "pkg-audio-b",
+  "file": "0695_treat.mp3"
+ },
+ {
+  "id": "cet4:evening",
+  "word": "evening",
+  "level": "CET4",
+  "rank": 961,
+  "pkg": "pkg-audio-b",
+  "file": "0696_evening.mp3"
+ },
+ {
+  "id": "cet4:affect",
+  "word": "affect",
+  "level": "CET4",
+  "rank": 963,
+  "pkg": "pkg-audio-b",
+  "file": "0697_affect.mp3"
+ },
+ {
+  "id": "cet4:inside",
+  "word": "inside",
+  "level": "CET4",
+  "rank": 964,
+  "pkg": "pkg-audio-b",
+  "file": "0698_inside.mp3"
+ },
+ {
+  "id": "cet4:conference",
+  "word": "conference",
+  "level": "CET4",
+  "rank": 965,
+  "pkg": "pkg-audio-b",
+  "file": "0699_conference.mp3"
+ },
+ {
+  "id": "cet4:unit",
+  "word": "unit",
+  "level": "CET4",
+  "rank": 966,
+  "pkg": "pkg-audio-b",
+  "file": "0700_unit.mp3"
+ },
+ {
+  "id": "cet4:adult",
+  "word": "adult",
+  "level": "CET4",
+  "rank": 969,
+  "pkg": "pkg-audio-b",
+  "file": "0701_adult.mp3"
+ },
+ {
+  "id": "cet4:mention",
+  "word": "mention",
+  "level": "CET4",
+  "rank": 971,
+  "pkg": "pkg-audio-b",
+  "file": "0702_mention.mp3"
+ },
+ {
+  "id": "cet4:range",
+  "word": "range",
+  "level": "CET4",
+  "rank": 972,
+  "pkg": "pkg-audio-b",
+  "file": "0703_range.mp3"
+ },
+ {
+  "id": "cet4:america",
+  "word": "america",
+  "level": "CET4",
+  "rank": 973,
+  "pkg": "pkg-audio-b",
+  "file": "0704_america.mp3"
+ },
+ {
+  "id": "cet4:deep",
+  "word": "deep",
+  "level": "CET4",
+  "rank": 975,
+  "pkg": "pkg-audio-b",
+  "file": "0705_deep.mp3"
+ },
+ {
+  "id": "cet4:edge",
+  "word": "edge",
+  "level": "CET4",
+  "rank": 977,
+  "pkg": "pkg-audio-b",
+  "file": "0706_edge.mp3"
+ },
+ {
+  "id": "cet4:specific",
+  "word": "specific",
+  "level": "CET4",
+  "rank": 979,
+  "pkg": "pkg-audio-b",
+  "file": "0707_specific.mp3"
+ },
+ {
+  "id": "cet4:writer",
+  "word": "writer",
+  "level": "CET4",
+  "rank": 980,
+  "pkg": "pkg-audio-b",
+  "file": "0708_writer.mp3"
+ },
+ {
+  "id": "cet4:necessary",
+  "word": "necessary",
+  "level": "CET4",
+  "rank": 982,
+  "pkg": "pkg-audio-b",
+  "file": "0709_necessary.mp3"
+ },
+ {
+  "id": "cet4:throughout",
+  "word": "throughout",
+  "level": "CET4",
+  "rank": 983,
+  "pkg": "pkg-audio-b",
+  "file": "0710_throughout.mp3"
+ },
+ {
+  "id": "cet4:challenge",
+  "word": "challenge",
+  "level": "CET4",
+  "rank": 984,
+  "pkg": "pkg-audio-b",
+  "file": "0711_challenge.mp3"
+ },
+ {
+  "id": "cet4:january",
+  "word": "january",
+  "level": "CET4",
+  "rank": 984,
+  "pkg": "pkg-audio-b",
+  "file": "0712_january.mp3"
+ },
+ {
+  "id": "cet4:fear",
+  "word": "fear",
+  "level": "CET4",
+  "rank": 985,
+  "pkg": "pkg-audio-b",
+  "file": "0713_fear.mp3"
+ },
+ {
+  "id": "cet6:shoulder",
+  "word": "shoulder",
+  "level": "CET6",
+  "rank": 986,
+  "pkg": "pkg-audio-b",
+  "file": "0714_shoulder.mp3"
+ },
+ {
+  "id": "cet4:institution",
+  "word": "institution",
+  "level": "CET4",
+  "rank": 987,
+  "pkg": "pkg-audio-b",
+  "file": "0715_institution.mp3"
+ },
+ {
+  "id": "cet4:middle",
+  "word": "middle",
+  "level": "CET4",
+  "rank": 988,
+  "pkg": "pkg-audio-b",
+  "file": "0716_middle.mp3"
+ },
+ {
+  "id": "cet4:dream",
+  "word": "dream",
+  "level": "CET4",
+  "rank": 990,
+  "pkg": "pkg-audio-b",
+  "file": "0717_dream.mp3"
+ },
+ {
+  "id": "cet4:bar",
+  "word": "bar",
+  "level": "CET4",
+  "rank": 991,
+  "pkg": "pkg-audio-b",
+  "file": "0718_bar.mp3"
+ },
+ {
+  "id": "cet4:beautiful",
+  "word": "beautiful",
+  "level": "CET4",
+  "rank": 992,
+  "pkg": "pkg-audio-b",
+  "file": "0719_beautiful.mp3"
+ },
+ {
+  "id": "cet4:property",
+  "word": "property",
+  "level": "CET4",
+  "rank": 993,
+  "pkg": "pkg-audio-b",
+  "file": "0720_property.mp3"
+ },
+ {
+  "id": "cet4:instead",
+  "word": "instead",
+  "level": "CET4",
+  "rank": 994,
+  "pkg": "pkg-audio-b",
+  "file": "0721_instead.mp3"
+ },
+ {
+  "id": "cet4:goods",
+  "word": "goods",
+  "level": "CET4",
+  "rank": 995,
+  "pkg": "pkg-audio-b",
+  "file": "0722_goods.mp3"
+ },
+ {
+  "id": "cet4:improve",
+  "word": "improve",
+  "level": "CET4",
+  "rank": 995,
+  "pkg": "pkg-audio-b",
+  "file": "0723_improve.mp3"
+ },
+ {
+  "id": "cet4:stuff",
+  "word": "stuff",
+  "level": "CET4",
+  "rank": 996,
+  "pkg": "pkg-audio-b",
+  "file": "0724_stuff.mp3"
+ },
+ {
+  "id": "cet4:detail",
+  "word": "detail",
+  "level": "CET4",
+  "rank": 997,
+  "pkg": "pkg-audio-b",
+  "file": "0725_detail.mp3"
+ },
+ {
+  "id": "cet4:method",
+  "word": "method",
+  "level": "CET4",
+  "rank": 998,
+  "pkg": "pkg-audio-b",
+  "file": "0726_method.mp3"
+ },
+ {
+  "id": "cet4:somebody",
+  "word": "somebody",
+  "level": "CET4",
+  "rank": 1000,
+  "pkg": "pkg-audio-b",
+  "file": "0727_somebody.mp3"
+ },
+ {
+  "id": "cet4:magazine",
+  "word": "magazine",
+  "level": "CET4",
+  "rank": 1001,
+  "pkg": "pkg-audio-b",
+  "file": "0728_magazine.mp3"
+ },
+ {
+  "id": "cet4:hotel",
+  "word": "hotel",
+  "level": "CET4",
+  "rank": 1002,
+  "pkg": "pkg-audio-b",
+  "file": "0729_hotel.mp3"
+ },
+ {
+  "id": "cet4:reflect",
+  "word": "reflect",
+  "level": "CET4",
+  "rank": 1004,
+  "pkg": "pkg-audio-b",
+  "file": "0730_reflect.mp3"
+ },
+ {
+  "id": "cet4:heavy",
+  "word": "heavy",
+  "level": "CET4",
+  "rank": 1005,
+  "pkg": "pkg-audio-b",
+  "file": "0731_heavy.mp3"
+ },
+ {
+  "id": "cet4:sexual",
+  "word": "sexual",
+  "level": "CET4",
+  "rank": 1006,
+  "pkg": "pkg-audio-b",
+  "file": "0732_sexual.mp3"
+ },
+ {
+  "id": "cet4:bag",
+  "word": "bag",
+  "level": "CET4",
+  "rank": 1008,
+  "pkg": "pkg-audio-b",
+  "file": "0733_bag.mp3"
+ },
+ {
+  "id": "cet4:heat",
+  "word": "heat",
+  "level": "CET4",
+  "rank": 1009,
+  "pkg": "pkg-audio-b",
+  "file": "0734_heat.mp3"
+ },
+ {
+  "id": "cet4:marriage",
+  "word": "marriage",
+  "level": "CET4",
+  "rank": 1011,
+  "pkg": "pkg-audio-b",
+  "file": "0735_marriage.mp3"
+ },
+ {
+  "id": "cet4:tough",
+  "word": "tough",
+  "level": "CET4",
+  "rank": 1012,
+  "pkg": "pkg-audio-b",
+  "file": "0736_tough.mp3"
+ },
+ {
+  "id": "cet4:purpose",
+  "word": "purpose",
+  "level": "CET4",
+  "rank": 1014,
+  "pkg": "pkg-audio-b",
+  "file": "0737_purpose.mp3"
+ },
+ {
+  "id": "cet4:exist",
+  "word": "exist",
+  "level": "CET4",
+  "rank": 1016,
+  "pkg": "pkg-audio-b",
+  "file": "0738_exist.mp3"
+ },
+ {
+  "id": "cet4:pattern",
+  "word": "pattern",
+  "level": "CET4",
+  "rank": 1017,
+  "pkg": "pkg-audio-b",
+  "file": "0739_pattern.mp3"
+ },
+ {
+  "id": "cet4:agent",
+  "word": "agent",
+  "level": "CET4",
+  "rank": 1020,
+  "pkg": "pkg-audio-b",
+  "file": "0740_agent.mp3"
+ },
+ {
+  "id": "cet4:owner",
+  "word": "owner",
+  "level": "CET4",
+  "rank": 1021,
+  "pkg": "pkg-audio-b",
+  "file": "0741_owner.mp3"
+ },
+ {
+  "id": "cet4:machine",
+  "word": "machine",
+  "level": "CET4",
+  "rank": 1022,
+  "pkg": "pkg-audio-b",
+  "file": "0742_machine.mp3"
+ },
+ {
+  "id": "cet4:gas",
+  "word": "gas",
+  "level": "CET4",
+  "rank": 1023,
+  "pkg": "pkg-audio-b",
+  "file": "0743_gas.mp3"
+ },
+ {
+  "id": "cet4:ahead",
+  "word": "ahead",
+  "level": "CET4",
+  "rank": 1025,
+  "pkg": "pkg-audio-b",
+  "file": "0744_ahead.mp3"
+ },
+ {
+  "id": "cet4:generation",
+  "word": "generation",
+  "level": "CET4",
+  "rank": 1026,
+  "pkg": "pkg-audio-b",
+  "file": "0745_generation.mp3"
+ },
+ {
+  "id": "cet4:commercial",
+  "word": "commercial",
+  "level": "CET4",
+  "rank": 1027,
+  "pkg": "pkg-audio-b",
+  "file": "0746_commercial.mp3"
+ },
+ {
+  "id": "cet4:address",
+  "word": "address",
+  "level": "CET4",
+  "rank": 1028,
+  "pkg": "pkg-audio-b",
+  "file": "0747_address.mp3"
+ },
+ {
+  "id": "cet4:cancer",
+  "word": "cancer",
+  "level": "CET4",
+  "rank": 1029,
+  "pkg": "pkg-audio-b",
+  "file": "0748_cancer.mp3"
+ },
+ {
+  "id": "cet4:item",
+  "word": "item",
+  "level": "CET4",
+  "rank": 1031,
+  "pkg": "pkg-audio-b",
+  "file": "0749_item.mp3"
+ },
+ {
+  "id": "cet4:reality",
+  "word": "reality",
+  "level": "CET4",
+  "rank": 1032,
+  "pkg": "pkg-audio-b",
+  "file": "0750_reality.mp3"
+ },
+ {
+  "id": "cet4:coach",
+  "word": "coach",
+  "level": "CET4",
+  "rank": 1033,
+  "pkg": "pkg-audio-b",
+  "file": "0751_coach.mp3"
+ },
+ {
+  "id": "cet4:means",
+  "word": "means",
+  "level": "CET4",
+  "rank": 1033,
+  "pkg": "pkg-audio-b",
+  "file": "0752_means.mp3"
+ },
+ {
+  "id": "cet4:yard",
+  "word": "yard",
+  "level": "CET4",
+  "rank": 1035,
+  "pkg": "pkg-audio-b",
+  "file": "0753_yard.mp3"
+ },
+ {
+  "id": "cet4:beat",
+  "word": "beat",
+  "level": "CET4",
+  "rank": 1036,
+  "pkg": "pkg-audio-b",
+  "file": "0754_beat.mp3"
+ },
+ {
+  "id": "cet4:violence",
+  "word": "violence",
+  "level": "CET4",
+  "rank": 1037,
+  "pkg": "pkg-audio-b",
+  "file": "0755_violence.mp3"
+ },
+ {
+  "id": "cet4:total",
+  "word": "total",
+  "level": "CET4",
+  "rank": 1038,
+  "pkg": "pkg-audio-b",
+  "file": "0756_total.mp3"
+ },
+ {
+  "id": "cet4:tend",
+  "word": "tend",
+  "level": "CET4",
+  "rank": 1039,
+  "pkg": "pkg-audio-b",
+  "file": "0757_tend.mp3"
+ },
+ {
+  "id": "cet4:investment",
+  "word": "investment",
+  "level": "CET4",
+  "rank": 1040,
+  "pkg": "pkg-audio-b",
+  "file": "0758_investment.mp3"
+ },
+ {
+  "id": "cet4:discussion",
+  "word": "discussion",
+  "level": "CET4",
+  "rank": 1041,
+  "pkg": "pkg-audio-b",
+  "file": "0759_discussion.mp3"
+ },
+ {
+  "id": "cet4:finger",
+  "word": "finger",
+  "level": "CET4",
+  "rank": 1042,
+  "pkg": "pkg-audio-b",
+  "file": "0760_finger.mp3"
+ },
+ {
+  "id": "cet4:garden",
+  "word": "garden",
+  "level": "CET4",
+  "rank": 1043,
+  "pkg": "pkg-audio-b",
+  "file": "0761_garden.mp3"
+ },
+ {
+  "id": "cet4:notice",
+  "word": "notice",
+  "level": "CET4",
+  "rank": 1044,
+  "pkg": "pkg-audio-b",
+  "file": "0762_notice.mp3"
+ },
+ {
+  "id": "cet4:collection",
+  "word": "collection",
+  "level": "CET4",
+  "rank": 1045,
+  "pkg": "pkg-audio-b",
+  "file": "0763_collection.mp3"
+ },
+ {
+  "id": "cet4:modern",
+  "word": "modern",
+  "level": "CET4",
+  "rank": 1046,
+  "pkg": "pkg-audio-b",
+  "file": "0764_modern.mp3"
+ },
+ {
+  "id": "cet4:task",
+  "word": "task",
+  "level": "CET4",
+  "rank": 1047,
+  "pkg": "pkg-audio-b",
+  "file": "0765_task.mp3"
+ },
+ {
+  "id": "cet4:partner",
+  "word": "partner",
+  "level": "CET4",
+  "rank": 1048,
+  "pkg": "pkg-audio-b",
+  "file": "0766_partner.mp3"
+ },
+ {
+  "id": "cet4:positive",
+  "word": "positive",
+  "level": "CET4",
+  "rank": 1049,
+  "pkg": "pkg-audio-b",
+  "file": "0767_positive.mp3"
+ },
+ {
+  "id": "cet4:civil",
+  "word": "civil",
+  "level": "CET4",
+  "rank": 1050,
+  "pkg": "pkg-audio-b",
+  "file": "0768_civil.mp3"
+ },
+ {
+  "id": "cet4:kitchen",
+  "word": "kitchen",
+  "level": "CET4",
+  "rank": 1051,
+  "pkg": "pkg-audio-b",
+  "file": "0769_kitchen.mp3"
+ },
+ {
+  "id": "cet4:consumer",
+  "word": "consumer",
+  "level": "CET4",
+  "rank": 1052,
+  "pkg": "pkg-audio-b",
+  "file": "0770_consumer.mp3"
+ },
+ {
+  "id": "cet4:shot",
+  "word": "shot",
+  "level": "CET4",
+  "rank": 1053,
+  "pkg": "pkg-audio-b",
+  "file": "0771_shot.mp3"
+ },
+ {
+  "id": "cet4:budget",
+  "word": "budget",
+  "level": "CET4",
+  "rank": 1054,
+  "pkg": "pkg-audio-b",
+  "file": "0772_budget.mp3"
+ },
+ {
+  "id": "cet4:painting",
+  "word": "painting",
+  "level": "CET4",
+  "rank": 1056,
+  "pkg": "pkg-audio-b",
+  "file": "0773_painting.mp3"
+ },
+ {
+  "id": "cet4:agreement",
+  "word": "agreement",
+  "level": "CET4",
+  "rank": 1059,
+  "pkg": "pkg-audio-b",
+  "file": "0774_agreement.mp3"
+ },
+ {
+  "id": "cet4:november",
+  "word": "november",
+  "level": "CET4",
+  "rank": 1059,
+  "pkg": "pkg-audio-b",
+  "file": "0775_november.mp3"
+ },
+ {
+  "id": "cet4:december",
+  "word": "december",
+  "level": "CET4",
+  "rank": 1060,
+  "pkg": "pkg-audio-b",
+  "file": "0776_december.mp3"
+ },
+ {
+  "id": "cet4:mouth",
+  "word": "mouth",
+  "level": "CET4",
+  "rank": 1060,
+  "pkg": "pkg-audio-b",
+  "file": "0777_mouth.mp3"
+ },
+ {
+  "id": "cet4:capital",
+  "word": "capital",
+  "level": "CET4",
+  "rank": 1061,
+  "pkg": "pkg-audio-b",
+  "file": "0778_capital.mp3"
+ },
+ {
+  "id": "cet4:nor",
+  "word": "nor",
+  "level": "CET4",
+  "rank": 1062,
+  "pkg": "pkg-audio-b",
+  "file": "0779_nor.mp3"
+ },
+ {
+  "id": "cet4:victim",
+  "word": "victim",
+  "level": "CET4",
+  "rank": 1063,
+  "pkg": "pkg-audio-b",
+  "file": "0780_victim.mp3"
+ },
+ {
+  "id": "cet4:newspaper",
+  "word": "newspaper",
+  "level": "CET4",
+  "rank": 1064,
+  "pkg": "pkg-audio-b",
+  "file": "0781_newspaper.mp3"
+ },
+ {
+  "id": "cet4:threat",
+  "word": "threat",
+  "level": "CET4",
+  "rank": 1066,
+  "pkg": "pkg-audio-b",
+  "file": "0782_threat.mp3"
+ },
+ {
+  "id": "cet4:responsibility",
+  "word": "responsibility",
+  "level": "CET4",
+  "rank": 1067,
+  "pkg": "pkg-audio-b",
+  "file": "0783_responsibility.mp3"
+ },
+ {
+  "id": "cet4:attorney",
+  "word": "attorney",
+  "level": "CET4",
+  "rank": 1069,
+  "pkg": "pkg-audio-b",
+  "file": "0784_attorney.mp3"
+ },
+ {
+  "id": "cet4:score",
+  "word": "score",
+  "level": "CET4",
+  "rank": 1070,
+  "pkg": "pkg-audio-b",
+  "file": "0785_score.mp3"
+ },
+ {
+  "id": "cet4:account",
+  "word": "account",
+  "level": "CET4",
+  "rank": 1071,
+  "pkg": "pkg-audio-b",
+  "file": "0786_account.mp3"
+ },
+ {
+  "id": "cet4:interesting",
+  "word": "interesting",
+  "level": "CET4",
+  "rank": 1072,
+  "pkg": "pkg-audio-b",
+  "file": "0787_interesting.mp3"
+ },
+ {
+  "id": "cet4:audience",
+  "word": "audience",
+  "level": "CET4",
+  "rank": 1074,
+  "pkg": "pkg-audio-b",
+  "file": "0788_audience.mp3"
+ },
+ {
+  "id": "cet4:dinner",
+  "word": "dinner",
+  "level": "CET4",
+  "rank": 1076,
+  "pkg": "pkg-audio-b",
+  "file": "0789_dinner.mp3"
+ },
+ {
+  "id": "cet4:vote",
+  "word": "vote",
+  "level": "CET4",
+  "rank": 1078,
+  "pkg": "pkg-audio-b",
+  "file": "0790_vote.mp3"
+ },
+ {
+  "id": "cet4:relate",
+  "word": "relate",
+  "level": "CET4",
+  "rank": 1080,
+  "pkg": "pkg-audio-b",
+  "file": "0791_relate.mp3"
+ },
+ {
+  "id": "cet4:debate",
+  "word": "debate",
+  "level": "CET4",
+  "rank": 1082,
+  "pkg": "pkg-audio-b",
+  "file": "0792_debate.mp3"
+ },
+ {
+  "id": "cet4:prevent",
+  "word": "prevent",
+  "level": "CET4",
+  "rank": 1083,
+  "pkg": "pkg-audio-b",
+  "file": "0793_prevent.mp3"
+ },
+ {
+  "id": "cet4:citizen",
+  "word": "citizen",
+  "level": "CET4",
+  "rank": 1084,
+  "pkg": "pkg-audio-b",
+  "file": "0794_citizen.mp3"
+ },
+ {
+  "id": "cet4:majority",
+  "word": "majority",
+  "level": "CET4",
+  "rank": 1085,
+  "pkg": "pkg-audio-b",
+  "file": "0795_majority.mp3"
+ },
+ {
+  "id": "cet4:none",
+  "word": "none",
+  "level": "CET4",
+  "rank": 1086,
+  "pkg": "pkg-audio-b",
+  "file": "0796_none.mp3"
+ },
+ {
+  "id": "cet4:front",
+  "word": "front",
+  "level": "CET4",
+  "rank": 1087,
+  "pkg": "pkg-audio-b",
+  "file": "0797_front.mp3"
+ },
+ {
+  "id": "cet4:born",
+  "word": "born",
+  "level": "CET4",
+  "rank": 1088,
+  "pkg": "pkg-audio-b",
+  "file": "0798_born.mp3"
+ },
+ {
+  "id": "cet4:admit",
+  "word": "admit",
+  "level": "CET4",
+  "rank": 1089,
+  "pkg": "pkg-audio-b",
+  "file": "0799_admit.mp3"
+ },
+ {
+  "id": "cet4:senior",
+  "word": "senior",
+  "level": "CET4",
+  "rank": 1090,
+  "pkg": "pkg-audio-b",
+  "file": "0800_senior.mp3"
+ },
+ {
+  "id": "cet4:assume",
+  "word": "assume",
+  "level": "CET4",
+  "rank": 1091,
+  "pkg": "pkg-audio-b",
+  "file": "0801_assume.mp3"
+ },
+ {
+  "id": "cet4:wind",
+  "word": "wind",
+  "level": "CET4",
+  "rank": 1092,
+  "pkg": "pkg-audio-b",
+  "file": "0802_wind.mp3"
+ },
+ {
+  "id": "cet4:key",
+  "word": "key",
+  "level": "CET4",
+  "rank": 1093,
+  "pkg": "pkg-audio-b",
+  "file": "0803_key.mp3"
+ },
+ {
+  "id": "cet4:professional",
+  "word": "professional",
+  "level": "CET4",
+  "rank": 1094,
+  "pkg": "pkg-audio-b",
+  "file": "0804_professional.mp3"
+ },
+ {
+  "id": "cet4:mission",
+  "word": "mission",
+  "level": "CET4",
+  "rank": 1095,
+  "pkg": "pkg-audio-b",
+  "file": "0805_mission.mp3"
+ },
+ {
+  "id": "cet4:fast",
+  "word": "fast",
+  "level": "CET4",
+  "rank": 1096,
+  "pkg": "pkg-audio-b",
+  "file": "0806_fast.mp3"
+ },
+ {
+  "id": "cet4:alone",
+  "word": "alone",
+  "level": "CET4",
+  "rank": 1097,
+  "pkg": "pkg-audio-b",
+  "file": "0807_alone.mp3"
+ },
+ {
+  "id": "cet4:customer",
+  "word": "customer",
+  "level": "CET4",
+  "rank": 1098,
+  "pkg": "pkg-audio-b",
+  "file": "0808_customer.mp3"
+ },
+ {
+  "id": "cet4:suffer",
+  "word": "suffer",
+  "level": "CET4",
+  "rank": 1099,
+  "pkg": "pkg-audio-b",
+  "file": "0809_suffer.mp3"
+ },
+ {
+  "id": "cet4:option",
+  "word": "option",
+  "level": "CET4",
+  "rank": 1102,
+  "pkg": "pkg-audio-b",
+  "file": "0810_option.mp3"
+ },
+ {
+  "id": "cet6:participant",
+  "word": "participant",
+  "level": "CET6",
+  "rank": 1103,
+  "pkg": "pkg-audio-b",
+  "file": "0811_participant.mp3"
+ },
+ {
+  "id": "cet4:eventually",
+  "word": "eventually",
+  "level": "CET4",
+  "rank": 1106,
+  "pkg": "pkg-audio-b",
+  "file": "0812_eventually.mp3"
+ },
+ {
+  "id": "cet4:fresh",
+  "word": "fresh",
+  "level": "CET4",
+  "rank": 1107,
+  "pkg": "pkg-audio-b",
+  "file": "0813_fresh.mp3"
+ },
+ {
+  "id": "cet4:forest",
+  "word": "forest",
+  "level": "CET4",
+  "rank": 1108,
+  "pkg": "pkg-audio-b",
+  "file": "0814_forest.mp3"
+ },
+ {
+  "id": "cet4:video",
+  "word": "video",
+  "level": "CET4",
+  "rank": 1109,
+  "pkg": "pkg-audio-b",
+  "file": "0815_video.mp3"
+ },
+ {
+  "id": "cet4:global",
+  "word": "global",
+  "level": "CET4",
+  "rank": 1110,
+  "pkg": "pkg-audio-b",
+  "file": "0816_global.mp3"
+ },
+ {
+  "id": "cet4:senate",
+  "word": "senate",
+  "level": "CET4",
+  "rank": 1111,
+  "pkg": "pkg-audio-b",
+  "file": "0817_senate.mp3"
+ },
+ {
+  "id": "cet4:reform",
+  "word": "reform",
+  "level": "CET4",
+  "rank": 1112,
+  "pkg": "pkg-audio-b",
+  "file": "0818_reform.mp3"
+ },
+ {
+  "id": "cet4:access",
+  "word": "access",
+  "level": "CET4",
+  "rank": 1113,
+  "pkg": "pkg-audio-b",
+  "file": "0819_access.mp3"
+ },
+ {
+  "id": "cet4:judge",
+  "word": "judge",
+  "level": "CET4",
+  "rank": 1115,
+  "pkg": "pkg-audio-b",
+  "file": "0820_judge.mp3"
+ },
+ {
+  "id": "cet4:publish",
+  "word": "publish",
+  "level": "CET4",
+  "rank": 1116,
+  "pkg": "pkg-audio-b",
+  "file": "0821_publish.mp3"
+ },
+ {
+  "id": "cet4:relation",
+  "word": "relation",
+  "level": "CET4",
+  "rank": 1118,
+  "pkg": "pkg-audio-b",
+  "file": "0822_relation.mp3"
+ },
+ {
+  "id": "cet4:release",
+  "word": "release",
+  "level": "CET4",
+  "rank": 1120,
+  "pkg": "pkg-audio-b",
+  "file": "0823_release.mp3"
+ },
+ {
+  "id": "cet4:bird",
+  "word": "bird",
+  "level": "CET4",
+  "rank": 1122,
+  "pkg": "pkg-audio-b",
+  "file": "0824_bird.mp3"
+ },
+ {
+  "id": "cet4:opinion",
+  "word": "opinion",
+  "level": "CET4",
+  "rank": 1124,
+  "pkg": "pkg-audio-b",
+  "file": "0825_opinion.mp3"
+ },
+ {
+  "id": "cet4:credit",
+  "word": "credit",
+  "level": "CET4",
+  "rank": 1125,
+  "pkg": "pkg-audio-b",
+  "file": "0826_credit.mp3"
+ },
+ {
+  "id": "cet4:critical",
+  "word": "critical",
+  "level": "CET4",
+  "rank": 1126,
+  "pkg": "pkg-audio-b",
+  "file": "0827_critical.mp3"
+ },
+ {
+  "id": "cet4:corner",
+  "word": "corner",
+  "level": "CET4",
+  "rank": 1127,
+  "pkg": "pkg-audio-b",
+  "file": "0828_corner.mp3"
+ },
+ {
+  "id": "cet4:recall",
+  "word": "recall",
+  "level": "CET4",
+  "rank": 1129,
+  "pkg": "pkg-audio-b",
+  "file": "0829_recall.mp3"
+ },
+ {
+  "id": "cet4:version",
+  "word": "version",
+  "level": "CET4",
+  "rank": 1130,
+  "pkg": "pkg-audio-b",
+  "file": "0830_version.mp3"
+ },
+ {
+  "id": "cet4:stare",
+  "word": "stare",
+  "level": "CET4",
+  "rank": 1131,
+  "pkg": "pkg-audio-b",
+  "file": "0831_stare.mp3"
+ },
+ {
+  "id": "cet4:effective",
+  "word": "effective",
+  "level": "CET4",
+  "rank": 1133,
+  "pkg": "pkg-audio-b",
+  "file": "0832_effective.mp3"
+ },
+ {
+  "id": "cet4:neighborhood",
+  "word": "neighborhood",
+  "level": "CET4",
+  "rank": 1134,
+  "pkg": "pkg-audio-b",
+  "file": "0833_neighborhood.mp3"
+ },
+ {
+  "id": "cet4:original",
+  "word": "original",
+  "level": "CET4",
+  "rank": 1135,
+  "pkg": "pkg-audio-b",
+  "file": "0834_original.mp3"
+ },
+ {
+  "id": "cet4:troop",
+  "word": "troop",
+  "level": "CET4",
+  "rank": 1137,
+  "pkg": "pkg-audio-b",
+  "file": "0835_troop.mp3"
+ },
+ {
+  "id": "cet4:income",
+  "word": "income",
+  "level": "CET4",
+  "rank": 1138,
+  "pkg": "pkg-audio-b",
+  "file": "0836_income.mp3"
+ },
+ {
+  "id": "cet4:directly",
+  "word": "directly",
+  "level": "CET4",
+  "rank": 1139,
+  "pkg": "pkg-audio-b",
+  "file": "0837_directly.mp3"
+ },
+ {
+  "id": "cet4:hurt",
+  "word": "hurt",
+  "level": "CET4",
+  "rank": 1140,
+  "pkg": "pkg-audio-b",
+  "file": "0838_hurt.mp3"
+ },
+ {
+  "id": "cet4:species",
+  "word": "species",
+  "level": "CET4",
+  "rank": 1141,
+  "pkg": "pkg-audio-b",
+  "file": "0839_species.mp3"
+ },
+ {
+  "id": "cet4:immediately",
+  "word": "immediately",
+  "level": "CET4",
+  "rank": 1142,
+  "pkg": "pkg-audio-b",
+  "file": "0840_immediately.mp3"
+ },
+ {
+  "id": "cet4:track",
+  "word": "track",
+  "level": "CET4",
+  "rank": 1143,
+  "pkg": "pkg-audio-b",
+  "file": "0841_track.mp3"
+ },
+ {
+  "id": "cet4:basic",
+  "word": "basic",
+  "level": "CET4",
+  "rank": 1144,
+  "pkg": "pkg-audio-b",
+  "file": "0842_basic.mp3"
+ },
+ {
+  "id": "cet6:strike",
+  "word": "strike",
+  "level": "CET6",
+  "rank": 1145,
+  "pkg": "pkg-audio-b",
+  "file": "0843_strike.mp3"
+ },
+ {
+  "id": "cet4:freedom",
+  "word": "freedom",
+  "level": "CET4",
+  "rank": 1148,
+  "pkg": "pkg-audio-b",
+  "file": "0844_freedom.mp3"
+ },
+ {
+  "id": "cet4:absolutely",
+  "word": "absolutely",
+  "level": "CET4",
+  "rank": 1149,
+  "pkg": "pkg-audio-b",
+  "file": "0845_absolutely.mp3"
+ },
+ {
+  "id": "cet4:plane",
+  "word": "plane",
+  "level": "CET4",
+  "rank": 1150,
+  "pkg": "pkg-audio-b",
+  "file": "0846_plane.mp3"
+ },
+ {
+  "id": "cet4:nobody",
+  "word": "nobody",
+  "level": "CET4",
+  "rank": 1151,
+  "pkg": "pkg-audio-b",
+  "file": "0847_nobody.mp3"
+ },
+ {
+  "id": "cet4:achieve",
+  "word": "achieve",
+  "level": "CET4",
+  "rank": 1152,
+  "pkg": "pkg-audio-b",
+  "file": "0848_achieve.mp3"
+ },
+ {
+  "id": "cet4:object",
+  "word": "object",
+  "level": "CET4",
+  "rank": 1153,
+  "pkg": "pkg-audio-b",
+  "file": "0849_object.mp3"
+ },
+ {
+  "id": "cet4:nine",
+  "word": "nine",
+  "level": "CET4",
+  "rank": 1154,
+  "pkg": "pkg-audio-b",
+  "file": "0850_nine.mp3"
+ },
+ {
+  "id": "cet4:attitude",
+  "word": "attitude",
+  "level": "CET4",
+  "rank": 1155,
+  "pkg": "pkg-audio-b",
+  "file": "0851_attitude.mp3"
+ },
+ {
+  "id": "cet4:refer",
+  "word": "refer",
+  "level": "CET4",
+  "rank": 1156,
+  "pkg": "pkg-audio-b",
+  "file": "0852_refer.mp3"
+ },
+ {
+  "id": "cet4:client",
+  "word": "client",
+  "level": "CET4",
+  "rank": 1157,
+  "pkg": "pkg-audio-b",
+  "file": "0853_client.mp3"
+ },
+ {
+  "id": "cet4:concept",
+  "word": "concept",
+  "level": "CET4",
+  "rank": 1158,
+  "pkg": "pkg-audio-b",
+  "file": "0854_concept.mp3"
+ },
+ {
+  "id": "cet4:powerful",
+  "word": "powerful",
+  "level": "CET4",
+  "rank": 1159,
+  "pkg": "pkg-audio-b",
+  "file": "0855_powerful.mp3"
+ },
+ {
+  "id": "cet4:perfect",
+  "word": "perfect",
+  "level": "CET4",
+  "rank": 1160,
+  "pkg": "pkg-audio-b",
+  "file": "0856_perfect.mp3"
+ },
+ {
+  "id": "cet4:therefore",
+  "word": "therefore",
+  "level": "CET4",
+  "rank": 1161,
+  "pkg": "pkg-audio-b",
+  "file": "0857_therefore.mp3"
+ },
+ {
+  "id": "cet4:conduct",
+  "word": "conduct",
+  "level": "CET4",
+  "rank": 1162,
+  "pkg": "pkg-audio-b",
+  "file": "0858_conduct.mp3"
+ },
+ {
+  "id": "cet4:announce",
+  "word": "announce",
+  "level": "CET4",
+  "rank": 1163,
+  "pkg": "pkg-audio-b",
+  "file": "0859_announce.mp3"
+ },
+ {
+  "id": "cet4:conversation",
+  "word": "conversation",
+  "level": "CET4",
+  "rank": 1164,
+  "pkg": "pkg-audio-b",
+  "file": "0860_conversation.mp3"
+ },
+ {
+  "id": "cet4:examine",
+  "word": "examine",
+  "level": "CET4",
+  "rank": 1165,
+  "pkg": "pkg-audio-b",
+  "file": "0861_examine.mp3"
+ },
+ {
+  "id": "cet4:touch",
+  "word": "touch",
+  "level": "CET4",
+  "rank": 1166,
+  "pkg": "pkg-audio-b",
+  "file": "0862_touch.mp3"
+ },
+ {
+  "id": "cet4:please",
+  "word": "please",
+  "level": "CET4",
+  "rank": 1167,
+  "pkg": "pkg-audio-b",
+  "file": "0863_please.mp3"
+ },
+ {
+  "id": "cet4:attend",
+  "word": "attend",
+  "level": "CET4",
+  "rank": 1168,
+  "pkg": "pkg-audio-b",
+  "file": "0864_attend.mp3"
+ },
+ {
+  "id": "cet4:completely",
+  "word": "completely",
+  "level": "CET4",
+  "rank": 1169,
+  "pkg": "pkg-audio-b",
+  "file": "0865_completely.mp3"
+ },
+ {
+  "id": "cet4:variety",
+  "word": "variety",
+  "level": "CET4",
+  "rank": 1171,
+  "pkg": "pkg-audio-b",
+  "file": "0866_variety.mp3"
+ },
+ {
+  "id": "cet4:investigation",
+  "word": "investigation",
+  "level": "CET4",
+  "rank": 1175,
+  "pkg": "pkg-audio-b",
+  "file": "0867_investigation.mp3"
+ },
+ {
+  "id": "cet4:nuclear",
+  "word": "nuclear",
+  "level": "CET4",
+  "rank": 1176,
+  "pkg": "pkg-audio-b",
+  "file": "0868_nuclear.mp3"
+ },
+ {
+  "id": "cet4:press",
+  "word": "press",
+  "level": "CET4",
+  "rank": 1178,
+  "pkg": "pkg-audio-b",
+  "file": "0869_press.mp3"
+ },
+ {
+  "id": "cet4:conflict",
+  "word": "conflict",
+  "level": "CET4",
+  "rank": 1179,
+  "pkg": "pkg-audio-b",
+  "file": "0870_conflict.mp3"
+ },
+ {
+  "id": "cet4:replace",
+  "word": "replace",
+  "level": "CET4",
+  "rank": 1182,
+  "pkg": "pkg-audio-b",
+  "file": "0871_replace.mp3"
+ },
+ {
+  "id": "cet4:british",
+  "word": "british",
+  "level": "CET4",
+  "rank": 1183,
+  "pkg": "pkg-audio-b",
+  "file": "0872_british.mp3"
+ },
+ {
+  "id": "cet4:encourage",
+  "word": "encourage",
+  "level": "CET4",
+  "rank": 1184,
+  "pkg": "pkg-audio-b",
+  "file": "0873_encourage.mp3"
+ },
+ {
+  "id": "cet4:argument",
+  "word": "argument",
+  "level": "CET4",
+  "rank": 1185,
+  "pkg": "pkg-audio-b",
+  "file": "0874_argument.mp3"
+ },
+ {
+  "id": "cet4:camp",
+  "word": "camp",
+  "level": "CET4",
+  "rank": 1188,
+  "pkg": "pkg-audio-b",
+  "file": "0875_camp.mp3"
+ },
+ {
+  "id": "cet4:february",
+  "word": "february",
+  "level": "CET4",
+  "rank": 1188,
+  "pkg": "pkg-audio-b",
+  "file": "0876_february.mp3"
+ },
+ {
+  "id": "cet4:brain",
+  "word": "brain",
+  "level": "CET4",
+  "rank": 1189,
+  "pkg": "pkg-audio-b",
+  "file": "0877_brain.mp3"
+ },
+ {
+  "id": "cet4:feature",
+  "word": "feature",
+  "level": "CET4",
+  "rank": 1190,
+  "pkg": "pkg-audio-b",
+  "file": "0878_feature.mp3"
+ },
+ {
+  "id": "cet4:afternoon",
+  "word": "afternoon",
+  "level": "CET4",
+  "rank": 1191,
+  "pkg": "pkg-audio-b",
+  "file": "0879_afternoon.mp3"
+ },
+ {
+  "id": "cet4:dozen",
+  "word": "dozen",
+  "level": "CET4",
+  "rank": 1194,
+  "pkg": "pkg-audio-b",
+  "file": "0880_dozen.mp3"
+ },
+ {
+  "id": "cet4:possibility",
+  "word": "possibility",
+  "level": "CET4",
+  "rank": 1195,
+  "pkg": "pkg-audio-b",
+  "file": "0881_possibility.mp3"
+ },
+ {
+  "id": "cet4:insurance",
+  "word": "insurance",
+  "level": "CET4",
+  "rank": 1197,
+  "pkg": "pkg-audio-b",
+  "file": "0882_insurance.mp3"
+ },
+ {
+  "id": "cet4:department",
+  "word": "department",
+  "level": "CET4",
+  "rank": 1198,
+  "pkg": "pkg-audio-b",
+  "file": "0883_department.mp3"
+ },
+ {
+  "id": "cet4:battle",
+  "word": "battle",
+  "level": "CET4",
+  "rank": 1199,
+  "pkg": "pkg-audio-b",
+  "file": "0884_battle.mp3"
+ },
+ {
+  "id": "cet4:beginning",
+  "word": "beginning",
+  "level": "CET4",
+  "rank": 1200,
+  "pkg": "pkg-audio-b",
+  "file": "0885_beginning.mp3"
+ },
+ {
+  "id": "cet4:date",
+  "word": "date",
+  "level": "CET4",
+  "rank": 1201,
+  "pkg": "pkg-audio-b",
+  "file": "0886_date.mp3"
+ },
+ {
+  "id": "cet4:generally",
+  "word": "generally",
+  "level": "CET4",
+  "rank": 1202,
+  "pkg": "pkg-audio-b",
+  "file": "0887_generally.mp3"
+ },
+ {
+  "id": "cet4:african",
+  "word": "african",
+  "level": "CET4",
+  "rank": 1203,
+  "pkg": "pkg-audio-b",
+  "file": "0888_african.mp3"
+ },
+ {
+  "id": "cet4:crisis",
+  "word": "crisis",
+  "level": "CET4",
+  "rank": 1206,
+  "pkg": "pkg-audio-b",
+  "file": "0889_crisis.mp3"
+ },
+ {
+  "id": "cet4:complete",
+  "word": "complete",
+  "level": "CET4",
+  "rank": 1207,
+  "pkg": "pkg-audio-b",
+  "file": "0890_complete.mp3"
+ },
+ {
+  "id": "cet4:fan",
+  "word": "fan",
+  "level": "CET4",
+  "rank": 1208,
+  "pkg": "pkg-audio-b",
+  "file": "0891_fan.mp3"
+ },
+ {
+  "id": "cet4:define",
+  "word": "define",
+  "level": "CET4",
+  "rank": 1210,
+  "pkg": "pkg-audio-b",
+  "file": "0892_define.mp3"
+ },
+ {
+  "id": "cet4:easily",
+  "word": "easily",
+  "level": "CET4",
+  "rank": 1211,
+  "pkg": "pkg-audio-b",
+  "file": "0893_easily.mp3"
+ },
+ {
+  "id": "cet4:hole",
+  "word": "hole",
+  "level": "CET4",
+  "rank": 1213,
+  "pkg": "pkg-audio-b",
+  "file": "0894_hole.mp3"
+ },
+ {
+  "id": "cet4:element",
+  "word": "element",
+  "level": "CET4",
+  "rank": 1214,
+  "pkg": "pkg-audio-b",
+  "file": "0895_element.mp3"
+ },
+ {
+  "id": "cet4:status",
+  "word": "status",
+  "level": "CET4",
+  "rank": 1215,
+  "pkg": "pkg-audio-b",
+  "file": "0896_status.mp3"
+ },
+ {
+  "id": "cet4:vision",
+  "word": "vision",
+  "level": "CET4",
+  "rank": 1216,
+  "pkg": "pkg-audio-b",
+  "file": "0897_vision.mp3"
+ },
+ {
+  "id": "cet4:normal",
+  "word": "normal",
+  "level": "CET4",
+  "rank": 1217,
+  "pkg": "pkg-audio-b",
+  "file": "0898_normal.mp3"
+ },
+ {
+  "id": "cet4:chinese",
+  "word": "chinese",
+  "level": "CET4",
+  "rank": 1218,
+  "pkg": "pkg-audio-b",
+  "file": "0899_chinese.mp3"
+ },
+ {
+  "id": "cet6:stone",
+  "word": "stone",
+  "level": "CET6",
+  "rank": 1220,
+  "pkg": "pkg-audio-b",
+  "file": "0900_stone.mp3"
+ },
+ {
+  "id": "cet4:solution",
+  "word": "solution",
+  "level": "CET4",
+  "rank": 1221,
+  "pkg": "pkg-audio-b",
+  "file": "0901_solution.mp3"
+ },
+ {
+  "id": "cet4:scale",
+  "word": "scale",
+  "level": "CET4",
+  "rank": 1223,
+  "pkg": "pkg-audio-b",
+  "file": "0902_scale.mp3"
+ },
+ {
+  "id": "cet4:introduce",
+  "word": "introduce",
+  "level": "CET4",
+  "rank": 1225,
+  "pkg": "pkg-audio-b",
+  "file": "0903_introduce.mp3"
+ },
+ {
+  "id": "cet4:driver",
+  "word": "driver",
+  "level": "CET4",
+  "rank": 1226,
+  "pkg": "pkg-audio-b",
+  "file": "0904_driver.mp3"
+ },
+ {
+  "id": "cet4:attempt",
+  "word": "attempt",
+  "level": "CET4",
+  "rank": 1227,
+  "pkg": "pkg-audio-b",
+  "file": "0905_attempt.mp3"
+ },
+ {
+  "id": "cet4:spot",
+  "word": "spot",
+  "level": "CET4",
+  "rank": 1228,
+  "pkg": "pkg-audio-b",
+  "file": "0906_spot.mp3"
+ },
+ {
+  "id": "cet4:lack",
+  "word": "lack",
+  "level": "CET4",
+  "rank": 1229,
+  "pkg": "pkg-audio-b",
+  "file": "0907_lack.mp3"
+ },
+ {
+  "id": "cet4:ice",
+  "word": "ice",
+  "level": "CET4",
+  "rank": 1230,
+  "pkg": "pkg-audio-b",
+  "file": "0908_ice.mp3"
+ },
+ {
+  "id": "cet4:boat",
+  "word": "boat",
+  "level": "CET4",
+  "rank": 1231,
+  "pkg": "pkg-audio-b",
+  "file": "0909_boat.mp3"
+ },
+ {
+  "id": "cet4:christmas",
+  "word": "christmas",
+  "level": "CET4",
+  "rank": 1232,
+  "pkg": "pkg-audio-b",
+  "file": "0910_christmas.mp3"
+ },
+ {
+  "id": "cet4:drink",
+  "word": "drink",
+  "level": "CET4",
+  "rank": 1232,
+  "pkg": "pkg-audio-b",
+  "file": "0911_drink.mp3"
+ },
+ {
+  "id": "cet4:distance",
+  "word": "distance",
+  "level": "CET4",
+  "rank": 1235,
+  "pkg": "pkg-audio-b",
+  "file": "0912_distance.mp3"
+ },
+ {
+  "id": "cet4:handle",
+  "word": "handle",
+  "level": "CET4",
+  "rank": 1238,
+  "pkg": "pkg-audio-b",
+  "file": "0913_handle.mp3"
+ },
+ {
+  "id": "cet4:mountain",
+  "word": "mountain",
+  "level": "CET4",
+  "rank": 1240,
+  "pkg": "pkg-audio-b",
+  "file": "0914_mountain.mp3"
+ },
+ {
+  "id": "cet4:survey",
+  "word": "survey",
+  "level": "CET4",
+  "rank": 1241,
+  "pkg": "pkg-audio-b",
+  "file": "0915_survey.mp3"
+ },
+ {
+  "id": "cet4:tradition",
+  "word": "tradition",
+  "level": "CET4",
+  "rank": 1243,
+  "pkg": "pkg-audio-b",
+  "file": "0916_tradition.mp3"
+ },
+ {
+  "id": "cet4:refuse",
+  "word": "refuse",
+  "level": "CET4",
+  "rank": 1247,
+  "pkg": "pkg-audio-b",
+  "file": "0917_refuse.mp3"
+ },
+ {
+  "id": "cet4:roll",
+  "word": "roll",
+  "level": "CET4",
+  "rank": 1249,
+  "pkg": "pkg-audio-b",
+  "file": "0918_roll.mp3"
+ },
+ {
+  "id": "cet4:africa",
+  "word": "africa",
+  "level": "CET4",
+  "rank": 1250,
+  "pkg": "pkg-audio-b",
+  "file": "0919_africa.mp3"
+ },
+ {
+  "id": "cet4:communication",
+  "word": "communication",
+  "level": "CET4",
+  "rank": 1250,
+  "pkg": "pkg-audio-b",
+  "file": "0920_communication.mp3"
+ },
+ {
+  "id": "cet4:screen",
+  "word": "screen",
+  "level": "CET4",
+  "rank": 1252,
+  "pkg": "pkg-audio-b",
+  "file": "0921_screen.mp3"
+ },
+ {
+  "id": "cet4:gain",
+  "word": "gain",
+  "level": "CET4",
+  "rank": 1253,
+  "pkg": "pkg-audio-b",
+  "file": "0922_gain.mp3"
+ },
+ {
+  "id": "cet4:resident",
+  "word": "resident",
+  "level": "CET4",
+  "rank": 1254,
+  "pkg": "pkg-audio-b",
+  "file": "0923_resident.mp3"
+ },
+ {
+  "id": "cet4:hide",
+  "word": "hide",
+  "level": "CET4",
+  "rank": 1255,
+  "pkg": "pkg-audio-b",
+  "file": "0924_hide.mp3"
+ },
+ {
+  "id": "cet4:gold",
+  "word": "gold",
+  "level": "CET4",
+  "rank": 1256,
+  "pkg": "pkg-audio-b",
+  "file": "0925_gold.mp3"
+ },
+ {
+  "id": "cet4:club",
+  "word": "club",
+  "level": "CET4",
+  "rank": 1257,
+  "pkg": "pkg-audio-b",
+  "file": "0926_club.mp3"
+ },
+ {
+  "id": "cet4:farm",
+  "word": "farm",
+  "level": "CET4",
+  "rank": 1258,
+  "pkg": "pkg-audio-b",
+  "file": "0927_farm.mp3"
+ },
+ {
+  "id": "cet4:potential",
+  "word": "potential",
+  "level": "CET4",
+  "rank": 1260,
+  "pkg": "pkg-audio-b",
+  "file": "0928_potential.mp3"
+ },
+ {
+  "id": "cet4:european",
+  "word": "european",
+  "level": "CET4",
+  "rank": 1263,
+  "pkg": "pkg-audio-b",
+  "file": "0929_european.mp3"
+ },
+ {
+  "id": "cet4:presence",
+  "word": "presence",
+  "level": "CET4",
+  "rank": 1264,
+  "pkg": "pkg-audio-b",
+  "file": "0930_presence.mp3"
+ },
+ {
+  "id": "cet4:independent",
+  "word": "independent",
+  "level": "CET4",
+  "rank": 1265,
+  "pkg": "pkg-audio-b",
+  "file": "0931_independent.mp3"
+ },
+ {
+  "id": "cet4:district",
+  "word": "district",
+  "level": "CET4",
+  "rank": 1266,
+  "pkg": "pkg-audio-b",
+  "file": "0932_district.mp3"
+ },
+ {
+  "id": "cet4:reader",
+  "word": "reader",
+  "level": "CET4",
+  "rank": 1268,
+  "pkg": "pkg-audio-b",
+  "file": "0933_reader.mp3"
+ },
+ {
+  "id": "cet4:contract",
+  "word": "contract",
+  "level": "CET4",
+  "rank": 1269,
+  "pkg": "pkg-audio-b",
+  "file": "0934_contract.mp3"
+ },
+ {
+  "id": "cet4:crowd",
+  "word": "crowd",
+  "level": "CET4",
+  "rank": 1270,
+  "pkg": "pkg-audio-b",
+  "file": "0935_crowd.mp3"
+ },
+ {
+  "id": "cet4:christian",
+  "word": "christian",
+  "level": "CET4",
+  "rank": 1271,
+  "pkg": "pkg-audio-b",
+  "file": "0936_christian.mp3"
+ },
+ {
+  "id": "cet4:express",
+  "word": "express",
+  "level": "CET4",
+  "rank": 1272,
+  "pkg": "pkg-audio-b",
+  "file": "0937_express.mp3"
+ },
+ {
+  "id": "cet4:apartment",
+  "word": "apartment",
+  "level": "CET4",
+  "rank": 1273,
+  "pkg": "pkg-audio-b",
+  "file": "0938_apartment.mp3"
+ },
+ {
+  "id": "cet4:willing",
+  "word": "willing",
+  "level": "CET4",
+  "rank": 1274,
+  "pkg": "pkg-audio-b",
+  "file": "0939_willing.mp3"
+ },
+ {
+  "id": "cet6:strength",
+  "word": "strength",
+  "level": "CET6",
+  "rank": 1275,
+  "pkg": "pkg-audio-b",
+  "file": "0940_strength.mp3"
+ },
+ {
+  "id": "cet4:previous",
+  "word": "previous",
+  "level": "CET4",
+  "rank": 1276,
+  "pkg": "pkg-audio-b",
+  "file": "0941_previous.mp3"
+ },
+ {
+  "id": "cet4:band",
+  "word": "band",
+  "level": "CET4",
+  "rank": 1277,
+  "pkg": "pkg-audio-b",
+  "file": "0942_band.mp3"
+ },
+ {
+  "id": "cet4:obviously",
+  "word": "obviously",
+  "level": "CET4",
+  "rank": 1278,
+  "pkg": "pkg-audio-b",
+  "file": "0943_obviously.mp3"
+ },
+ {
+  "id": "cet4:horse",
+  "word": "horse",
+  "level": "CET4",
+  "rank": 1279,
+  "pkg": "pkg-audio-b",
+  "file": "0944_horse.mp3"
+ },
+ {
+  "id": "cet4:target",
+  "word": "target",
+  "level": "CET4",
+  "rank": 1281,
+  "pkg": "pkg-audio-b",
+  "file": "0945_target.mp3"
+ },
+ {
+  "id": "cet4:prison",
+  "word": "prison",
+  "level": "CET4",
+  "rank": 1282,
+  "pkg": "pkg-audio-b",
+  "file": "0946_prison.mp3"
+ },
+ {
+  "id": "cet4:guard",
+  "word": "guard",
+  "level": "CET4",
+  "rank": 1284,
+  "pkg": "pkg-audio-b",
+  "file": "0947_guard.mp3"
+ },
+ {
+  "id": "cet4:reporter",
+  "word": "reporter",
+  "level": "CET4",
+  "rank": 1286,
+  "pkg": "pkg-audio-b",
+  "file": "0948_reporter.mp3"
+ },
+ {
+  "id": "cet4:demand",
+  "word": "demand",
+  "level": "CET4",
+  "rank": 1287,
+  "pkg": "pkg-audio-b",
+  "file": "0949_demand.mp3"
+ },
+ {
+  "id": "cet4:deliver",
+  "word": "deliver",
+  "level": "CET4",
+  "rank": 1288,
+  "pkg": "pkg-audio-b",
+  "file": "0950_deliver.mp3"
+ },
+ {
+  "id": "cet4:vehicle",
+  "word": "vehicle",
+  "level": "CET4",
+  "rank": 1293,
+  "pkg": "pkg-audio-b",
+  "file": "0951_vehicle.mp3"
+ },
+ {
+  "id": "cet4:observe",
+  "word": "observe",
+  "level": "CET4",
+  "rank": 1294,
+  "pkg": "pkg-audio-b",
+  "file": "0952_observe.mp3"
+ },
+ {
+  "id": "cet4:flight",
+  "word": "flight",
+  "level": "CET4",
+  "rank": 1295,
+  "pkg": "pkg-audio-b",
+  "file": "0953_flight.mp3"
+ },
+ {
+  "id": "cet4:facility",
+  "word": "facility",
+  "level": "CET4",
+  "rank": 1297,
+  "pkg": "pkg-audio-b",
+  "file": "0954_facility.mp3"
+ },
+ {
+  "id": "cet4:understanding",
+  "word": "understanding",
+  "level": "CET4",
+  "rank": 1298,
+  "pkg": "pkg-audio-b",
+  "file": "0955_understanding.mp3"
+ },
+ {
+  "id": "cet4:average",
+  "word": "average",
+  "level": "CET4",
+  "rank": 1299,
+  "pkg": "pkg-audio-b",
+  "file": "0956_average.mp3"
+ },
+ {
+  "id": "cet4:emerge",
+  "word": "emerge",
+  "level": "CET4",
+  "rank": 1300,
+  "pkg": "pkg-audio-b",
+  "file": "0957_emerge.mp3"
+ },
+ {
+  "id": "cet4:advantage",
+  "word": "advantage",
+  "level": "CET4",
+  "rank": 1301,
+  "pkg": "pkg-audio-b",
+  "file": "0958_advantage.mp3"
+ },
+ {
+  "id": "cet4:quick",
+  "word": "quick",
+  "level": "CET4",
+  "rank": 1303,
+  "pkg": "pkg-audio-b",
+  "file": "0959_quick.mp3"
+ },
+ {
+  "id": "cet4:leadership",
+  "word": "leadership",
+  "level": "CET4",
+  "rank": 1304,
+  "pkg": "pkg-audio-b",
+  "file": "0960_leadership.mp3"
+ },
+ {
+  "id": "cet4:earn",
+  "word": "earn",
+  "level": "CET4",
+  "rank": 1305,
+  "pkg": "pkg-audio-b",
+  "file": "0961_earn.mp3"
+ },
+ {
+  "id": "cet4:pound",
+  "word": "pound",
+  "level": "CET4",
+  "rank": 1306,
+  "pkg": "pkg-audio-b",
+  "file": "0962_pound.mp3"
+ },
+ {
+  "id": "cet4:basis",
+  "word": "basis",
+  "level": "CET4",
+  "rank": 1307,
+  "pkg": "pkg-audio-b",
+  "file": "0963_basis.mp3"
+ },
+ {
+  "id": "cet4:bright",
+  "word": "bright",
+  "level": "CET4",
+  "rank": 1308,
+  "pkg": "pkg-audio-b",
+  "file": "0964_bright.mp3"
+ },
+ {
+  "id": "cet4:operate",
+  "word": "operate",
+  "level": "CET4",
+  "rank": 1309,
+  "pkg": "pkg-audio-b",
+  "file": "0965_operate.mp3"
+ },
+ {
+  "id": "cet4:guest",
+  "word": "guest",
+  "level": "CET4",
+  "rank": 1310,
+  "pkg": "pkg-audio-b",
+  "file": "0966_guest.mp3"
+ },
+ {
+  "id": "cet4:sample",
+  "word": "sample",
+  "level": "CET4",
+  "rank": 1311,
+  "pkg": "pkg-audio-b",
+  "file": "0967_sample.mp3"
+ },
+ {
+  "id": "cet4:contribute",
+  "word": "contribute",
+  "level": "CET4",
+  "rank": 1312,
+  "pkg": "pkg-audio-b",
+  "file": "0968_contribute.mp3"
+ },
+ {
+  "id": "cet4:tiny",
+  "word": "tiny",
+  "level": "CET4",
+  "rank": 1313,
+  "pkg": "pkg-audio-b",
+  "file": "0969_tiny.mp3"
+ },
+ {
+  "id": "cet4:block",
+  "word": "block",
+  "level": "CET4",
+  "rank": 1314,
+  "pkg": "pkg-audio-b",
+  "file": "0970_block.mp3"
+ },
+ {
+  "id": "cet4:protection",
+  "word": "protection",
+  "level": "CET4",
+  "rank": 1315,
+  "pkg": "pkg-audio-b",
+  "file": "0971_protection.mp3"
+ },
+ {
+  "id": "cet4:settle",
+  "word": "settle",
+  "level": "CET4",
+  "rank": 1316,
+  "pkg": "pkg-audio-b",
+  "file": "0972_settle.mp3"
+ },
+ {
+  "id": "cet4:feed",
+  "word": "feed",
+  "level": "CET4",
+  "rank": 1317,
+  "pkg": "pkg-audio-b",
+  "file": "0973_feed.mp3"
+ },
+ {
+  "id": "cet4:collect",
+  "word": "collect",
+  "level": "CET4",
+  "rank": 1318,
+  "pkg": "pkg-audio-b",
+  "file": "0974_collect.mp3"
+ },
+ {
+  "id": "cet4:additional",
+  "word": "additional",
+  "level": "CET4",
+  "rank": 1319,
+  "pkg": "pkg-audio-b",
+  "file": "0975_additional.mp3"
+ },
+ {
+  "id": "cet4:highly",
+  "word": "highly",
+  "level": "CET4",
+  "rank": 1320,
+  "pkg": "pkg-audio-b",
+  "file": "0976_highly.mp3"
+ },
+ {
+  "id": "cet4:identity",
+  "word": "identity",
+  "level": "CET4",
+  "rank": 1322,
+  "pkg": "pkg-audio-b",
+  "file": "0977_identity.mp3"
+ },
+ {
+  "id": "cet4:title",
+  "word": "title",
+  "level": "CET4",
+  "rank": 1323,
+  "pkg": "pkg-audio-b",
+  "file": "0978_title.mp3"
+ },
+ {
+  "id": "cet4:mostly",
+  "word": "mostly",
+  "level": "CET4",
+  "rank": 1324,
+  "pkg": "pkg-audio-b",
+  "file": "0979_mostly.mp3"
+ },
+ {
+  "id": "cet4:lesson",
+  "word": "lesson",
+  "level": "CET4",
+  "rank": 1325,
+  "pkg": "pkg-audio-b",
+  "file": "0980_lesson.mp3"
+ },
+ {
+  "id": "cet4:faith",
+  "word": "faith",
+  "level": "CET4",
+  "rank": 1326,
+  "pkg": "pkg-audio-b",
+  "file": "0981_faith.mp3"
+ },
+ {
+  "id": "cet4:photo",
+  "word": "photo",
+  "level": "CET4",
+  "rank": 1328,
+  "pkg": "pkg-audio-b",
+  "file": "0982_photo.mp3"
+ },
+ {
+  "id": "cet4:promote",
+  "word": "promote",
+  "level": "CET4",
+  "rank": 1328,
+  "pkg": "pkg-audio-b",
+  "file": "0983_promote.mp3"
+ },
+ {
+  "id": "cet4:living",
+  "word": "living",
+  "level": "CET4",
+  "rank": 1329,
+  "pkg": "pkg-audio-b",
+  "file": "0984_living.mp3"
+ },
+ {
+  "id": "cet4:count",
+  "word": "count",
+  "level": "CET4",
+  "rank": 1331,
+  "pkg": "pkg-audio-b",
+  "file": "0985_count.mp3"
+ },
+ {
+  "id": "cet4:unless",
+  "word": "unless",
+  "level": "CET4",
+  "rank": 1332,
+  "pkg": "pkg-audio-b",
+  "file": "0986_unless.mp3"
+ },
+ {
+  "id": "cet4:marry",
+  "word": "marry",
+  "level": "CET4",
+  "rank": 1333,
+  "pkg": "pkg-audio-b",
+  "file": "0987_marry.mp3"
+ },
+ {
+  "id": "cet4:technique",
+  "word": "technique",
+  "level": "CET4",
+  "rank": 1335,
+  "pkg": "pkg-audio-b",
+  "file": "0988_technique.mp3"
+ },
+ {
+  "id": "cet4:path",
+  "word": "path",
+  "level": "CET4",
+  "rank": 1336,
+  "pkg": "pkg-audio-b",
+  "file": "0989_path.mp3"
+ },
+ {
+  "id": "cet4:ear",
+  "word": "ear",
+  "level": "CET4",
+  "rank": 1337,
+  "pkg": "pkg-audio-b",
+  "file": "0990_ear.mp3"
+ },
+ {
+  "id": "cet4:folk",
+  "word": "folk",
+  "level": "CET4",
+  "rank": 1339,
+  "pkg": "pkg-audio-b",
+  "file": "0991_folk.mp3"
+ },
+ {
+  "id": "cet4:principle",
+  "word": "principle",
+  "level": "CET4",
+  "rank": 1341,
+  "pkg": "pkg-audio-b",
+  "file": "0992_principle.mp3"
+ },
+ {
+  "id": "cet4:survive",
+  "word": "survive",
+  "level": "CET4",
+  "rank": 1342,
+  "pkg": "pkg-audio-b",
+  "file": "0993_survive.mp3"
+ },
+ {
+  "id": "cet4:lift",
+  "word": "lift",
+  "level": "CET4",
+  "rank": 1343,
+  "pkg": "pkg-audio-b",
+  "file": "0994_lift.mp3"
+ },
+ {
+  "id": "cet4:border",
+  "word": "border",
+  "level": "CET4",
+  "rank": 1344,
+  "pkg": "pkg-audio-b",
+  "file": "0995_border.mp3"
+ },
+ {
+  "id": "cet4:competition",
+  "word": "competition",
+  "level": "CET4",
+  "rank": 1345,
+  "pkg": "pkg-audio-b",
+  "file": "0996_competition.mp3"
+ },
+ {
+  "id": "cet4:jump",
+  "word": "jump",
+  "level": "CET4",
+  "rank": 1346,
+  "pkg": "pkg-audio-b",
+  "file": "0997_jump.mp3"
+ },
+ {
+  "id": "cet4:gather",
+  "word": "gather",
+  "level": "CET4",
+  "rank": 1347,
+  "pkg": "pkg-audio-b",
+  "file": "0998_gather.mp3"
+ },
+ {
+  "id": "cet4:limit",
+  "word": "limit",
+  "level": "CET4",
+  "rank": 1348,
+  "pkg": "pkg-audio-b",
+  "file": "0999_limit.mp3"
+ },
+ {
+  "id": "cet4:fit",
+  "word": "fit",
+  "level": "CET4",
+  "rank": 1349,
+  "pkg": "pkg-audio-b",
+  "file": "1000_fit.mp3"
+ },
+ {
+  "id": "cet4:cry",
+  "word": "cry",
+  "level": "CET4",
+  "rank": 1351,
+  "pkg": "pkg-audio-b",
+  "file": "1001_cry.mp3"
+ },
+ {
+  "id": "cet4:equipment",
+  "word": "equipment",
+  "level": "CET4",
+  "rank": 1352,
+  "pkg": "pkg-audio-b",
+  "file": "1002_equipment.mp3"
+ },
+ {
+  "id": "cet4:worth",
+  "word": "worth",
+  "level": "CET4",
+  "rank": 1353,
+  "pkg": "pkg-audio-b",
+  "file": "1003_worth.mp3"
+ },
+ {
+  "id": "cet4:associate",
+  "word": "associate",
+  "level": "CET4",
+  "rank": 1354,
+  "pkg": "pkg-audio-b",
+  "file": "1004_associate.mp3"
+ },
+ {
+  "id": "cet4:critic",
+  "word": "critic",
+  "level": "CET4",
+  "rank": 1355,
+  "pkg": "pkg-audio-b",
+  "file": "1005_critic.mp3"
+ },
+ {
+  "id": "cet4:aspect",
+  "word": "aspect",
+  "level": "CET4",
+  "rank": 1357,
+  "pkg": "pkg-audio-b",
+  "file": "1006_aspect.mp3"
+ },
+ {
+  "id": "cet4:insist",
+  "word": "insist",
+  "level": "CET4",
+  "rank": 1359,
+  "pkg": "pkg-audio-b",
+  "file": "1007_insist.mp3"
+ },
+ {
+  "id": "cet4:failure",
+  "word": "failure",
+  "level": "CET4",
+  "rank": 1360,
+  "pkg": "pkg-audio-b",
+  "file": "1008_failure.mp3"
+ },
+ {
+  "id": "cet4:annual",
+  "word": "annual",
+  "level": "CET4",
+  "rank": 1361,
+  "pkg": "pkg-audio-b",
+  "file": "1009_annual.mp3"
+ },
+ {
+  "id": "cet4:french",
+  "word": "french",
+  "level": "CET4",
+  "rank": 1362,
+  "pkg": "pkg-audio-b",
+  "file": "1010_french.mp3"
+ },
+ {
+  "id": "cet4:comment",
+  "word": "comment",
+  "level": "CET4",
+  "rank": 1363,
+  "pkg": "pkg-audio-b",
+  "file": "1011_comment.mp3"
+ },
+ {
+  "id": "cet4:affair",
+  "word": "affair",
+  "level": "CET4",
+  "rank": 1364,
+  "pkg": "pkg-audio-b",
+  "file": "1012_affair.mp3"
+ },
+ {
+  "id": "cet4:responsible",
+  "word": "responsible",
+  "level": "CET4",
+  "rank": 1365,
+  "pkg": "pkg-audio-b",
+  "file": "1013_responsible.mp3"
+ },
+ {
+  "id": "cet4:procedure",
+  "word": "procedure",
+  "level": "CET4",
+  "rank": 1369,
+  "pkg": "pkg-audio-b",
+  "file": "1014_procedure.mp3"
+ },
+ {
+  "id": "cet4:regular",
+  "word": "regular",
+  "level": "CET4",
+  "rank": 1370,
+  "pkg": "pkg-audio-b",
+  "file": "1015_regular.mp3"
+ },
+ {
+  "id": "cet4:spread",
+  "word": "spread",
+  "level": "CET4",
+  "rank": 1371,
+  "pkg": "pkg-audio-b",
+  "file": "1016_spread.mp3"
+ },
+ {
+  "id": "cet4:chairman",
+  "word": "chairman",
+  "level": "CET4",
+  "rank": 1372,
+  "pkg": "pkg-audio-b",
+  "file": "1017_chairman.mp3"
+ },
+ {
+  "id": "cet4:baseball",
+  "word": "baseball",
+  "level": "CET4",
+  "rank": 1373,
+  "pkg": "pkg-audio-b",
+  "file": "1018_baseball.mp3"
+ },
+ {
+  "id": "cet4:ignore",
+  "word": "ignore",
+  "level": "CET4",
+  "rank": 1375,
+  "pkg": "pkg-audio-b",
+  "file": "1019_ignore.mp3"
+ },
+ {
+  "id": "cet4:egg",
+  "word": "egg",
+  "level": "CET4",
+  "rank": 1376,
+  "pkg": "pkg-audio-b",
+  "file": "1020_egg.mp3"
+ },
+ {
+  "id": "cet4:belief",
+  "word": "belief",
+  "level": "CET4",
+  "rank": 1378,
+  "pkg": "pkg-audio-b",
+  "file": "1021_belief.mp3"
+ },
+ {
+  "id": "cet4:demonstrate",
+  "word": "demonstrate",
+  "level": "CET4",
+  "rank": 1379,
+  "pkg": "pkg-audio-b",
+  "file": "1022_demonstrate.mp3"
+ },
+ {
+  "id": "cet4:anybody",
+  "word": "anybody",
+  "level": "CET4",
+  "rank": 1380,
+  "pkg": "pkg-audio-b",
+  "file": "1023_anybody.mp3"
+ },
+ {
+  "id": "cet4:murder",
+  "word": "murder",
+  "level": "CET4",
+  "rank": 1381,
+  "pkg": "pkg-audio-b",
+  "file": "1024_murder.mp3"
+ },
+ {
+  "id": "cet4:gift",
+  "word": "gift",
+  "level": "CET4",
+  "rank": 1382,
+  "pkg": "pkg-audio-b",
+  "file": "1025_gift.mp3"
+ },
+ {
+  "id": "cet4:religion",
+  "word": "religion",
+  "level": "CET4",
+  "rank": 1383,
+  "pkg": "pkg-audio-b",
+  "file": "1026_religion.mp3"
+ },
+ {
+  "id": "cet4:review",
+  "word": "review",
+  "level": "CET4",
+  "rank": 1384,
+  "pkg": "pkg-audio-b",
+  "file": "1027_review.mp3"
+ },
+ {
+  "id": "cet4:editor",
+  "word": "editor",
+  "level": "CET4",
+  "rank": 1385,
+  "pkg": "pkg-audio-b",
+  "file": "1028_editor.mp3"
+ },
+ {
+  "id": "cet4:engage",
+  "word": "engage",
+  "level": "CET4",
+  "rank": 1387,
+  "pkg": "pkg-audio-b",
+  "file": "1029_engage.mp3"
+ },
+ {
+  "id": "cet4:coffee",
+  "word": "coffee",
+  "level": "CET4",
+  "rank": 1388,
+  "pkg": "pkg-audio-b",
+  "file": "1030_coffee.mp3"
+ },
+ {
+  "id": "cet4:document",
+  "word": "document",
+  "level": "CET4",
+  "rank": 1389,
+  "pkg": "pkg-audio-b",
+  "file": "1031_document.mp3"
+ },
+ {
+  "id": "cet4:cross",
+  "word": "cross",
+  "level": "CET4",
+  "rank": 1391,
+  "pkg": "pkg-audio-b",
+  "file": "1032_cross.mp3"
+ },
+ {
+  "id": "cet4:influence",
+  "word": "influence",
+  "level": "CET4",
+  "rank": 1392,
+  "pkg": "pkg-audio-b",
+  "file": "1033_influence.mp3"
+ },
+ {
+  "id": "cet4:anyway",
+  "word": "anyway",
+  "level": "CET4",
+  "rank": 1393,
+  "pkg": "pkg-audio-b",
+  "file": "1034_anyway.mp3"
+ },
+ {
+  "id": "cet4:commit",
+  "word": "commit",
+  "level": "CET4",
+  "rank": 1394,
+  "pkg": "pkg-audio-b",
+  "file": "1035_commit.mp3"
+ },
+ {
+  "id": "cet4:threaten",
+  "word": "threaten",
+  "level": "CET4",
+  "rank": 1395,
+  "pkg": "pkg-audio-b",
+  "file": "1036_threaten.mp3"
+ },
+ {
+  "id": "cet4:female",
+  "word": "female",
+  "level": "CET4",
+  "rank": 1396,
+  "pkg": "pkg-audio-b",
+  "file": "1037_female.mp3"
+ },
+ {
+  "id": "cet4:youth",
+  "word": "youth",
+  "level": "CET4",
+  "rank": 1397,
+  "pkg": "pkg-audio-b",
+  "file": "1038_youth.mp3"
+ },
+ {
+  "id": "cet4:wave",
+  "word": "wave",
+  "level": "CET4",
+  "rank": 1398,
+  "pkg": "pkg-audio-b",
+  "file": "1039_wave.mp3"
+ },
+ {
+  "id": "cet4:afraid",
+  "word": "afraid",
+  "level": "CET4",
+  "rank": 1400,
+  "pkg": "pkg-audio-b",
+  "file": "1040_afraid.mp3"
+ },
+ {
+  "id": "cet4:quarter",
+  "word": "quarter",
+  "level": "CET4",
+  "rank": 1401,
+  "pkg": "pkg-audio-b",
+  "file": "1041_quarter.mp3"
+ },
+ {
+  "id": "cet4:background",
+  "word": "background",
+  "level": "CET4",
+  "rank": 1402,
+  "pkg": "pkg-audio-b",
+  "file": "1042_background.mp3"
+ },
+ {
+  "id": "cet4:native",
+  "word": "native",
+  "level": "CET4",
+  "rank": 1403,
+  "pkg": "pkg-audio-b",
+  "file": "1043_native.mp3"
+ },
+ {
+  "id": "cet4:broad",
+  "word": "broad",
+  "level": "CET4",
+  "rank": 1404,
+  "pkg": "pkg-audio-b",
+  "file": "1044_broad.mp3"
+ },
+ {
+  "id": "cet4:deny",
+  "word": "deny",
+  "level": "CET4",
+  "rank": 1406,
+  "pkg": "pkg-audio-b",
+  "file": "1045_deny.mp3"
+ },
+ {
+  "id": "cet4:slightly",
+  "word": "slightly",
+  "level": "CET4",
+  "rank": 1408,
+  "pkg": "pkg-audio-b",
+  "file": "1046_slightly.mp3"
+ },
+ {
+  "id": "cet4:reaction",
+  "word": "reaction",
+  "level": "CET4",
+  "rank": 1409,
+  "pkg": "pkg-audio-b",
+  "file": "1047_reaction.mp3"
+ },
+ {
+  "id": "cet4:suit",
+  "word": "suit",
+  "level": "CET4",
+  "rank": 1411,
+  "pkg": "pkg-audio-b",
+  "file": "1048_suit.mp3"
+ },
+ {
+  "id": "cet4:perspective",
+  "word": "perspective",
+  "level": "CET4",
+  "rank": 1412,
+  "pkg": "pkg-audio-b",
+  "file": "1049_perspective.mp3"
+ },
+ {
+  "id": "cet4:blow",
+  "word": "blow",
+  "level": "CET4",
+  "rank": 1414,
+  "pkg": "pkg-audio-b",
+  "file": "1050_blow.mp3"
+ },
+ {
+  "id": "cet4:construction",
+  "word": "construction",
+  "level": "CET4",
+  "rank": 1415,
+  "pkg": "pkg-audio-b",
+  "file": "1051_construction.mp3"
+ },
+ {
+  "id": "cet4:intelligence",
+  "word": "intelligence",
+  "level": "CET4",
+  "rank": 1417,
+  "pkg": "pkg-audio-b",
+  "file": "1052_intelligence.mp3"
+ },
+ {
+  "id": "cet4:destroy",
+  "word": "destroy",
+  "level": "CET4",
+  "rank": 1418,
+  "pkg": "pkg-audio-b",
+  "file": "1053_destroy.mp3"
+ },
+ {
+  "id": "cet4:cook",
+  "word": "cook",
+  "level": "CET4",
+  "rank": 1419,
+  "pkg": "pkg-audio-b",
+  "file": "1054_cook.mp3"
+ },
+ {
+  "id": "cet4:connection",
+  "word": "connection",
+  "level": "CET4",
+  "rank": 1421,
+  "pkg": "pkg-audio-b",
+  "file": "1055_connection.mp3"
+ },
+ {
+  "id": "cet4:burn",
+  "word": "burn",
+  "level": "CET4",
+  "rank": 1422,
+  "pkg": "pkg-audio-b",
+  "file": "1056_burn.mp3"
+ },
+ {
+  "id": "cet4:grade",
+  "word": "grade",
+  "level": "CET4",
+  "rank": 1426,
+  "pkg": "pkg-audio-b",
+  "file": "1057_grade.mp3"
+ },
+ {
+  "id": "cet4:context",
+  "word": "context",
+  "level": "CET4",
+  "rank": 1427,
+  "pkg": "pkg-audio-b",
+  "file": "1058_context.mp3"
+ },
+ {
+  "id": "cet4:committee",
+  "word": "committee",
+  "level": "CET4",
+  "rank": 1428,
+  "pkg": "pkg-audio-b",
+  "file": "1059_committee.mp3"
+ },
+ {
+  "id": "cet4:mistake",
+  "word": "mistake",
+  "level": "CET4",
+  "rank": 1430,
+  "pkg": "pkg-audio-b",
+  "file": "1060_mistake.mp3"
+ },
+ {
+  "id": "cet4:location",
+  "word": "location",
+  "level": "CET4",
+  "rank": 1433,
+  "pkg": "pkg-audio-b",
+  "file": "1061_location.mp3"
+ },
+ {
+  "id": "cet4:clothes",
+  "word": "clothes",
+  "level": "CET4",
+  "rank": 1434,
+  "pkg": "pkg-audio-b",
+  "file": "1062_clothes.mp3"
+ },
+ {
+  "id": "cet4:quiet",
+  "word": "quiet",
+  "level": "CET4",
+  "rank": 1435,
+  "pkg": "pkg-audio-b",
+  "file": "1063_quiet.mp3"
+ },
+ {
+  "id": "cet4:indian",
+  "word": "indian",
+  "level": "CET4",
+  "rank": 1436,
+  "pkg": "pkg-audio-b",
+  "file": "1064_indian.mp3"
+ },
+ {
+  "id": "cet4:dress",
+  "word": "dress",
+  "level": "CET4",
+  "rank": 1437,
+  "pkg": "pkg-audio-b",
+  "file": "1065_dress.mp3"
+ },
+ {
+  "id": "cet4:promise",
+  "word": "promise",
+  "level": "CET4",
+  "rank": 1438,
+  "pkg": "pkg-audio-b",
+  "file": "1066_promise.mp3"
+ },
+ {
+  "id": "cet4:aware",
+  "word": "aware",
+  "level": "CET4",
+  "rank": 1439,
+  "pkg": "pkg-audio-b",
+  "file": "1067_aware.mp3"
+ },
+ {
+  "id": "cet4:function",
+  "word": "function",
+  "level": "CET4",
+  "rank": 1442,
+  "pkg": "pkg-audio-b",
+  "file": "1068_function.mp3"
+ },
+ {
+  "id": "cet4:bone",
+  "word": "bone",
+  "level": "CET4",
+  "rank": 1443,
+  "pkg": "pkg-audio-b",
+  "file": "1069_bone.mp3"
+ },
+ {
+  "id": "cet4:active",
+  "word": "active",
+  "level": "CET4",
+  "rank": 1444,
+  "pkg": "pkg-audio-b",
+  "file": "1070_active.mp3"
+ },
+ {
+  "id": "cet4:extend",
+  "word": "extend",
+  "level": "CET4",
+  "rank": 1445,
+  "pkg": "pkg-audio-b",
+  "file": "1071_extend.mp3"
+ },
+ {
+  "id": "cet4:chief",
+  "word": "chief",
+  "level": "CET4",
+  "rank": 1446,
+  "pkg": "pkg-audio-b",
+  "file": "1072_chief.mp3"
+ },
+ {
+  "id": "cet4:combine",
+  "word": "combine",
+  "level": "CET4",
+  "rank": 1448,
+  "pkg": "pkg-audio-b",
+  "file": "1073_combine.mp3"
+ },
+ {
+  "id": "cet4:below",
+  "word": "below",
+  "level": "CET4",
+  "rank": 1450,
+  "pkg": "pkg-audio-b",
+  "file": "1074_below.mp3"
+ },
+ {
+  "id": "cet4:cool",
+  "word": "cool",
+  "level": "CET4",
+  "rank": 1451,
+  "pkg": "pkg-audio-b",
+  "file": "1075_cool.mp3"
+ },
+ {
+  "id": "cet4:bus",
+  "word": "bus",
+  "level": "CET4",
+  "rank": 1453,
+  "pkg": "pkg-audio-b",
+  "file": "1076_bus.mp3"
+ },
+ {
+  "id": "cet4:learning",
+  "word": "learning",
+  "level": "CET4",
+  "rank": 1455,
+  "pkg": "pkg-audio-b",
+  "file": "1077_learning.mp3"
+ },
+ {
+  "id": "cet4:hell",
+  "word": "hell",
+  "level": "CET4",
+  "rank": 1456,
+  "pkg": "pkg-audio-b",
+  "file": "1078_hell.mp3"
+ },
+ {
+  "id": "cet4:dangerous",
+  "word": "dangerous",
+  "level": "CET4",
+  "rank": 1457,
+  "pkg": "pkg-audio-b",
+  "file": "1079_dangerous.mp3"
+ },
+ {
+  "id": "cet4:remind",
+  "word": "remind",
+  "level": "CET4",
+  "rank": 1458,
+  "pkg": "pkg-audio-b",
+  "file": "1080_remind.mp3"
+ },
+ {
+  "id": "cet4:moral",
+  "word": "moral",
+  "level": "CET4",
+  "rank": 1459,
+  "pkg": "pkg-audio-b",
+  "file": "1081_moral.mp3"
+ },
+ {
+  "id": "cet4:category",
+  "word": "category",
+  "level": "CET4",
+  "rank": 1461,
+  "pkg": "pkg-audio-b",
+  "file": "1082_category.mp3"
+ },
+ {
+  "id": "cet6:theatre",
+  "word": "theatre",
+  "level": "CET6",
+  "rank": 1464,
+  "pkg": "pkg-audio-b",
+  "file": "1083_theatre.mp3"
+ },
+ {
+  "id": "cet4:academic",
+  "word": "academic",
+  "level": "CET4",
+  "rank": 1465,
+  "pkg": "pkg-audio-b",
+  "file": "1084_academic.mp3"
+ },
+ {
+  "id": "cet4:healthy",
+  "word": "healthy",
+  "level": "CET4",
+  "rank": 1468,
+  "pkg": "pkg-audio-b",
+  "file": "1085_healthy.mp3"
+ },
+ {
+  "id": "cet4:negative",
+  "word": "negative",
+  "level": "CET4",
+  "rank": 1470,
+  "pkg": "pkg-audio-b",
+  "file": "1086_negative.mp3"
+ },
+ {
+  "id": "cet4:following",
+  "word": "following",
+  "level": "CET4",
+  "rank": 1471,
+  "pkg": "pkg-audio-b",
+  "file": "1087_following.mp3"
+ },
+ {
+  "id": "cet4:japan",
+  "word": "japan",
+  "level": "CET4",
+  "rank": 1471,
+  "pkg": "pkg-audio-b",
+  "file": "1088_japan.mp3"
+ },
+ {
+  "id": "cet4:historical",
+  "word": "historical",
+  "level": "CET4",
+  "rank": 1472,
+  "pkg": "pkg-audio-b",
+  "file": "1089_historical.mp3"
+ },
+ {
+  "id": "cet4:medicine",
+  "word": "medicine",
+  "level": "CET4",
+  "rank": 1473,
+  "pkg": "pkg-audio-b",
+  "file": "1090_medicine.mp3"
+ },
+ {
+  "id": "cet4:tour",
+  "word": "tour",
+  "level": "CET4",
+  "rank": 1474,
+  "pkg": "pkg-audio-b",
+  "file": "1091_tour.mp3"
+ },
+ {
+  "id": "cet4:depend",
+  "word": "depend",
+  "level": "CET4",
+  "rank": 1475,
+  "pkg": "pkg-audio-b",
+  "file": "1092_depend.mp3"
+ },
+ {
+  "id": "cet4:finding",
+  "word": "finding",
+  "level": "CET4",
+  "rank": 1476,
+  "pkg": "pkg-audio-b",
+  "file": "1093_finding.mp3"
+ },
+ {
+  "id": "cet4:grab",
+  "word": "grab",
+  "level": "CET4",
+  "rank": 1477,
+  "pkg": "pkg-audio-b",
+  "file": "1094_grab.mp3"
+ },
+ {
+  "id": "cet4:direct",
+  "word": "direct",
+  "level": "CET4",
+  "rank": 1478,
+  "pkg": "pkg-audio-b",
+  "file": "1095_direct.mp3"
+ },
+ {
+  "id": "cet4:classroom",
+  "word": "classroom",
+  "level": "CET4",
+  "rank": 1479,
+  "pkg": "pkg-audio-b",
+  "file": "1096_classroom.mp3"
+ },
+ {
+  "id": "cet4:contact",
+  "word": "contact",
+  "level": "CET4",
+  "rank": 1480,
+  "pkg": "pkg-audio-b",
+  "file": "1097_contact.mp3"
+ },
+ {
+  "id": "cet4:justice",
+  "word": "justice",
+  "level": "CET4",
+  "rank": 1481,
+  "pkg": "pkg-audio-b",
+  "file": "1098_justice.mp3"
+ },
+ {
+  "id": "cet4:photograph",
+  "word": "photograph",
+  "level": "CET4",
+  "rank": 1481,
+  "pkg": "pkg-audio-b",
+  "file": "1099_photograph.mp3"
+ },
+ {
+  "id": "cet4:participate",
+  "word": "participate",
+  "level": "CET4",
+  "rank": 1482,
+  "pkg": "pkg-audio-b",
+  "file": "1100_participate.mp3"
+ },
+ {
+  "id": "cet4:daily",
+  "word": "daily",
+  "level": "CET4",
+  "rank": 1483,
+  "pkg": "pkg-audio-b",
+  "file": "1101_daily.mp3"
+ },
+ {
+  "id": "cet4:fair",
+  "word": "fair",
+  "level": "CET4",
+  "rank": 1484,
+  "pkg": "pkg-audio-b",
+  "file": "1102_fair.mp3"
+ },
+ {
+  "id": "cet4:pair",
+  "word": "pair",
+  "level": "CET4",
+  "rank": 1485,
+  "pkg": "pkg-audio-b",
+  "file": "1103_pair.mp3"
+ },
+ {
+  "id": "cet4:famous",
+  "word": "famous",
+  "level": "CET4",
+  "rank": 1486,
+  "pkg": "pkg-audio-b",
+  "file": "1104_famous.mp3"
+ },
+ {
+  "id": "cet4:exercise",
+  "word": "exercise",
+  "level": "CET4",
+  "rank": 1487,
+  "pkg": "pkg-audio-b",
+  "file": "1105_exercise.mp3"
+ },
+ {
+  "id": "cet4:knee",
+  "word": "knee",
+  "level": "CET4",
+  "rank": 1488,
+  "pkg": "pkg-audio-b",
+  "file": "1106_knee.mp3"
+ },
+ {
+  "id": "cet4:flower",
+  "word": "flower",
+  "level": "CET4",
+  "rank": 1489,
+  "pkg": "pkg-audio-b",
+  "file": "1107_flower.mp3"
+ },
+ {
+  "id": "cet6:tape",
+  "word": "tape",
+  "level": "CET6",
+  "rank": 1490,
+  "pkg": "pkg-audio-b",
+  "file": "1108_tape.mp3"
+ },
+ {
+  "id": "cet4:hire",
+  "word": "hire",
+  "level": "CET4",
+  "rank": 1491,
+  "pkg": "pkg-audio-b",
+  "file": "1109_hire.mp3"
+ },
+ {
+  "id": "cet4:familiar",
+  "word": "familiar",
+  "level": "CET4",
+  "rank": 1492,
+  "pkg": "pkg-audio-b",
+  "file": "1110_familiar.mp3"
+ },
+ {
+  "id": "cet4:appropriate",
+  "word": "appropriate",
+  "level": "CET4",
+  "rank": 1493,
+  "pkg": "pkg-audio-b",
+  "file": "1111_appropriate.mp3"
+ },
+ {
+  "id": "cet4:supply",
+  "word": "supply",
+  "level": "CET4",
+  "rank": 1494,
+  "pkg": "pkg-audio-b",
+  "file": "1112_supply.mp3"
+ },
+ {
+  "id": "cet4:actor",
+  "word": "actor",
+  "level": "CET4",
+  "rank": 1497,
+  "pkg": "pkg-audio-b",
+  "file": "1113_actor.mp3"
+ },
+ {
+  "id": "cet4:birth",
+  "word": "birth",
+  "level": "CET4",
+  "rank": 1499,
+  "pkg": "pkg-audio-b",
+  "file": "1114_birth.mp3"
+ },
+ {
+  "id": "cet4:democracy",
+  "word": "democracy",
+  "level": "CET4",
+  "rank": 1502,
+  "pkg": "pkg-audio-b",
+  "file": "1115_democracy.mp3"
+ },
+ {
+  "id": "cet4:eastern",
+  "word": "eastern",
+  "level": "CET4",
+  "rank": 1503,
+  "pkg": "pkg-audio-b",
+  "file": "1116_eastern.mp3"
+ },
+ {
+  "id": "cet4:primary",
+  "word": "primary",
+  "level": "CET4",
+  "rank": 1504,
+  "pkg": "pkg-audio-b",
+  "file": "1117_primary.mp3"
+ },
+ {
+  "id": "cet4:circle",
+  "word": "circle",
+  "level": "CET4",
+  "rank": 1506,
+  "pkg": "pkg-audio-b",
+  "file": "1118_circle.mp3"
+ },
+ {
+  "id": "cet4:device",
+  "word": "device",
+  "level": "CET4",
+  "rank": 1507,
+  "pkg": "pkg-audio-b",
+  "file": "1119_device.mp3"
+ },
+ {
+  "id": "cet4:progress",
+  "word": "progress",
+  "level": "CET4",
+  "rank": 1508,
+  "pkg": "pkg-audio-b",
+  "file": "1120_progress.mp3"
+ },
+ {
+  "id": "cet4:bottom",
+  "word": "bottom",
+  "level": "CET4",
+  "rank": 1511,
+  "pkg": "pkg-audio-b",
+  "file": "1121_bottom.mp3"
+ },
+ {
+  "id": "cet4:island",
+  "word": "island",
+  "level": "CET4",
+  "rank": 1512,
+  "pkg": "pkg-audio-b",
+  "file": "1122_island.mp3"
+ },
+ {
+  "id": "cet4:exchange",
+  "word": "exchange",
+  "level": "CET4",
+  "rank": 1513,
+  "pkg": "pkg-audio-b",
+  "file": "1123_exchange.mp3"
+ },
+ {
+  "id": "cet4:clean",
+  "word": "clean",
+  "level": "CET4",
+  "rank": 1514,
+  "pkg": "pkg-audio-b",
+  "file": "1124_clean.mp3"
+ },
+ {
+  "id": "cet4:studio",
+  "word": "studio",
+  "level": "CET4",
+  "rank": 1515,
+  "pkg": "pkg-audio-b",
+  "file": "1125_studio.mp3"
+ },
+ {
+  "id": "cet4:county",
+  "word": "county",
+  "level": "CET4",
+  "rank": 1516,
+  "pkg": "pkg-audio-b",
+  "file": "1126_county.mp3"
+ },
+ {
+  "id": "cet4:lady",
+  "word": "lady",
+  "level": "CET4",
+  "rank": 1517,
+  "pkg": "pkg-audio-b",
+  "file": "1127_lady.mp3"
+ },
+ {
+  "id": "cet4:colleague",
+  "word": "colleague",
+  "level": "CET4",
+  "rank": 1518,
+  "pkg": "pkg-audio-b",
+  "file": "1128_colleague.mp3"
+ },
+ {
+  "id": "cet4:application",
+  "word": "application",
+  "level": "CET4",
+  "rank": 1519,
+  "pkg": "pkg-audio-b",
+  "file": "1129_application.mp3"
+ },
+ {
+  "id": "cet4:lean",
+  "word": "lean",
+  "level": "CET4",
+  "rank": 1520,
+  "pkg": "pkg-audio-b",
+  "file": "1130_lean.mp3"
+ },
+ {
+  "id": "cet4:neck",
+  "word": "neck",
+  "level": "CET4",
+  "rank": 1521,
+  "pkg": "pkg-audio-b",
+  "file": "1131_neck.mp3"
+ },
+ {
+  "id": "cet4:damage",
+  "word": "damage",
+  "level": "CET4",
+  "rank": 1522,
+  "pkg": "pkg-audio-b",
+  "file": "1132_damage.mp3"
+ },
+ {
+  "id": "cet4:plastic",
+  "word": "plastic",
+  "level": "CET4",
+  "rank": 1523,
+  "pkg": "pkg-audio-b",
+  "file": "1133_plastic.mp3"
+ },
+ {
+  "id": "cet4:plate",
+  "word": "plate",
+  "level": "CET4",
+  "rank": 1525,
+  "pkg": "pkg-audio-b",
+  "file": "1134_plate.mp3"
+ },
+ {
+  "id": "cet4:hate",
+  "word": "hate",
+  "level": "CET4",
+  "rank": 1526,
+  "pkg": "pkg-audio-b",
+  "file": "1135_hate.mp3"
+ },
+ {
+  "id": "cet4:otherwise",
+  "word": "otherwise",
+  "level": "CET4",
+  "rank": 1527,
+  "pkg": "pkg-audio-b",
+  "file": "1136_otherwise.mp3"
+ },
+ {
+  "id": "cet4:writing",
+  "word": "writing",
+  "level": "CET4",
+  "rank": 1528,
+  "pkg": "pkg-audio-b",
+  "file": "1137_writing.mp3"
+ },
+ {
+  "id": "cet4:male",
+  "word": "male",
+  "level": "CET4",
+  "rank": 1530,
+  "pkg": "pkg-audio-b",
+  "file": "1138_male.mp3"
+ },
+ {
+  "id": "cet4:alive",
+  "word": "alive",
+  "level": "CET4",
+  "rank": 1532,
+  "pkg": "pkg-audio-b",
+  "file": "1139_alive.mp3"
+ },
+ {
+  "id": "cet4:expression",
+  "word": "expression",
+  "level": "CET4",
+  "rank": 1533,
+  "pkg": "pkg-audio-b",
+  "file": "1140_expression.mp3"
+ },
+ {
+  "id": "cet4:football",
+  "word": "football",
+  "level": "CET4",
+  "rank": 1534,
+  "pkg": "pkg-audio-b",
+  "file": "1141_football.mp3"
+ },
+ {
+  "id": "cet4:intend",
+  "word": "intend",
+  "level": "CET4",
+  "rank": 1536,
+  "pkg": "pkg-audio-b",
+  "file": "1142_intend.mp3"
+ },
+ {
+  "id": "cet4:chicken",
+  "word": "chicken",
+  "level": "CET4",
+  "rank": 1538,
+  "pkg": "pkg-audio-b",
+  "file": "1143_chicken.mp3"
+ },
+ {
+  "id": "cet4:army",
+  "word": "army",
+  "level": "CET4",
+  "rank": 1539,
+  "pkg": "pkg-audio-b",
+  "file": "1144_army.mp3"
+ },
+ {
+  "id": "cet4:abuse",
+  "word": "abuse",
+  "level": "CET4",
+  "rank": 1540,
+  "pkg": "pkg-audio-b",
+  "file": "1145_abuse.mp3"
+ },
+ {
+  "id": "cet4:map",
+  "word": "map",
+  "level": "CET4",
+  "rank": 1542,
+  "pkg": "pkg-audio-b",
+  "file": "1146_map.mp3"
+ },
+ {
+  "id": "cet4:extra",
+  "word": "extra",
+  "level": "CET4",
+  "rank": 1543,
+  "pkg": "pkg-audio-b",
+  "file": "1147_extra.mp3"
+ },
+ {
+  "id": "cet4:session",
+  "word": "session",
+  "level": "CET4",
+  "rank": 1544,
+  "pkg": "pkg-audio-b",
+  "file": "1148_session.mp3"
+ },
+ {
+  "id": "cet4:danger",
+  "word": "danger",
+  "level": "CET4",
+  "rank": 1546,
+  "pkg": "pkg-audio-b",
+  "file": "1149_danger.mp3"
+ },
+ {
+  "id": "cet4:domestic",
+  "word": "domestic",
+  "level": "CET4",
+  "rank": 1547,
+  "pkg": "pkg-audio-b",
+  "file": "1150_domestic.mp3"
+ },
+ {
+  "id": "cet4:earth",
+  "word": "earth",
+  "level": "CET4",
+  "rank": 1547,
+  "pkg": "pkg-audio-b",
+  "file": "1151_earth.mp3"
+ },
+ {
+  "id": "cet4:literature",
+  "word": "literature",
+  "level": "CET4",
+  "rank": 1549,
+  "pkg": "pkg-audio-b",
+  "file": "1152_literature.mp3"
+ },
+ {
+  "id": "cet4:rain",
+  "word": "rain",
+  "level": "CET4",
+  "rank": 1550,
+  "pkg": "pkg-audio-b",
+  "file": "1153_rain.mp3"
+ },
+ {
+  "id": "cet4:desire",
+  "word": "desire",
+  "level": "CET4",
+  "rank": 1551,
+  "pkg": "pkg-audio-b",
+  "file": "1154_desire.mp3"
+ },
+ {
+  "id": "cet6:assessment",
+  "word": "assessment",
+  "level": "CET6",
+  "rank": 1552,
+  "pkg": "pkg-audio-b",
+  "file": "1155_assessment.mp3"
+ },
+ {
+  "id": "cet4:injury",
+  "word": "injury",
+  "level": "CET4",
+  "rank": 1553,
+  "pkg": "pkg-audio-b",
+  "file": "1156_injury.mp3"
+ },
+ {
+  "id": "cet4:respect",
+  "word": "respect",
+  "level": "CET4",
+  "rank": 1554,
+  "pkg": "pkg-audio-b",
+  "file": "1157_respect.mp3"
+ },
+ {
+  "id": "cet4:paint",
+  "word": "paint",
+  "level": "CET4",
+  "rank": 1555,
+  "pkg": "pkg-audio-b",
+  "file": "1158_paint.mp3"
+ },
+ {
+  "id": "cet4:northern",
+  "word": "northern",
+  "level": "CET4",
+  "rank": 1556,
+  "pkg": "pkg-audio-b",
+  "file": "1159_northern.mp3"
+ },
+ {
+  "id": "cet4:nod",
+  "word": "nod",
+  "level": "CET4",
+  "rank": 1557,
+  "pkg": "pkg-audio-b",
+  "file": "1160_nod.mp3"
+ },
+ {
+  "id": "cet4:fuel",
+  "word": "fuel",
+  "level": "CET4",
+  "rank": 1558,
+  "pkg": "pkg-audio-b",
+  "file": "1161_fuel.mp3"
+ },
+ {
+  "id": "cet4:leaf",
+  "word": "leaf",
+  "level": "CET4",
+  "rank": 1559,
+  "pkg": "pkg-audio-b",
+  "file": "1162_leaf.mp3"
+ },
+ {
+  "id": "cet4:dry",
+  "word": "dry",
+  "level": "CET4",
+  "rank": 1561,
+  "pkg": "pkg-audio-b",
+  "file": "1163_dry.mp3"
+ },
+ {
+  "id": "cet4:instruction",
+  "word": "instruction",
+  "level": "CET4",
+  "rank": 1563,
+  "pkg": "pkg-audio-b",
+  "file": "1164_instruction.mp3"
+ },
+ {
+  "id": "cet4:pool",
+  "word": "pool",
+  "level": "CET4",
+  "rank": 1565,
+  "pkg": "pkg-audio-b",
+  "file": "1165_pool.mp3"
+ },
+ {
+  "id": "cet4:climb",
+  "word": "climb",
+  "level": "CET4",
+  "rank": 1566,
+  "pkg": "pkg-audio-b",
+  "file": "1166_climb.mp3"
+ },
+ {
+  "id": "cet4:engine",
+  "word": "engine",
+  "level": "CET4",
+  "rank": 1569,
+  "pkg": "pkg-audio-b",
+  "file": "1167_engine.mp3"
+ },
+ {
+  "id": "cet4:fourth",
+  "word": "fourth",
+  "level": "CET4",
+  "rank": 1570,
+  "pkg": "pkg-audio-b",
+  "file": "1168_fourth.mp3"
+ },
+ {
+  "id": "cet4:expand",
+  "word": "expand",
+  "level": "CET4",
+  "rank": 1572,
+  "pkg": "pkg-audio-b",
+  "file": "1169_expand.mp3"
+ },
+ {
+  "id": "cet4:importance",
+  "word": "importance",
+  "level": "CET4",
+  "rank": 1573,
+  "pkg": "pkg-audio-b",
+  "file": "1170_importance.mp3"
+ },
+ {
+  "id": "cet4:metal",
+  "word": "metal",
+  "level": "CET4",
+  "rank": 1574,
+  "pkg": "pkg-audio-b",
+  "file": "1171_metal.mp3"
+ },
+ {
+  "id": "cet6:ticket",
+  "word": "ticket",
+  "level": "CET6",
+  "rank": 1576,
+  "pkg": "pkg-audio-b",
+  "file": "1172_ticket.mp3"
+ },
+ {
+  "id": "cet4:software",
+  "word": "software",
+  "level": "CET4",
+  "rank": 1577,
+  "pkg": "pkg-audio-b",
+  "file": "1173_software.mp3"
+ },
+ {
+  "id": "cet4:disappear",
+  "word": "disappear",
+  "level": "CET4",
+  "rank": 1578,
+  "pkg": "pkg-audio-b",
+  "file": "1174_disappear.mp3"
+ },
+ {
+  "id": "cet4:corporate",
+  "word": "corporate",
+  "level": "CET4",
+  "rank": 1579,
+  "pkg": "pkg-audio-b",
+  "file": "1175_corporate.mp3"
+ },
+ {
+  "id": "cet4:strange",
+  "word": "strange",
+  "level": "CET4",
+  "rank": 1580,
+  "pkg": "pkg-audio-b",
+  "file": "1176_strange.mp3"
+ },
+ {
+  "id": "cet4:reading",
+  "word": "reading",
+  "level": "CET4",
+  "rank": 1581,
+  "pkg": "pkg-audio-b",
+  "file": "1177_reading.mp3"
+ },
+ {
+  "id": "cet4:lip",
+  "word": "lip",
+  "level": "CET4",
+  "rank": 1582,
+  "pkg": "pkg-audio-b",
+  "file": "1178_lip.mp3"
+ },
+ {
+  "id": "cet4:urban",
+  "word": "urban",
+  "level": "CET4",
+  "rank": 1583,
+  "pkg": "pkg-audio-b",
+  "file": "1179_urban.mp3"
+ },
+ {
+  "id": "cet4:mental",
+  "word": "mental",
+  "level": "CET4",
+  "rank": 1584,
+  "pkg": "pkg-audio-b",
+  "file": "1180_mental.mp3"
+ },
+ {
+  "id": "cet4:increasingly",
+  "word": "increasingly",
+  "level": "CET4",
+  "rank": 1585,
+  "pkg": "pkg-audio-b",
+  "file": "1181_increasingly.mp3"
+ },
+ {
+  "id": "cet4:lunch",
+  "word": "lunch",
+  "level": "CET4",
+  "rank": 1586,
+  "pkg": "pkg-audio-b",
+  "file": "1182_lunch.mp3"
+ },
+ {
+  "id": "cet6:educational",
+  "word": "educational",
+  "level": "CET6",
+  "rank": 1587,
+  "pkg": "pkg-audio-b",
+  "file": "1183_educational.mp3"
+ },
+ {
+  "id": "cet4:farmer",
+  "word": "farmer",
+  "level": "CET4",
+  "rank": 1589,
+  "pkg": "pkg-audio-b",
+  "file": "1184_farmer.mp3"
+ },
+ {
+  "id": "cet4:planet",
+  "word": "planet",
+  "level": "CET4",
+  "rank": 1592,
+  "pkg": "pkg-audio-b",
+  "file": "1185_planet.mp3"
+ },
+ {
+  "id": "cet4:explore",
+  "word": "explore",
+  "level": "CET4",
+  "rank": 1594,
+  "pkg": "pkg-audio-b",
+  "file": "1186_explore.mp3"
+ },
+ {
+  "id": "cet4:obtain",
+  "word": "obtain",
+  "level": "CET4",
+  "rank": 1595,
+  "pkg": "pkg-audio-b",
+  "file": "1187_obtain.mp3"
+ },
+ {
+  "id": "cet4:enemy",
+  "word": "enemy",
+  "level": "CET4",
+  "rank": 1596,
+  "pkg": "pkg-audio-b",
+  "file": "1188_enemy.mp3"
+ },
+ {
+  "id": "cet4:complex",
+  "word": "complex",
+  "level": "CET4",
+  "rank": 1598,
+  "pkg": "pkg-audio-b",
+  "file": "1189_complex.mp3"
+ },
+ {
+  "id": "cet4:surround",
+  "word": "surround",
+  "level": "CET4",
+  "rank": 1599,
+  "pkg": "pkg-audio-b",
+  "file": "1190_surround.mp3"
+ },
+ {
+  "id": "cet4:athlete",
+  "word": "athlete",
+  "level": "CET4",
+  "rank": 1600,
+  "pkg": "pkg-audio-b",
+  "file": "1191_athlete.mp3"
+ },
+ {
+  "id": "cet4:invite",
+  "word": "invite",
+  "level": "CET4",
+  "rank": 1601,
+  "pkg": "pkg-audio-b",
+  "file": "1192_invite.mp3"
+ },
+ {
+  "id": "cet4:repeat",
+  "word": "repeat",
+  "level": "CET4",
+  "rank": 1602,
+  "pkg": "pkg-audio-b",
+  "file": "1193_repeat.mp3"
+ },
+ {
+  "id": "cet4:scientific",
+  "word": "scientific",
+  "level": "CET4",
+  "rank": 1605,
+  "pkg": "pkg-audio-b",
+  "file": "1194_scientific.mp3"
+ },
+ {
+  "id": "cet4:impossible",
+  "word": "impossible",
+  "level": "CET4",
+  "rank": 1606,
+  "pkg": "pkg-audio-b",
+  "file": "1195_impossible.mp3"
+ },
+ {
+  "id": "cet4:panel",
+  "word": "panel",
+  "level": "CET4",
+  "rank": 1607,
+  "pkg": "pkg-audio-b",
+  "file": "1196_panel.mp3"
+ },
+ {
+  "id": "cet4:meaning",
+  "word": "meaning",
+  "level": "CET4",
+  "rank": 1608,
+  "pkg": "pkg-audio-b",
+  "file": "1197_meaning.mp3"
+ },
+ {
+  "id": "cet4:married",
+  "word": "married",
+  "level": "CET4",
+  "rank": 1610,
+  "pkg": "pkg-audio-b",
+  "file": "1198_married.mp3"
+ },
+ {
+  "id": "cet4:instrument",
+  "word": "instrument",
+  "level": "CET4",
+  "rank": 1611,
+  "pkg": "pkg-audio-b",
+  "file": "1199_instrument.mp3"
+ },
+ {
+  "id": "cet4:predict",
+  "word": "predict",
+  "level": "CET4",
+  "rank": 1613,
+  "pkg": "pkg-audio-b",
+  "file": "1200_predict.mp3"
+ }
+]
