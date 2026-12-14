@@ -1,6 +1,17 @@
 /** 画质分级与帧看门狗（方案 6.6）：纯逻辑，可 Node 测试 */
 export type QualityTier = 'L0' | 'L1' | 'L2';
 
+/** 与 docs/visual-prototype 的三级降级命名对齐：T1 = 高画质，T2 = 中，T3 = 低 */
+export const TIER_NAME: Record<QualityTier, 'T1' | 'T2' | 'T3'> = {
+  L0: 'T1',
+  L1: 'T2',
+  L2: 'T3',
+};
+
+export function tierName(tier: QualityTier): string {
+  return TIER_NAME[tier];
+}
+
 const TIERS: QualityTier[] = ['L0', 'L1', 'L2'];
 
 export interface DeviceHint {

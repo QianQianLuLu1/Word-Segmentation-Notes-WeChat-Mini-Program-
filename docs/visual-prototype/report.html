@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>拆词记 · 拆卡演出视觉基准报告</title>
+<style>
+  :root{
+    --ink:#101018; --muted:#6f7280; --line:#e6e3e0;
+    --blue:#223eeb; --gold:#f6c14b; --pink:#f9d7e4;
+    --bg:#fbf9f7;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans SC","Noto Sans CJK SC",-apple-system,"Segoe UI",sans-serif;
+    line-height:1.7;font-size:15px;
+  }
+  a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(34,62,235,.25)}
+  a:hover{border-bottom-color:var(--blue)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px 80px}
+  header.hero{
+    padding:64px 0 34px;border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(700px 300px at 82% 0%, rgba(249,215,228,.65), transparent 70%),
+      radial-gradient(600px 300px at 10% 10%, rgba(200,229,247,.6), transparent 70%);
+  }
+  .kicker{font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+  h1{font-size:40px;line-height:1.25;margin:10px 0 8px;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--blue)}
+  .lede{font-size:16px;color:#4b4d59;max-width:820px;margin:0}
+  .metaline{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;color:var(--muted)}
+  .metaline b{color:var(--ink);font-weight:600}
+  h2{font-size:24px;margin:54px 0 10px;letter-spacing:-.01em}
+  h2 .num{color:#b9b4ae;font-weight:600;margin-right:10px;font-size:16px;letter-spacing:.05em}
+  h3{font-size:17px;margin:28px 0 8px}
+  p{margin:8px 0}
+  .tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:20px;vertical-align:2px;margin-left:6px;font-weight:600;letter-spacing:.04em}
+  .tag.m{background:#e6f6ee;color:#1c7a4e}
+  .tag.v{background:#eef1ff;color:#3349c9}
+  .tag.g{background:#fff4df;color:#9a6a12}
+  .callout{
+    border-left:3px solid var(--blue);background:#fff;padding:18px 22px;margin:22px 0;
+    box-shadow:0 1px 0 rgba(16,16,24,.04);border-radius:0 10px 10px 0;
+  }
+  .callout.warn{border-left-color:#e08a2a;background:#fffaf2}
+  .callout p{margin:4px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:13.5px;background:#fff}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;font-weight:600;background:#f7f4f1}
+  td.mono,th.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#f2efec;padding:1px 5px;border-radius:4px}
+  figure{margin:22px 0}
+  figure img{width:100%;display:block;border-radius:10px;border:1px solid #e2ded9;background:#fff}
+  figcaption{font-size:12px;color:var(--muted);margin-top:8px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:14px 0}
+  .sw{border-radius:9px;overflow:hidden;border:1px solid rgba(0,0,0,.06);background:#fff}
+  .sw .c{height:56px}
+  .sw .t{padding:7px 8px;font-size:10.5px;line-height:1.45}
+  .sw b{display:block;font-size:11px;letter-spacing:.02em}
+  .sw span{color:var(--muted);font-family:ui-monospace,monospace;font-size:10px}
+  .files td:first-child{width:46%}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;background:#f1eeea;font-size:11px;color:#5c5d68;margin-right:6px}
+  .stat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+  .stat div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .stat b{display:block;font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat span{font-size:11px;color:var(--muted)}
+  .note{font-size:12.5px;color:var(--muted)}
+  ul{margin:8px 0 8px 20px;padding:0}
+  li{margin:4px 0}
+  .cols{columns:2;column-gap:34px}
+  @media (max-width:820px){
+    .grid2,.grid3,.stat{grid-template-columns:1fr}
+    .swatches{grid-template-columns:repeat(3,1fr)}
+    .cols{columns:1}
+    h1{font-size:30px}
+    .wrap{padding:0 16px 60px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Visual benchmark · 2026-12-14</div>
+    <h1>拆词记 <em>拆卡演出</em><br/>视觉基准与高保真原型</h1>
+    <p class="lede">以用户上传的 30 秒参考视频为唯一依据，逐帧拆解其包装、卡面与演出节奏，并从零实现一套可独立运行的 Canvas 2D 拆卡动画。所有卡面与特效为原创绘制，未复制视频中的第三方角色或素材。</p>
+    <div class="metaline">
+      <span>参考片 <b>1080×1920 / 30fps / 30.00s</b></span>
+      <span>抽帧 <b>48 帧联系表 + 46 帧密集序列 + 42 张原尺寸静帧</b></span>
+      <span>原型 <b>12.40s / 60fps 时间轴 / 五阶段</b></span>
+      <span>实测环境 <b>Headless Chromium 157（软件渲染）</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h2><span class="num">00</span>先给结论</h2>
+  <div class="callout warn">
+    <p><b>参考视频不是一支五阶段拆卡动画，而是一支 30 秒的 App 宣传片。</b>真正的“拆卡”只占两小段：<b>3.15–5.60s</b> 的撕包/爆开/落卡，以及 <b>9.30–11.30s</b> 的传说卡推近与定格。中间 11.3–25s 是数据页、功能页与拼写校验演示，26–30s 是 Wordpack 片尾卡。</p>
+    <p>视频里<b>没有玻璃碎裂、没有 Y 轴卡片翻转、没有明显镜头震动</b>。用户要求的“划口/碎裂/升起/翻转/定格”中，前三个可以逐帧对齐；<b>“翻转”在视频中对应的是卡片落位/转正与传说卡的缩放揭示，并非翻面</b>。原型为了满足五阶段叙事，补做了一次 360° 卡片翻转——这是明确标注的推断，不是对视频的复刻。</p>
+  </div>
+  <p>卡包比例已在 v1.1 按参考帧实测重定（0.823 → 0.655），修订过程与测量表见第 10 节。其余结论都对应到具体帧与参数：卡面比例 0.875、艺术区 68.6%、白色词条面板 29.1%；包装主色 <code>#223EEB</code>；爆开段 0.6 秒内出现 8 条彩虹飘带 + 约 40–60 片可见纸屑；传说定格段是 0.4 秒推近 + 金色双环 + 橙粉渐变横幅，随后保持约 1.0 秒（10.9–11.3s 上滑退出）。</p>
+
+  <h2><span class="num">01</span>视频元数据与抽帧</h2>
+  <div class="stat">
+    <div><b>1080×1920</b><span>竖屏 9:16</span></div>
+    <div><b>30.00s</b><span>900 帧 / 30fps</span></div>
+    <div><b>H.264 High</b><span>yuv420p · 1.33 Mbps</span></div>
+    <div><b>HE-AACv2</b><span>44.1kHz 立体声 · 64kbps</span></div>
+  </div>
+  <table>
+    <tr><th>字段</th><th>值</th><th>说明</th></tr>
+    <tr><td>容器 / 大小</td><td class="mono">MP4 · 5,259,266 B（5.0 MiB）</td><td>整体码率 1.40 Mbps</td></tr>
+    <tr><td>视频轨</td><td class="mono">h264 / High / avc1 · 1080×1920 · yuv420p</td><td class="mono">30/1 fps，900 帧，1,331,515 bps</td></tr>
+    <tr><td>音频轨</td><td class="mono">aac / HE-AACv2 · 44100 Hz · 2ch</td><td class="mono">64,025 bps，650 个音频帧</td></tr>
+    <tr><td>时长</td><td class="mono">30.000 s</td><td>与视频轨 900/30 完全一致</td></tr>
+    <tr><td>抽帧</td><td class="mono">48 + 30 + 16 + 42 = 136 帧</td><td>联系表 48 帧（0.625s 步长）；撕开段 2.9–5.9s 以 10fps 抽 30 帧；传说揭示 9.2–10.8s 抽 16 帧；另取 42 张原尺寸关键静帧</td></tr>
+    <tr><td>帧号换算</td><td class="mono">frame = round(t × 30)</td><td>文中所有时间码均可按此换算为帧号</td></tr>
+  </table>
+  <p class="note">元数据来自 <code>ffprobe -show_streams -show_format</code>；帧数用 <code>-count_frames</code> 复核为 900。音频结论仅来自波形/频谱统计，见第 07 节限制说明。</p>
+
+  <figure>
+    <img src="preview/reference_contact_sheet_48.jpg" alt="48 帧联系表" />
+    <figcaption>48 帧联系表（0.625s 步长，含时间码与阶段色带）。可清楚看到：0–3s 封面卡包、3.3s 撕口、3.6–4.2s 爆开、4.6s 落卡、5–9s 卡阵与卡池、9.3–11.3s 传说卡、11.3–18s 数据页、19–25s 拼写校验、26–30s 片尾。图例见底部：S1 3.15–3.55 / S2 3.55–4.15 / S3 4.15–4.90 / S4 4.90–6.20（原片无翻面）/ S5 9.90–10.90（11.0–11.3 退出），6.20–9.30 为功能演示过场。</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <figure>
+      <img src="preview/reference_tear_10fps.jpg" alt="撕开段 10fps" />
+      <figcaption>撕开段 2.9–5.9s，10fps。关键节点：3.30s 封条起翘；3.55s 白边裂口；3.60–3.75s 飘带喷出；4.15s 五张卡离口；4.60s 落至左下；4.85s 标题交叉淡化。</figcaption>
+    </figure>
+    <figure>
+      <img src="preview/reference_legendary_10fps.jpg" alt="传说揭示 10fps" />
+      <figcaption>传说揭示 9.2–10.8s，10fps。关键节点：9.30–9.60s 卡片推近；9.60s 金色双环出现在手机外；9.90s 橙粉横幅入场；10.0s 起进入定格保持。</figcaption>
+    </figure>
+  </div>
+
+  <h2><span class="num">02</span>五阶段时间码（视频实测 vs 原型）</h2>
+  <p>下表左列是<b>参考视频里可指认的画面</b>，右列是<b>原型的时间轴</b>。原型把视频中分离的两段（撕包、传说揭示）缝合成一条连续演出，因此时长与节奏不完全等同。</p>
+  <table>
+    <tr>
+      <th>阶段</th><th>参考视频时间码</th><th>视频中的实际内容</th><th>原型时间码</th><th>原型补/改了什么</th>
+    </tr>
+    <tr>
+      <td><b>S1 划口</b></td>
+      <td class="mono">3.15 – 3.55s<br/>帧 95–107</td>
+      <td>光标圈停在右上封口；封条自右向左脱离，露出白色内衬与锯齿边；裂口有几粒全息碎屑。整段 0.4s。</td>
+      <td class="mono">0.00 – 1.72s</td>
+      <td>加长到 1.72s，补了卡包入场、提示文案与光标路径，撕口过程仍保持“右→左、0.4s 内完成”的比例。</td>
+    </tr>
+    <tr>
+      <td><b>S2 碎裂</b></td>
+      <td class="mono">3.55 – 4.15s<br/>帧 107–125</td>
+      <td>封口爆开：约 8 条彩虹飘带向上喷出、数十片纸屑、5 张卡同时离口；口部有白色 bloom。无玻璃碎片。</td>
+      <td class="mono">1.72 – 3.05s</td>
+      <td>飘带增至 10 条、纸屑 220 片；加 0.30s 白闪与 7px 衰减震动（视频中未见明显震动，属增强）。</td>
+    </tr>
+    <tr>
+      <td><b>S3 升起</b></td>
+      <td class="mono">4.15 – 4.90s<br/>帧 125–147</td>
+      <td>5 张卡先上抛后下落到画面左下，4.60s 叠成一叠；4.85s 标题从“向右一撕”交叉淡化为“一包 5 张单词卡”。</td>
+      <td class="mono">3.05 – 4.95s</td>
+      <td>改为五张卡上抛后落成 160px 间距的扇形；卡包下沉淡出；顶部标题同步换字。</td>
+    </tr>
+    <tr>
+      <td><b>S4 翻转</b></td>
+      <td class="mono">4.90 – 6.20s<br/>帧 147–186</td>
+      <td><b>没有翻面。</b>卡片只是从叠放散开成 2 列列表，卡面始终朝上；其后的“揭示”是 9.30s 对传说卡的推近，而非 Y 轴旋转。</td>
+      <td class="mono">4.95 – 6.95s</td>
+      <td><b>推断补做</b>：逐张绕 Y 轴旋转 360°（0.66s/张，间隔 0.20s，抬升 24px），卡背在旋转中闪现。这是为满足“翻转”阶段而新增的演出，不属于视频原动作。</td>
+    </tr>
+    <tr>
+      <td><b>S5 定格</b></td>
+      <td class="mono">9.90 – 10.90s<br/>帧 297–327</td>
+      <td>传说卡居中，金色双环 + “★ 传说 · 卡池里最稀有”橙粉横幅；卡面金边、三连星稀有度；背景卡片墙被压暗。保持约 1.0s，10.9–11.3s 上滑退出。</td>
+      <td class="mono">6.95 – 10.86s</td>
+      <td>把“推近 + 定格”压缩到 3.9s；补金色扩散环（3 环 / 2.2s 周期）、尘埃与暗角 scrim、呼吸位移 5px。</td>
+    </tr>
+    <tr>
+      <td><b>片尾</b></td>
+      <td class="mono">26.00 – 30.00s</td>
+      <td>深蓝底 + 卡包 + Wordpack 字标 + 三枚信息 chip + CTA + 网址；纸屑持续飘落。</td>
+      <td class="mono">10.86 – 12.40s</td>
+      <td>按同版式做“拆词记”片尾卡，不复制其网址与赛事信息。</td>
+    </tr>
+  </table>
+  <div class="callout">
+    <p><b>节奏结论：</b>真正的拆包动作只有 <b>0.4s 撕 + 0.6s 爆 + 0.8s 落</b>，合计 1.8s；随后用 <b>1.0s</b> 完成卡阵铺开。也就是说，冲击力来自“短、密、快”，而不是慢动作。原型把 S1 拉长到 1.72s 是为了提供可读的操作提示，S2–S4 的绝对时长仍控制在 5.2s 内。</p>
+  </div>
+
+  <h2><span class="num">03</span>关键视觉结论（对应到帧）</h2>
+
+  <h3>3.1 构图与画幅</h3>
+  <ul>
+    <li><b>手机 Mockup 居中</b>，约占画幅宽 51%（x≈0.29–0.80）；屏幕内容从 y≈0.28 延伸到画幅底部。标题在其上方、留白 60–80px，形成“海报标题 + 手机演示”的双层结构。<span class="tag m">实测 1.0s</span></li>
+    <li><b>背景</b>是浅蓝→奶油→粉的竖向渐变，叠 24px 点阵（透明度约 5%）、大半径柔光斑与轻微噪点；没有纯白底。<span class="tag m">实测 1.0s / 6.0s</span></li>
+    <li><b>标题</b>为特粗黑体，单行居中；关键词用品牌蓝，其余近黑。副标题 40% 灰、字号约标题的 40%。<span class="tag m">实测 3.2s</span></li>
+    <li><b>UI 语言</b>：白色胶囊 + 1px 白描边、蓝色主按钮、极小号标注（9–11px）；底部是半透明白色信息条。整体“轻、圆、软”，不用硬阴影与黑描边。<span class="tag m">实测 1.0s / 3.2s</span></li>
+  </ul>
+
+  <h3>3.2 卡面结构（核心基准）</h3>
+  <p>以 6.0s 的单词卡与 11.0s 的传说卡为准，卡面是一个严格的四段式结构：</p>
+  <table>
+    <tr><th>区域</th><th>占比 / 尺寸</th><th>内容与做法</th></tr>
+    <tr><td>卡形</td><td class="mono">140×160 @576 → 比例 0.875</td><td>圆角约 12–14px（按 140 宽折算），白卡纸底，1px 白边 + 极淡外阴影</td></tr>
+    <tr><td>艺术区</td><td class="mono">≈68.6% 高</td><td>双色柔和渐变 + 全息点阵 + 同心圆 + 中央“贴纸”吉祥物（圆环包边，约占卡宽 46%）</td></tr>
+    <tr><td>词条面板</td><td class="mono">≈29.1% 高</td><td>92–96% 白、14px 圆角、上缘 1px 高光；单词粗体（约占卡宽 10.5%），音标 9px，中文释义 11–12px</td></tr>
+    <tr><td>元信息</td><td class="mono">四角</td><td>左上 <code>#3448</code> 编号；右上稀有度胶囊（常见/稀有/史诗/传说 + 加成）；左下稀有度文字；右下 2–4 颗小星</td></tr>
+  </table>
+  <p><b>稀有度配色</b>（从 8.0s 图例帧取样）：常见=灰橄榄 <code>#A3A58A</code>；稀有=蓝 <code>#2F6BFF</code>；史诗=紫 <code>#7B3CFF</code>；传说=橙→粉渐变 <code>#FFB03A→#FF5E8A</code>，并加金色描边。<span class="tag m">实测 8.0s</span></p>
+  <p><b>材质分层</b>（按视觉贡献排序）：① 底色渐变；② 白色柔光径向；③ 全息点阵/细密星点；④ 3 条斜向高光带；⑤ 卡面顶部 60px 渐隐高光；⑥ 5% 噪点；⑦ 外边框与内阴影。传说卡额外叠：⑧ 金色双描边；⑨ 紫色角部晕染；⑩ 更密的箔片星点。</p>
+
+  <h3>3.3 包装（卡包）</h3>
+  <ul>
+    <li><b>主色</b> <code>#223EEB</code>（高光 <code>#3D51F6</code>，暗部 <code>#1826B6</code>）。<b>宽高比按 2.80–3.20s 帧实测为 0.650–0.656</b>（包体 242×370 / 244×372 px），取整 0.655；首版原型误做成 0.823，已修订（见第 10 节）。</li>
+    <li><b>顶部封口</b>：约 84px 高的压纹带，7px 间距的竖向棱线；撕裂后露出的内衬是近白 <code>#F6F8FF</code>。</li>
+    <li><b>视觉重心</b>：中央四角星（占包宽约 48%），白→淡蓝渐变 + 极淡外发光；左上 “WORD”，底部 <code>CET4 × OpenSubtitles 2010</code> 与 frequency weighted。</li>
+    <li><b>表面</b>：竖向宽高光带（左 12%、中 48%、右 90%）+ 6% 噪点；左缘 1px 高光，底缘 30% 暗部。没有金属反射，是“哑光镭射纸”。</li>
+  </ul>
+
+  <h3>3.4 光照、bloom 与粒子</h3>
+  <table>
+    <tr><th>元素</th><th>视频实测</th><th>原型参数</th></tr>
+    <tr><td>爆开白闪</td><td class="mono">3.55–3.70s，约 1–2 帧（≤66ms），口部径向白</td><td class="mono">0.30s 衰减，840px 白 glow + 全屏 35% 白</td></tr>
+    <tr><td>彩虹飘带</td><td class="mono">8 条，宽约 12–18px（@1080），长 300–450px，纯色不透明</td><td class="mono">10 条，宽 26–37px，长 380–590px，扭结 + 白色芯线</td></tr>
+    <tr><td>纸屑</td><td class="mono">可见 40–60 片/帧，6×12px 左右，红橙黄绿青蓝紫</td><td class="mono">220 片，6–13×13–22px，重力 1150，阻力 k=1.35</td></tr>
+    <tr><td>星光</td><td class="mono">裂口处少量 4 角星，暖金/白</td><td class="mono">46 颗，lighter 叠加，2.2s 淡出</td></tr>
+    <tr><td>传说金环</td><td class="mono">手机外 2 圈细金环，1.5–2px，半径约 0.42→0.62 画幅宽</td><td class="mono">3 圈，320→750px，周期 2.2s，金色 + 米金双线</td></tr>
+    <tr><td>暗角</td><td class="mono">传说段背景卡片墙被压暗，主体更亮</td><td class="mono">径向 scrim <code>rgba(58,48,92,.34)</code> + 金色 bloom</td></tr>
+  </table>
+  <p class="note">参考视频中的 bloom 主要靠“白底 + 高亮粒子 + 短闪”实现，并没有重型后期辉光；因此原型用加法混合的径向 sprite 而不是模糊滤镜，既接近观感也便于移植。</p>
+
+  <h3>3.5 镜头</h3>
+  <ul>
+    <li>0–9.3s 基本是<b>固定全景</b>，没有推拉；爆开段也没有可测的整体位移。</li>
+    <li>9.30–9.60s 对传说卡做<b>快速推近</b>（画面内容放大约 1.2–1.3×，0.3s 内完成），随后静止保持；这不是 3D 摄像机，而是平面缩放。<span class="tag m">实测 9.2–10.8s</span></li>
+    <li>原型把推近拆成两段：3.0–7.05s 缓慢 1.00→1.045 的“压迫感”推近，7.05s 后 1.045→1.055；另在爆开瞬间加 7px 震动（衰减 7/s），作为增强而非还原。</li>
+  </ul>
+
+  <h3>3.6 字体与排版</h3>
+  <ul>
+    <li>中文标题：思源黑体/苹方一类的高字重无衬线，字面紧凑、字距略收紧；正文 40–50% 灰。</li>
+    <li>英文单词：几何无衬线，字重 700；音标更小、40% 灰；中文释义 11–12px、80% 黑。</li>
+    <li>数字使用等宽数字（统计页 3,655 / 3,837 滚动时字宽不跳）。</li>
+    <li>原型统一用 <code>"Noto Sans SC","Noto Sans CJK SC"</code>，标题 62px/700、副标题 25px/400、卡面单词 25px/700、释义 11.5px。中文标题加 4.5% 字距，避免“一/瞬”这类字在粗体下粘连。</li>
+  </ul>
+
+  <h3>3.7 色板（可执行）</h3>
+  <div class="swatches">
+    <div class="sw"><div class="c" style="background:#CDE8FB"></div><div class="t"><b>背景顶</b><span>#CDE8FB</span></div></div>
+    <div class="sw"><div class="c" style="background:#F8F0EA"></div><div class="t"><b>背景中</b><span>#F8F0EA</span></div></div>
+    <div class="sw"><div class="c" style="background:#FBD9E6"></div><div class="t"><b>背景底</b><span>#FBD9E6</span></div></div>
+    <div class="sw"><div class="c" style="background:#223EEB"></div><div class="t"><b>品牌蓝</b><span>#223EEB</span></div></div>
+    <div class="sw"><div class="c" style="background:#1B2DC8"></div><div class="t"><b>包装暗部</b><span>#1B2DC8</span></div></div>
+    <div class="sw"><div class="c" style="background:#12121A"></div><div class="t"><b>主文字</b><span>#12121A</span></div></div>
+    <div class="sw"><div class="c" style="background:linear-gradient(135deg,#FFB03A,#FF5E8A)"></div><div class="t"><b>传说</b><span>#FFB03A→#FF5E8A</span></div></div>
+    <div class="sw"><div class="c" style="background:linear-gradient(135deg,#B985FF,#7B3CFF)"></div><div class="t"><b>史诗</b><span>#B985FF→#7B3CFF</span></div></div>
+    <div class="sw"><div class="c" style="background:linear-gradient(135deg,#6FB4FF,#2F6BFF)"></div><div class="t"><b>稀有</b><span>#6FB4FF→#2F6BFF</span></div></div>
+    <div class="sw"><div class="c" style="background:linear-gradient(135deg,#C9CCB4,#8F947C)"></div><div class="t"><b>常见</b><span>#C9CCB4→#8F947C</span></div></div>
+    <div class="sw"><div class="c" style="background:linear-gradient(135deg,#FFE6A8,#F6C14B,#E09A26)"></div><div class="t"><b>金边</b><span>#FFE6A8 / #F6C14B</span></div></div>
+    <div class="sw"><div class="c" style="background:linear-gradient(135deg,#EEF4B8,#DCC368,#C79AD6)"></div><div class="t"><b>传说卡艺术区</b><span>#EEF4B8→#C79AD6</span></div></div>
+  </div>
+  <p class="note">背景与品牌色来自视频帧的中位数/主色量化取样（1.0s、6.0s、11.0s、13.0s、29.0s），卡片艺术区颜色按视频中“柔和双色 + 紫角”的规律重新配平，并非逐像素复制。</p>
+
+  <h2><span class="num">04</span>高保真原型：实现要点</h2>
+  <p>原型位置：<a href="index.html">index.html（本目录，双击即开）</a>。纯静态、无构建步骤、无外部依赖，双击即可运行；所有卡面、卡包、光效、粒子都是运行时程序化绘制。</p>
+  <div class="grid2">
+    <div>
+      <h3>架构</h3>
+      <ul>
+        <li><code>scene.js</code>：唯一渲染入口 <code>draw(ctx, t, annot)</code>，所有状态都是 <code>t</code> 的纯函数，可任意拖动/逐帧。</li>
+        <li><code>cards.js</code>：5 张卡面 + 卡背的离屏预渲染（600×688 @2x），含渐变、全息点阵、贴纸吉祥物、词条面板、稀有度角标。</li>
+        <li><code>particles.js</code>：纸屑/星光/飘带/尘埃的闭式解粒子（位置 = f(t)），不做逐帧积分，拖动时间轴不会“炸”。</li>
+        <li><code>main.js</code>：播放器、慢放、逐帧、阶段跳转、FPS/绘制耗时、捕获 API。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>关键技术点</h3>
+      <ul>
+        <li><b>卡片 3D 翻转</b>：Canvas 2D 无透视矩阵，用 26 条竖切片做 Y 轴投影（缩放宽高 + 深度透视 + 边缘高光），单卡 26 次 <code>drawImage</code>。</li>
+        <li><b>撕口</b>：65 段随机锯齿路径做 clip；未撕部分单独绘制；撕条用独立精灵绕裂点旋转、抬升、淡出。</li>
+        <li><b>bloom</b>：预生成 512px 径向 sprite，加法混合；不依赖 <code>filter: blur</code>。</li>
+        <li><b>暗角 scrim</b>：在传说卡之前铺径向暗紫，仅压暗背景与另外四张卡，不压主体。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>原型时间轴参数</h3>
+  <table>
+    <tr><th>阶段</th><th class="mono">时间</th><th>动作与曲线</th></tr>
+    <tr><td>S1 划口</td><td class="mono">0.00–1.72</td><td>卡包 <code>easeOutBack</code> 入场 0.62s（y+180→0，scale .94→1）；光标 0.55–1.25s 从 (690,1150) 移到 (763,764)；锯齿撕裂 1.00–1.40s；撕条剥离 1.34–1.74s</td></tr>
+    <tr><td>S2 碎裂</td><td class="mono">1.72–3.05</td><td>白闪 0.30s；飘带 <code>easeOutExpo</code> 0.55s 长成；纸屑/星光同时发射；卡片 1.80s 起分批弹出（间隔 0.055s）</td></tr>
+    <tr><td>S3 升起</td><td class="mono">3.05–4.95</td><td>卡片经“顶点 (y≈505)”再落扇形位（y=1050，间距 160，旋转 ±10°）；卡包 2.5–3.2s 下沉 90px 并淡出；镜头 3.0–7.05s 推近到 1.045</td></tr>
+    <tr><td>S4 翻转</td><td class="mono">4.95–6.95</td><td>5.02s 起逐张 360°，0.66s/张，间隔 0.20s，抬升 24px；翻后 0.42s 扫光；6.50s 起传说卡放大 1→1.95（569×653）</td></tr>
+    <tr><td>S5 定格</td><td class="mono">6.95–10.86</td><td>3 圈金环（320→750px，2.2s 周期）；横幅 <code>easeOutBack</code> 0.42s 入场；尘埃/星点常驻；主体呼吸 ±0.7%、±5px</td></tr>
+    <tr><td>片尾</td><td class="mono">10.86–12.40</td><td>深蓝底 0.22s 覆盖；内容 0.16–0.56s 淡入；纸屑雨 70 片</td></tr>
+  </table>
+
+  <h3>交互</h3>
+  <p><span class="pill">空格</span>播放/暂停 <span class="pill">← →</span>逐帧（1/60s）<span class="pill">Shift + ← →</span>半帧步进 <span class="pill">1–5</span>跳阶段 <span class="pill">R</span>重播 <span class="pill">A</span>标注 <span class="pill">1× / 0.5× / 0.25×</span>慢放。画布点击也可播放/暂停。</p>
+
+  <h2><span class="num">05</span>预览产物</h2>
+  <table class="files">
+    <tr><th>文件</th><th>说明</th></tr>
+    <tr><td><a href="preview/tear-sequence-1080x1920-60fps.mp4">tear-sequence-1080x1920-60fps.mp4</a></td><td>完整 12.4s / 1080×1920 / 60fps / H.264，覆盖五阶段 + 片尾，8.2 MB</td></tr>
+    <tr><td><a href="preview/tear-sequence-360.gif">tear-sequence-360.gif</a></td><td>360×640 / 12fps / 4.1 MB，免安装快速预览</td></tr>
+    <tr><td><a href="preview/five-stage-keyframes.png">five-stage-keyframes.png</a></td><td>五阶段 + 片尾的六联关键帧总览（含时间码）</td></tr>
+    <tr><td><a href="preview/keyframes/01_seal-tear.png">01_seal-tear.png</a> · <a href="preview/keyframes/02_burst.png">02_burst.png</a> · <a href="preview/keyframes/03_rise.png">03_rise.png</a> · <a href="preview/keyframes/04_flip.png">04_flip.png</a> · <a href="preview/keyframes/05_freeze.png">05_freeze.png</a></td><td>1080×1920 单帧 PNG，带阶段标注与底部参数条，可直接做评审锚点</td></tr>
+    <tr><td><a href="preview/poster_clean_8.4s.png">poster_clean_8.4s.png</a></td><td>无标注的 8.4s 定格海报帧</td></tr>
+    <tr><td><a href="preview/pack-ratio-comparison.png">pack-ratio-comparison.png</a></td><td>卡包比例对照图：参考实测 / 旧原型 / 新原型（统一高度 420px）</td></tr>
+    <tr><td><a href="preview/reference_contact_sheet_48.jpg">reference_contact_sheet_48.jpg</a></td><td>参考视频 48 帧联系表（含时间码）</td></tr>
+    <tr><td><a href="preview/reference_tear_10fps.jpg">reference_tear_10fps.jpg</a></td><td>撕开段 10fps 逐帧序列</td></tr>
+    <tr><td><a href="preview/reference_legendary_10fps.jpg">reference_legendary_10fps.jpg</a></td><td>传说揭示 10fps 逐帧序列</td></tr>
+    <tr><td><a href="preview/reference_audio_envelope.png">reference_audio_envelope.png</a></td><td>30s 音频 RMS 包络与阶段标记</td></tr>
+  </table>
+
+  <figure>
+    <img src="preview/five-stage-keyframes.png" alt="五阶段关键帧" />
+    <figcaption>原型五阶段关键帧：划口（1.26s）/ 碎裂（2.20s）/ 升起（3.90s）/ 翻转（5.55s）/ 定格（8.40s）/ 片尾（11.85s）。</figcaption>
+  </figure>
+
+  <h2><span class="num">06</span>性能实测</h2>
+  <p>测试环境：本任务容器内的 Headless Chromium 157，<b>软件渲染（SwiftShader），无 GPU</b>；画布 1080×1920，DPR=1。数据只能作为“最差情况下的下限参考”，不代表桌面/手机的真实 GPU 表现。</p>
+  <table>
+    <tr><th>指标</th><th>实测</th><th>说明</th></tr>
+    <tr><td>单帧提交耗时 p50</td><td class="mono">0.30 ms</td><td>Canvas 2D 命令录制（异步），不能代表光栅化成本</td></tr>
+    <tr><td>平均 / p95 / max</td><td class="mono">2.82 / 46.1 / 51.9 ms</td><td>240 帧随机时间采样，含 GPU 同步尖峰</td></tr>
+    <tr><td>rAF 实测</td><td class="mono">31–34 fps</td><td>1080×1920 软件光栅化下；同一场景在 GPU 合成环境预期 60fps，但本机无法验证</td></tr>
+    <tr><td>离线出帧</td><td class="mono">744 帧 / 42.3s ≈ 57 ms/帧</td><td>含 JPEG 编码，仅作产能参考</td></tr>
+    <tr><td>每帧绘制调用（估算）</td><td class="mono">≈ 150–230 次</td><td>5 卡 × 26 切片 = 130 次 drawImage；粒子 220 + 星光 46 + 飘带 10；背景/包装各 1</td></tr>
+  </table>
+  <div class="callout warn">
+    <p><b>结论：</b>原型的成本中心不是粒子，而是<b>卡片的 26 条切片透视</b>（130 次 drawImage/帧）。在真实 GPU 上这仍然很轻；但在小程序的低端安卓机上，应直接降级为 <code>scaleX(cos)</code> + 预渲染边缘高光（1 次 drawImage/卡）。粒子数量 220 在 1080p 下是可控的，真正昂贵的是每帧 <code>shadowBlur</code> 与大半径径向渐变——原型已全部预烘焙。</p>
+  </div>
+
+  <h2><span class="num">07</span>微信小程序移植建议</h2>
+  <p>目标是“保留演出语法，重做实现”。Canvas 2D 足够，不建议一上来用 WebGL；只有在需要真 3D 透视/实时模糊时才考虑 WebGL。</p>
+
+  <h3>7.1 分层结构</h3>
+  <table>
+    <tr><th>层</th><th>内容</th><th>更新频率</th></tr>
+    <tr><td>L0 背景</td><td>渐变 + 点阵 + 柔光斑 + 噪点，预渲染到 OffscreenCanvas</td><td>一次（切场景时重绘）</td></tr>
+    <tr><td>L1 卡包</td><td>包体精灵 + 锯齿 clip + 撕条精灵（撕条独立变换）</td><td>每帧（仅 S1–S2）</td></tr>
+    <tr><td>L2 卡牌</td><td>5 张正面 + 1 张背面精灵，按 z 序绘制</td><td>每帧</td></tr>
+    <tr><td>L3 特效</td><td>飘带、纸屑、星光、尘埃、金环、bloom sprite</td><td>每帧</td></tr>
+    <tr><td>L4 文字/UI</td><td>标题、副标题、底部信息条、按钮</td><td>阶段切换时</td></tr>
+  </table>
+  <p>小程序里建议把 L0/L1/L2 的<b>静态部分</b>都预渲染成离屏 canvas，运行时只做 <code>drawImage</code> 与变换；不要把渐变、噪点、箔片放在 rAF 循环里重新创建。</p>
+
+  <h3>7.2 渐变 / 噪点 / 箔片</h3>
+  <ul>
+    <li><b>线性/径向渐变</b>：Canvas 2D 原生支持，直接用；渐变对象要缓存，不要每帧 <code>createLinearGradient</code>。</li>
+    <li><b>锥形渐变（conic）</b>：小程序 2D 不支持 <code>createConicGradient</code>。改用 12–16 个扇区 <code>fill</code> 拼出彩虹盘，或直接在构建期烘成 PNG。</li>
+    <li><b>噪点</b>：生成 128×128 的 <code>ImageData</code>，用 <code>createPattern</code> 平铺，透明度 4–6%；只生成一次。不要在每帧 <code>getImageData/putImageData</code>。</li>
+    <li><b>箔片/全息</b>：把“点阵 + 3 条斜光 + 彩虹叠加 + 星点”一次性画进卡面精灵；运行时只做整体亮度/色相偏移（可选）。小程序对 <code>globalCompositeOperation='overlay'</code> 的支持在 iOS/Android 上不完全一致，<b>能烘进精灵就不要运行时混色</b>。</li>
+    <li><b>卡面文字</b>：单词/释义也烘进精灵，避免每帧 <code>fillText</code> 与字体加载抖动；只有标题用实时文字。</li>
+  </ul>
+
+  <h3>7.3 bloom 替代方案</h3>
+  <ol>
+    <li><b>首选：加法 sprite</b>。预生成 256/512px 的径向白光 PNG，<code>globalCompositeOperation='lighter'</code> 叠加；爆开时再叠一层全屏 30–40% 白，0.3s 内淡出。</li>
+    <li><b>次选：低分辨率辉光缓冲</b>。1/4 分辨率 OffscreenCanvas 画高亮元素 → 2 次双线性放大 → 叠加；成本约 1–2ms，但实现复杂。</li>
+    <li><b>不要</b>用 <code>ctx.filter='blur(20px)'</code>：小程序支持不稳定，且在中低端机上会掉到 10fps 级。</li>
+  </ol>
+
+  <h3>7.4 粒子池与卡牌翻转</h3>
+  <ul>
+    <li>纸屑用<b>定长数组 + 对象复用</b>（T1: 220，T2: 120，T3: 60），字段用数值而非对象；按颜色分组绘制，减少 <code>fillStyle</code> 切换。</li>
+    <li>飘带不要每帧重建贝塞尔采样（26 点 × 10 条）；把每条飘带烘成一张“直条”精灵，运行时用 3–4 段 <code>drawImage</code> 沿曲线摆放，或直接预烘 8 个姿态帧。</li>
+    <li>翻转：<b>T1</b> 用 26 条切片透视；<b>T2</b> 用 <code>scaleX = cos(θ)</code> + 预渲染的 2px 边缘高光；<b>T3</b> 直接交叉淡化 + 轻微缩放，不做 3D。</li>
+    <li>卡片阴影用一张径向 sprite 压扁，不要 <code>shadowBlur</code>。</li>
+  </ul>
+
+  <h3>7.5 镜头曲线</h3>
+  <ul>
+    <li>所有镜头运动只改<b>根节点的 scale/translate</b>，不改 canvas 尺寸；用 <code>easeInOutCubic</code> / <code>easeOutExpo</code> 的闭式函数，按 <code>t</code> 求值，便于拖动与降级。</li>
+    <li>震动用“衰减正弦”（<code>A·e^(-kt)·sin(ωt)</code>），幅度 ≤ 6px、时长 ≤ 0.5s；低端机可整体关闭。</li>
+    <li>推近上限 1.05 足够；参考视频的“推近”其实是切换镜头，不是连续 zoom。</li>
+  </ul>
+
+  <h3>7.6 性能预算与三级降级</h3>
+  <table>
+    <tr><th>档位</th><th>分辨率 / 帧率</th><th>卡牌</th><th>粒子</th><th>光效</th></tr>
+    <tr><td><b>T1 高</b></td><td class="mono">1080×1920 · 60fps</td><td>26 切片透视</td><td>220 纸屑 / 10 飘带 / 46 星</td><td>动态 bloom + 3 金环 + 震动</td></tr>
+    <tr><td><b>T2 中</b></td><td class="mono">720×1280 · 30fps</td><td>scaleX 翻转 + 边缘高光</td><td>120 / 6 / 24</td><td>静态辉光 + 2 金环，无震动</td></tr>
+    <tr><td><b>T3 低</b></td><td class="mono">540×960 · 24fps</td><td>交叉淡化揭示，不做翻转</td><td>60 / 3 / 12</td><td>预烘 bloom，1 金环，无尘埃</td></tr>
+  </table>
+  <p>预算：60fps 下每帧 16.7ms；建议 JS + 绘制控制在 <b>8ms</b> 内，留一半给系统合成。1080×1920 的 Canvas 在 dpr=3 的设备上会变成 3240×5760（18.7MP），<b>必须把 dpr 限制在 2</b>，或直接用 720×1280 的逻辑尺寸放大。</p>
+
+  <h3>7.7 哪些保留、哪些降级</h3>
+  <div class="grid2">
+    <div>
+      <h3 style="color:#1c7a4e">建议保留</h3>
+      <ul>
+        <li>五段式节奏（0.4s 撕 / 0.6s 爆 / 0.8s 落 / 1.0s 铺 / 1.0s 定格，可按产品需要延长）</li>
+        <li>卡包比例、锯齿封口、白色内衬</li>
+        <li>卡面四段式结构与稀有度配色</li>
+        <li>彩虹飘带 + 纸屑 + 星光三件套</li>
+        <li>扇形卡阵与 360° 翻转（T1/T2）</li>
+        <li>传说金环 + 橙粉横幅 + 暗角</li>
+        <li>片尾深蓝卡与 CTA</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:#9a6a12">必须降级</h3>
+      <ul>
+        <li>conic 彩虹箔片 → 构建期烘焙</li>
+        <li>实时 bloom/模糊 → 加法 sprite</li>
+        <li>26 切片翻转 → scaleX（中低端）</li>
+        <li>220 粒子 → 60–120</li>
+        <li>每帧噪点/渐变 → 预渲染</li>
+        <li>相机震动/尘埃 → 关闭</li>
+        <li>卡面实时文字 → 烘焙进精灵</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="num">08</span>无法验证 / 做不到的部分</h2>
+  <ul>
+    <li><b>音频只能做波形分析，无法试听。</b>结论仅限：30s 连续音乐、平均 RMS ≈ −14.5dB、峰值 −8.4dB、主节拍间隔 ≈0.94s（≈64 BPM）、未检测到可分离的撕纸/爆开瞬态。是否存在与画面同步的 SFX，无法确认。</li>
+    <li><b>字体只能按字形判断</b>（苹方/思源黑体一类），无法从视频中提取字体文件；原型用 Noto Sans SC 近似，字面宽度与原片有差异。</li>
+    <li><b>视频中的粒子数量是可见估计</b>（遮挡、运动模糊、30fps 采样导致），不是精确值；飘带“8 条”是 3.60s 帧上可数的条数。</li>
+    <li><b>参考视频没有 3D 翻转</b>。原型的 S4 是为满足五阶段要求补做的，属于推断；如果要求严格复刻，S4 应改为“落位 + 转正 + 缩放揭示”。</li>
+    <li><b>无法测真实设备 60fps。</b>本容器无 GPU，rAF 只有 31–34fps；桌面/手机的真实表现需在目标机上复测。文中的 60fps 是时间轴与预算目标，不是本机实测结果。</li>
+    <li><b>未复制任何第三方素材。</b>卡面吉祥物、卡包星形、片尾字标均为原创绘制；因此与原片是“同语言、不同资产”，不能做像素级对比。</li>
+    <li><b>卡面颜色受视频压缩影响</b>（H.264 4:2:0、1.33Mbps），取样色存在 ±3–5 的偏差；原型按视觉关系重新配平。</li>
+    <li><b>未实现音效与触觉反馈。</b>原型是纯视觉基准；小程序端可用 InnerAudioContext 在 1.72s / 2.05s / 6.95s 三个点打点。</li>
+  </ul>
+
+  <h2><span class="num">09</span>一句话总结</h2>
+  <p>参考视频的可复用资产不是“某个特效”，而是<b>一套克制的节奏与材质语言</b>：0.4 秒撕开、0.6 秒爆开、1 秒铺满、2 秒定格；浅蓝到粉的纸感背景、皇家蓝卡包、奶白卡纸 + 低饱和全息、橙色传说横幅。原型把这套语言压缩成 12.4 秒、可逐帧检查的 1080×1920 演出，并给出了小程序端“保留什么、砍什么、怎么砍”的明确清单。</p>
+  <h2><span class="num">10</span>修订记录：卡包几何（v1.1）</h2>
+  <p>触发问题：首版卡包 520×632（<b>0.823</b>）被反馈“长度不够、太宽”。以参考帧的<b>包体包围盒</b>实测为准重定比例；材质、光效、时间轴与叙事方向均未改动。</p>
+
+  <h3>10.1 参考帧测量</h3>
+  <p class="note">测量方法：对 <code>full_*.png</code> 做蓝通道优势判定（B−max(R,G) &gt; 90），取 50% 覆盖率作为边缘；宽度取包体中部 6 行的中位左右边界，高度取中轴列的上/下边界，避免柔光与投影把包围盒撑大。</p>
+  <table>
+    <tr><th>帧</th><th>包体宽</th><th>包体高</th><th>宽高比</th><th>占画幅 宽 / 高</th><th>状态</th></tr>
+    <tr><td class="mono">2.80s</td><td class="mono">242 px</td><td class="mono">370 px</td><td class="mono">0.654</td><td class="mono">22.4% / 19.3%</td><td>静止，封口完整（基准帧）</td></tr>
+    <tr><td class="mono">3.00s</td><td class="mono">244 px</td><td class="mono">372 px</td><td class="mono">0.656</td><td class="mono">22.6% / 19.4%</td><td>撕口前 1 帧</td></tr>
+    <tr><td class="mono">3.20s</td><td class="mono">242 px</td><td class="mono">372 px</td><td class="mono">0.651</td><td class="mono">22.4% / 19.4%</td><td>撕口中，封条开始上翘</td></tr>
+    <tr><td class="mono">3.40s</td><td class="mono">248 px</td><td class="mono">399 px</td><td class="mono">0.622</td><td class="mono">23.0% / 20.8%</td><td>包围盒含翘起封条，非包体</td></tr>
+    <tr><td class="mono">3.60s</td><td class="mono">248 px</td><td class="mono">455 px</td><td class="mono">0.545</td><td class="mono">23.0% / 23.7%</td><td>同上（封条完全展开）</td></tr>
+    <tr><td class="mono">3.80s</td><td class="mono">248 px</td><td class="mono">455 px</td><td class="mono">0.545</td><td class="mono">23.0% / 23.7%</td><td>同上，不作为比例依据</td></tr>
+  </table>
+  <p><b>取值：</b>只用封口完整的 2.80–3.20s 三帧，中位 0.654，取整 <b>0.655</b>（h/w = 1.527）。参考视频把卡包放在手机 Mockup 内，占整幅宽 22.4%，但占手机屏幕宽约 <b>42%</b>（屏幕宽 575px）；原型是全幅构图，因此只对齐<b>比例</b>，不对齐绝对占比。</p>
+
+  <figure>
+    <img src="preview/pack-ratio-comparison.png" alt="卡包比例对比" />
+    <figcaption>统一高度 420px 的三方对比：参考实测 0.654 / 旧原型 0.823 / 新原型 0.655。旧原型比参考宽 25.8%，新原型偏差 +0.2%。</figcaption>
+  </figure>
+
+  <h3>10.2 改动清单</h3>
+  <table>
+    <tr><th>文件</th><th>改动</th><th>目的</th></tr>
+    <tr><td><code>js/palette.js</code></td><td class="mono">packW 520→460，packH 632→702；cardW 300→292，cardH 344→335</td><td>比例 0.823→0.655；卡牌随包体等比微缩，保持包/卡 ≈1.58</td></tr>
+    <tr><td><code>js/scene.js</code></td><td class="mono">包体精灵 520×632→520×794；tearY 88→78；扇面间距 166→160；英雄卡 1.92→1.95；金环 320→750；片尾包图标按 794/520 重算</td><td>包体拉长后内部版式（WORD/星/底注）按新高度重排，避免拉伸</td></tr>
+    <tr><td><code>js/scene.js</code> 动效</td><td class="mono">撕口/飘带/星光/纸屑/白闪原点 y=806→762；光标终点 (792,806)→(763,764)；提示文案 y+28；卡牌插入起点 y=812→782、scale .32→.28</td><td>开口上移 44px，所有发射源与开口对齐，卡牌插入更深</td></tr>
+    <tr><td><code>js/particles.js</code></td><td class="mono">飘带张角系数 0.185→0.17</td><td>开口变窄（460），收窄喷射扇面，避免飘带“外扩过头”</td></tr>
+  </table>
+  <p class="note">时间轴 <code>T</code>、色板 <code>PAL</code>、粒子数量（220 纸屑 / 46 星光 / 10 飘带）、卡面美术、镜头曲线均未改动；<code>LAYOUT.fanY / heroY</code> 保持 1050 / 1055，因为落位阶段卡包已淡出，与包宽无关，移动反而会破坏已确认的定格构图。</p>
+
+  <h3>10.3 回归验证</h3>
+  <ul>
+    <li><b>无穿模：</b>开口净宽 460，卡牌 292（起手 scale 0.28 = 82px），2.20s 顶点帧卡牌完全在开口上方。</li>
+    <li><b>留白：</b>包体 684–1386，提示文案 1513，底部信息条 1636；上留白 444、下留白 127，与旧版（719–1351 / 1478）保持同一节奏。</li>
+    <li><b>片尾：</b>包图标 250×382（原 300×364），标题上移留出 78px 间距，避免“图标压字”。</li>
+    <li><b>性能：</b>平均 2.82ms（旧 2.92ms），p95 46.1ms（旧 47.5ms），无回退；包体精灵面积 +14%，但每帧仍只有 1 次 drawImage。</li>
+    <li>逐帧抽查 1.15 / 1.50 / 2.20 / 3.90 / 5.50 / 8.40 / 11.90s，均无报错（页面 console 0 error）。</li>
+  </ul>
+
+  <p class="note" style="margin-top:26px">报告生成于 2026-12-14 · 参考片 mmexport1797254455656.mp4 · 原型 visual-prototype/ · 所有时间码均可用 <code>t × 30</code> 换算为参考片帧号。</p>
+</div>
+</body>
+</html>

@@ -41,8 +41,9 @@ chaiciji-miniprogram/
 │   └── fetch-sources.sh           重新下载原始文件（含 sha256 校验）
 ├── tools/check-size.mjs           主包 2MB / 分包 2MB / 合计 20MB 门禁
 ├── tools/check-syntax.mjs         类型擦除后语法 + 相对 import 解析
-├── tools/check-project.mjs        项目静态门禁：app.json / 页面文件 / WXML / WXSS / 离线 / 分包异步
+├── tools/check-project.mjs        项目静态门禁：app.json / 页面文件 / WXML / WXSS / 离线 / 分包异步 / 预览隔离
 ├── tests/                         gacha / timeline / study / data / practice / dictation / audio / seed / resources / engine.smoke
+├── docs/visual-prototype/         拆卡演出视觉原型（HTML + Canvas 2D 源码 + 报告 + 预览），只作参考，不进运行包
 └── miniprogram/
     ├── app.ts / app.json / app.wxss / sitemap.json
     ├── types/runtime.d.ts         performance 全局补充声明（官方 typings 未覆盖）
@@ -58,7 +59,10 @@ chaiciji-miniprogram/
     ├── services/gacha.ts          纯 TS 抽卡（可在 Node 跑）
     ├── services/study.ts          三档模式、SRS、解锁、听写评分（纯 TS）
     ├── services/storage.ts        内存优先 + 500ms 节流落盘
-    ├── engine/                    Canvas 2D 时间轴、粒子、光效、画质降级
+    ├── engine/ceremony.ts         设计稿几何（1080×1920）、五阶段时间轴、镜头曲线、T1/T2/T3 预算
+    ├── engine/art.ts              程序化材质烘焙：卡包 / 卡面 / 卡背 / 光晕 / 背景（离屏 Canvas）
+    ├── engine/scenes/ceremony.ts  演出渲染器：撕口、爆开、升起、翻转、定格、粒子与镜头
+    ├── engine/                    时间轴、粒子闭式解、画质降级与帧看门狗
     ├── pages/                     home / pack / result / collection / study / dictation / review / settings
     ├── pkg-data-cet4-a-c/         分包：shards/cet4-a-c.ts + 占位页
     ├── pkg-data-cet4-d-l/
@@ -125,8 +129,8 @@ chaiciji-miniprogram/
 | 种子卡 | 主包内置 300 张（按词频前 300），与分片同 schema / 同 id / 同稀有度；分片未就绪时抽卡、结果、图鉴、入门学习自动回退，分片加载后同 id 合并 |
 | 懒加载 | 首页只加载索引；抽卡/图鉴/学习按 id `require.async` 对应分包并缓存；失败有提示与种子回退 |
 | 抽卡 | 52/30/14/4 概率；5/25/80 保底（重抽不推进保底）；五连必出 ≥1 张 R；同批不重复；重复卡 60/40；掌握卡权重 0.3 |
-| 动画 | 划口跟手 → 420ms 裂包 → 480ms 升起 → 360ms 翻转 → 160ms 落位 → 440ms 定格（总 1730ms）；粒子、稀有度光效；L0/L1/L2 降级 + 帧看门狗 |
-| 五连 | 一包 5 张，逐张翻面；快速 / 跳过；事件 `cardRevealed` 逐张上报 |
+| 动画 | 单抽 6.0s / 五连 12.4s（快速 ×0.56）五阶段：划口 → 碎裂 → 升起 → 翻转 → 定格；包体 460×702（0.655）、卡牌 292×335、26 竖切片翻转、稀有度材质、扫光/镜面高光、bloom、粒子拖尾、景深视差与镜头缓动；T1/T2/T3 降级 + 帧看门狗 |
+| 五连 | 一包 5 张，两侧先翻、主角最后压轴；快速 / 跳过；事件 `cardRevealed` 逐张上报 |
 | 学习 | 三档矩阵、通过线 60/75/85、SRS 3/5/7、4h + 连对 2/3 解锁；入门练习可交互；学习页显示精通三项进度 |
 | 进阶 | 拼写（首字母提示 + 完整例句）、跟读自评（RecorderManager 录音 / 回放 / 像不像）；每日 40 张软上限；答对推进 SRS 5 档 |
 | 精通 | 全空白拼写、听写、造句（50 题原创 3 选 1）、易混词辨析（1,200 对，2 选 1）；三项窗口同时达标才 `mastery=2` |
@@ -137,6 +141,37 @@ chaiciji-miniprogram/
 | 资源自检 | 主包页面：7 个数据分片 + 2 个音频分包四态（未下载/下载中/已就绪/失败），逐项或全部触发 `require.async`，按耗时估算进度并展示错误；不调用任何网络 API |
 | 诊断 | 基础库、系统、机型、屏幕、存储占用、种子/分片/音频覆盖数；Canvas 3 秒帧率自测（页面不可见自动停止）；一键复制报告 |
 | 离线 | 无网络 API、无 CDN、无远程字体/图片；卡面、特效与发音全部本地；首次联网下载分包后完全离线可用 |
+
+### 4.1 拆卡演出（从视觉原型移植）
+
+原型见 [docs/visual-prototype/](docs/visual-prototype/index.html)，报告见 [report.html](docs/visual-prototype/report.html)。移植只替换渲染与演出层，抽卡概率、保底、分片、音频 manifest、学习判定与 A1–A11 数值均未改动。
+
+| 项 | 原型（1080×1920） | 小程序实现 |
+| --- | --- | --- |
+| 卡包 | 460×702（0.655） | 同一设计稿坐标，整体按屏宽缩放 |
+| 卡牌 | 292×335（0.872） | 同上；主角放大 1.95× |
+| 卡面 | 5 张程序化卡面 + 卡背 | `engine/art.ts` 启动时烘成离屏精灵，再按卡数据生成 |
+| 翻转 | 26 竖切片透视 | T1 26 切片；T2 `scaleX` 挤压；T3 交叉淡化 |
+| 光效 | 加法混合 glow / 扫光 / 金环 | 预烘 glow 精灵 + `lighter`，不用 `filter: blur` |
+| 粒子 | 220 纸屑 / 46 星光 / 10 飘带 / 34 尘埃 / 26 光点 | 闭式解粒子，按 T1/T2/T3 取 100% / 55% / 27% |
+| 镜头 | 1→1.045 推近 + 爆开/定格震动 | 设计坐标内变换，T3 完全关闭镜头与震动 |
+| 五连时间轴 | 12.4s | 12.4s（快速 ×0.56 ≈ 6.94s） |
+| 单抽时间轴 | — | 6.0s（同一五阶段，S3 收短） |
+
+降级策略（`engine/ceremony.ts` 的 `budgetFor`）：
+
+| 档位 | 触发 | 切片 | 粒子 | 镜头 | 尘埃/光点 |
+| --- | --- | --- | --- | --- | --- |
+| T1（`L0`） | Android benchmark ≥ 30 | 26 | 220 / 46 / 10 | 推近 + 震动 | 34 / 26 |
+| T2（`L1`） | iOS 或未知 / benchmark 15–29 | 0（`scaleX`） | 120 / 24 / 6 | 推近 + 爆开震动 | 16 / 12 |
+| T3（`L2`） | benchmark < 15 或看门狗降级 | 0（交叉淡化） | 60 / 12 / 3 | 关闭 | 0 / 0 |
+
+与原型相比的已知差异：
+
+1. 不复制原型里的第三方素材；卡面由 `word / phonetic / zh / rarity` 重新生成，卡包字标改为「拆词记」。
+2. 原型画在 Canvas 上的顶部 logo、状态胶囊、底部状态条与片尾 CTA 不再绘制，由小程序页面自身的顶栏与「查看释义 / 再抽一次」按钮承担；片尾只保留品牌卡。
+3. 原型没有 `Rect`/`DOM` 依赖，但用了 `createConicGradient` 与 `createPattern`；小程序侧对 conic 做了存在性守卫，噪点改为确定性点阵，避免基础库差异。
+4. 原型 60fps 是桌面浏览器数据；小程序真机帧率仍需用「资源自检与诊断」页的 3 秒帧率自测复核。
 
 ---
 
@@ -182,7 +217,7 @@ node tools/check-syntax.mjs            # 68 个 .ts：语法 0 错、引用 0 �
 node tools/check-project.mjs           # 项目静态门禁：app.json / WXML / WXSS / 离线 / 分包异步
 node scripts/build-data.mjs            # 生成 7 分片 + 索引 + 构建报告（可复现，sha256 不变）
 node tests/gacha.test.mjs              # 10 项
-node tests/timeline.test.mjs           # 11 项
+node tests/timeline.test.mjs           # 16 项
 node tests/study.test.mjs              # 11 项
 node tests/data.test.mjs               # 9 项
 node tests/practice.test.mjs           # 14 项（造句题库/辨析引用/窗口/精通链/降级/队列）
@@ -204,7 +239,7 @@ npm run verify                         # 一键：build:data → typecheck → c
 - 门禁修复：8 个页面各补 `.json` 与 `.wxss`（共 16 个文件）；9 条 `require.async` 路径由 `../../pkg-*` 修正为 `../pkg-*`（原写法会跳出 `miniprogram/` 根目录）；`app.wxss` 补充 5 个跨页共用 class（`practice-zh`、`practice-word`、`section-title`、`mono`、`empty`）。
 - `tabBar` 当前未配置图标（纯文字，微信允许）；门禁已支持校验图标存在性、png/jpg 与 ≤40KB、81×81 建议尺寸，后续补图标即可被覆盖。
 - `gacha`：10/10（10 万次基础概率偏差 <1pp、5/25/80 保底、五连不重复、重抽不推进保底）。
-- `timeline`：11/11（阶段、倍速、skipToEnd、画质、看门狗、62% 手势提交）。
+- `timeline`：16/16（卡包/卡牌比例、五阶段时间码、翻转错峰、镜头与 T1/T2/T3 预算、倍速、skipToEnd、看门狗、62% 手势提交）。
 - `study`：11/11（4h、连对 2/3、拼写、SRS、每日上限；精通不再由进阶连对直接触发）。
 - `data`：9/9（6,661 词唯一、字段完整、逐词重算 A5 公式与分位、索引与文件逐词对齐、区间无遗漏、体积上限）。
 - `practice`：14/14（50 题造句字段与引用、1,200 对辨析引用、拼写判定、5 次窗口裁剪、三项达标才精通、降级保留、软上限、队列与洗牌）。
@@ -219,7 +254,7 @@ npm run verify                         # 一键：build:data → typecheck → c
 
 | 包 | 体积 |
 | --- | --- |
-| 主包 | 0.389 MB（407,394 B，含 68KB 索引 + 33KB 种子卡 + 106KB 音频 manifest + 资源自检页） |
+| 主包 | 0.442 MB（463,253 B，含 68KB 索引 + 33KB 种子卡 + 106KB 音频 manifest + 资源自检页 + 拆卡演出引擎） |
 | pkg-data-cet4-a-c | 0.128 MB（133,884 B） |
 | pkg-data-cet4-d-l | 0.176 MB（184,924 B） |
 | pkg-data-cet4-m-r | 0.129 MB（135,122 B） |
@@ -232,9 +267,9 @@ npm run verify                         # 一键：build:data → typecheck → c
 | pkg-study-pro | 0.016 MB（16,598 B） |
 | pkg-study-master | 0.151 MB（158,004 B，含 50 题造句 + 1,200 对辨析） |
 | pkg-cards | 0.001 MB（996 B） |
-| **合计** | **3.798 MB（3,982,793 B）** |
+| **合计** | **3.852 MB（4,038,652 B）** |
 
-主包 2MB 上限内仍有约 1.61MB 余量；单分包最大 1.281MB；总计 3.798MB，距离 20MB 上限很远。导入开发者工具后请用「详情 → 代码依赖分析」复核编译后体积。
+主包 2MB 上限内仍有约 1.56MB 余量；单分包最大 1.281MB；总计 3.852MB，距离 20MB 上限很远。`docs/visual-prototype/` 位于 `miniprogram/` 之外，不计入任何包体（`check-size` 与 `check-project` 均有提示/校验）。导入开发者工具后请用「详情 → 代码依赖分析」复核编译后体积。
 
 ---
 
@@ -351,11 +386,11 @@ node scripts/build-data.mjs
 1. **未在开发者工具/真机验证**：当前仅有 Node 侧语法、引用、逻辑、体积校验。
 2. **`require.async` 需基础库 2.17.3+**，且分包首次使用前需要下载：完全离线设备首启只能玩已下载的分片。`app.json` 已为首页预下载 `pkg-data-cet4-a-c`、图鉴预下载 `pkg-data-cet4-d-l`；正式版需按方案 3.4 提供「离线包安装」。
 3. **分包异步化的 TS 编译**：分片源文件是 `.ts`，`require.async` 指向编译后的 `.js`；若开发者工具对分包内 TS 编译路径处理不同，需在真机复核（加载失败会走兜底提示）。
-4. **Canvas API 兼容性**：`setTransform`、`roundRect` 路径、`globalCompositeOperation='lighter'`、`canvas.requestAnimationFrame` 等需真机验证；引擎已避免 `Path2D`、`filter`、`shadowBlur`。
+4. **Canvas API 兼容性**：`setTransform`、`roundRect` 路径、`globalCompositeOperation='lighter'`、`drawImage(offscreenCanvas)`、`canvas.requestAnimationFrame` 等需真机验证；引擎已避免 `Path2D`、`filter`、`createPattern`，`createConicGradient` 仅在有该 API 时才绘制，噪点改为点阵。
 5. **画布触摸坐标**使用 `e.touches[0].x/y`，个别基础库返回 `clientX` 时需换算。
 6. **低动态开关未联动引擎**（只写入 Storage）。
 7. **卡面英文/音标画在 Canvas 上**，中文释义在 WXML 层；低端机可把卡面文字上移。
-8. **五连抽总时长 4570ms（常规）/ 3070ms（快速）**，按阶段累加，与方案正文「≈4.6s」的表述差异来自求和口径。
+8. **演出总时长**：五连 12.4s（快速 6.94s）、单抽 6.0s，按五阶段累加；如产品要求更短，可整体调 `ceremony.ts` 的 cue 或提高快速模式倍率。
 9. **数据合规**：见第 3 节与 SOURCES.md，商用前需法务确认。
 10. **A12 为方案默认**：主包种子卡 300 张已实现（N 271 / R 20 / SR 9 / SSR 0），尚未经产品确认；种子池无 SSR，抽到 SSR 时退化为种子池加权抽取。
 11. **发音未做人工试听/ASR 回识**：环境无音频输出与离线 ASR，只验证了格式、时长、非静音、可解码；主观音质需人工抽听。

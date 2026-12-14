@@ -31,3 +31,15 @@ export function lerp(a: number, b: number, p: number): number {
 export function bell(p: number): number {
   return Math.sin(clamp01(p) * Math.PI);
 }
+
+/** 区间归一化并夹紧：把 t 映射到 [a,b] 的 0-1 进度 */
+export function inv(a: number, b: number, t: number): number {
+  if (b === a) return t >= b ? 1 : 0;
+  return clamp01((t - a) / (b - a));
+}
+
+/** 指数缓出，用于飘带生长 */
+export function outExpo(t: number): number {
+  const p = clamp01(t);
+  return p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+}

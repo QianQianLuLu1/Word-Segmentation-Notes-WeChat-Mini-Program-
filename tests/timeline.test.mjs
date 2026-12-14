@@ -1,8 +1,24 @@
 import assert from 'node:assert/strict';
 import { Timeline } from '../miniprogram/engine/timeline.ts';
-import { SINGLE, FIVE, fiveTotal, fiveFlipStart, singleStateAt } from '../miniprogram/engine/choreography.ts';
+import {
+  CARD_RATIO,
+  FIVE,
+  LAYOUT,
+  PACK_RATIO,
+  SINGLE,
+  budgetFor,
+  cameraAt,
+  cardStateAt,
+  cueFor,
+  fiveFlipStart,
+  fiveTotal,
+  flipSeqOf,
+  paintOrderOf,
+  singleTotal,
+  stagesFor,
+} from '../miniprogram/engine/ceremony.ts';
 import { flipState } from '../miniprogram/engine/flip.ts';
-import { QualityGuard, pickInitialTier } from '../miniprogram/engine/quality.ts';
+import { QualityGuard, pickInitialTier, tierName } from '../miniprogram/engine/quality.ts';
 import { CutGesture } from '../miniprogram/engine/gesture.ts';
 import { outCubic, clamp01 } from '../miniprogram/engine/easing.ts';
 
@@ -15,21 +31,91 @@ function ok(name, fn) {
 
 console.log('timeline / engine test');
 
-ok('单抽时间轴与方案 6.2 一致：裂包 420 / 升起 480 / 翻转 360 / 落位 160 / 定格 440 / 总 1730', () => {
-  assert.equal(SINGLE.burst, 420);
-  assert.equal(SINGLE.riseEnd - SINGLE.riseStart, 480);
-  assert.equal(SINGLE.flipEnd - SINGLE.flipStart, 360);
-  assert.equal(SINGLE.landEnd - SINGLE.flipEnd, 160);
-  assert.equal(SINGLE.holdEnd - SINGLE.landEnd, 440);
-  assert.equal(SINGLE.total, 1730);
+ok('卡包与卡牌比例对齐原型：460×702 → 0.655，292×335 → 0.872', () => {
+  assert.equal(LAYOUT.packW, 460);
+  assert.equal(LAYOUT.packH, 702);
+  assert.equal(LAYOUT.cardW, 292);
+  assert.equal(LAYOUT.cardH, 335);
+  assert.ok(Math.abs(PACK_RATIO - 0.655) < 0.002, `卡包比例 ${PACK_RATIO}`);
+  assert.ok(Math.abs(CARD_RATIO - 0.872) < 0.002, `卡牌比例 ${CARD_RATIO}`);
 });
 
-ok('五连：一包 5 张，常规总时长 4570ms，快速更短', () => {
+ok('五连：一包 5 张，常规 12400ms，快速按 0.56 压缩', () => {
   assert.equal(FIVE.count, 5);
-  assert.equal(fiveTotal(false), 4570);
+  assert.equal(fiveTotal(false), 12400);
+  assert.ok(Math.abs(fiveTotal(true) - 12400 * 0.56) < 1e-6, `快速总时长 ${fiveTotal(true)}`);
   assert.ok(fiveTotal(true) < fiveTotal(false));
-  assert.equal(fiveFlipStart(0, false), 890);
-  assert.equal(fiveFlipStart(4, false), 890 + 4 * 680);
+});
+
+ok('翻转错峰：两侧先翻、主角最后（0 → 4 → 1 → 3 → 2）', () => {
+  assert.deepEqual(flipSeqOf(5), [0, 4, 1, 3, 2]);
+  assert.deepEqual(paintOrderOf(5), [0, 4, 1, 3, 2]);
+  assert.equal(fiveFlipStart(0, false), 5020);
+  assert.equal(fiveFlipStart(4, false), 5220);
+  assert.equal(fiveFlipStart(2, false), 5820);
+});
+
+ok('单抽：一张卡的紧凑时间轴 6000ms，主角就是 slot 0', () => {
+  assert.equal(SINGLE.count, 1);
+  assert.equal(singleTotal(false), 6000);
+  assert.equal(cueFor('single', false).flip0, 2680);
+  assert.deepEqual(flipSeqOf(1), [0]);
+});
+
+ok('五阶段：时间码随 cue 推导且严格递增', () => {
+  const cue = cueFor('five', false);
+  const stages = stagesFor(cue, 5);
+  assert.equal(stages.length, 5);
+  assert.deepEqual(
+    stages.map((s) => s.key),
+    ['划口', '碎裂', '升起', '翻转', '定格'],
+  );
+  for (let i = 0; i < stages.length; i += 1) {
+    assert.ok(stages[i].t1 > stages[i].t0, `${stages[i].key} 区间为空`);
+    if (i > 0) assert.ok(stages[i].t0 >= stages[i - 1].t1 - 1, `${stages[i].key} 起点早于上一阶段终点`);
+  }
+  assert.equal(stages[0].t1, cue.burst);
+  assert.equal(stages[4].t0, cue.freeze);
+});
+
+ok('卡位状态：出包前为 null，落定后与定格位一致，且是 t 的纯函数', () => {
+  const cue = cueFor('five', false);
+  assert.equal(cardStateAt(0, 5, 0, cue), null);
+  const a = cardStateAt(2, 5, cue.hero.b, cue);
+  const b = cardStateAt(2, 5, cue.hero.b, cue);
+  assert.deepEqual(a, b);
+  assert.ok(Math.abs(a.x - 540) < 1, '主角应回到中轴');
+  assert.ok(a.scale > 1.9 && a.scale < 2.0, `主角放大 ${a.scale}`);
+  const side = cardStateAt(0, 5, cue.hero.b, cue);
+  assert.ok(side.alpha < 0.4, '两侧卡片应被压暗退后');
+});
+
+ok('镜头：T2 有推近与爆开震动，T3 完全关闭镜头', () => {
+  const cue = cueFor('five', false);
+  const hi = cameraAt(cue.freeze + 200, cue, 'L0');
+  assert.ok(hi.zoom > 1.04 && hi.zoom < 1.06, `zoom ${hi.zoom}`);
+  const sh = cameraAt(cue.burst + 20, cue, 'L0');
+  assert.ok(Math.abs(sh.shakeX) + Math.abs(sh.shakeY) > 2, '爆开瞬间应有震动');
+  const lo = cameraAt(cue.freeze + 200, cue, 'L2');
+  assert.equal(lo.zoom, 1);
+  assert.equal(lo.shakeX, 0);
+  assert.equal(lo.shakeY, 0);
+});
+
+ok('画质预算：T1 26 切片 / 220 纸屑，T3 退化为 0 切片 / 60 纸屑', () => {
+  const t1 = budgetFor('L0');
+  assert.equal(t1.slices, 26);
+  assert.equal(t1.confetti, 220);
+  assert.equal(t1.ribbons, 10);
+  assert.equal(t1.dust, 34);
+  const t3 = budgetFor('L2');
+  assert.equal(t3.slices, 0);
+  assert.equal(t3.confetti, 60);
+  assert.equal(t3.dust, 0);
+  assert.equal(t3.camera, false);
+  assert.equal(tierName('L0'), 'T1');
+  assert.equal(tierName('L1'), 'T2');
+  assert.equal(tierName('L2'), 'T3');
 });
 
 ok('时间轴按 start 顺序触发 onEnter，进度 0→1', () => {
@@ -68,13 +154,6 @@ ok('skipToEnd 补齐所有阶段且只触发一次 onEnd', () => {
   assert.equal(ends, 1);
   tl.skipToEnd();
   assert.equal(ends, 1);
-});
-
-ok('singleStateAt：0ms 未开口，420ms 盖子飞尽，1020ms 开始发光', () => {
-  assert.ok(singleStateAt(0).gap === 0);
-  assert.ok(singleStateAt(420).lidAlpha < 0.1);
-  assert.equal(singleStateAt(1020).glow, 0);
-  assert.ok(singleStateAt(1260).glow > 0.9);
 });
 
 ok('flipState：中点最窄、亮度最低、换面', () => {

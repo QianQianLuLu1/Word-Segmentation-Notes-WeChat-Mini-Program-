@@ -94,6 +94,11 @@ if (forbidden.length) {
   for (const f of forbidden.slice(0, 20)) console.log(`  - ${relative(MP, f.path)} ${(f.size / 1024).toFixed(1)} KB`);
 }
 
+const docsDir = join(ROOT, 'docs', 'visual-prototype');
+if (existsSync(docsDir)) {
+  console.log('[docs] docs/visual-prototype 位于 miniprogram/ 之外，只作参考预览，不计入主包 / 分包');
+}
+
 if (failed) {
   console.error('体积门禁失败');
   process.exit(1);

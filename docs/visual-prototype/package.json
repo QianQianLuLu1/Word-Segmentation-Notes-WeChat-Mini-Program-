@@ -1,0 +1,14 @@
+{
+  "name": "chaiciji-tear-sequence",
+  "version": "1.0.0",
+  "private": true,
+  "description": "拆词记 · 拆卡演出视觉原型（Canvas 2D，运行时零依赖）",
+  "scripts": {
+    "capture": "node tools/capture.js",
+    "keys": "node tools/keys.js",
+    "shots": "node tools/shot.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

@@ -17,9 +17,7 @@
 
   <view class="seed-badge" wx:if="{{seedMode}}">离线种子卡</view>
 
-  <view class="hint {{hint && !fallback ? '' : 'hide'}}">
-    <view class="hint-pill">沿封口线划开</view>
-  </view>
+  <!-- 操作提示与手势轨迹由 Canvas 演出层绘制（scenes/ceremony.ts），此处不再重复 -->
 
   <view class="progress {{cutting ? '' : 'hide'}}">
     <view class="progress-bar" style="width: {{progress * 100}}%"></view>

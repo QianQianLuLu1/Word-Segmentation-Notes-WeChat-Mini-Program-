@@ -1,6 +1,9 @@
 /**
  * 引擎冒烟测试：用 mock CanvasRenderingContext2D 跑完整单抽 / 五连 / 跳过，
  * 校验事件顺序与不抛异常。不需要 DevTools，也不代表真机渲染效果。
+ *
+ * 注意：拆卡演出改为「离屏精灵 + 设计稿坐标」后，测试也要提供离屏画布 mock，
+ * 否则 art.ts 会走矢量兜底路径，覆盖不到真正的烘焙代码。
  */
 import assert from 'node:assert/strict';
 import { createSingleScene } from '../miniprogram/engine/scenes/single.ts';
@@ -35,6 +38,7 @@ function makeCtx() {
     fill() {},
     stroke() {},
     fillRect() {},
+    strokeRect() {},
     clearRect() {},
     clip() {},
     fillText() {},
@@ -52,12 +56,19 @@ function makeCtx() {
   });
 }
 
+const ctx = makeCtx();
+
+/** 离屏画布 mock：art.ts 只会用到 width/height/getContext */
+function createCanvas(w, h) {
+  return { width: w, height: h, getContext: () => ctx };
+}
+
 const card = (i, rarity) => ({
   id: 'cet4:w' + i,
   word: 'word' + i,
   phonetic: 'wɜːd',
-  pos: 'n.',
   zh: '词',
+  pos: 'n.',
   example: 'A word.',
   level: 'CET4',
   difficulty: 40,
@@ -65,7 +76,6 @@ const card = (i, rarity) => ({
 });
 
 const cards = [card(1, 'N'), card(2, 'R'), card(3, 'SR'), card(4, 'SSR'), card(5, 'R')];
-const ctx = makeCtx();
 
 function run(scene, frames, dt = 16) {
   for (let i = 0; i < frames; i++) {
@@ -74,17 +84,27 @@ function run(scene, frames, dt = 16) {
   }
 }
 
+const baseOpts = {
+  ctx,
+  width: 375,
+  height: 667,
+  dpr: 2,
+  createCanvas,
+};
+
 console.log('engine.smoke');
 
-ok('单抽：提交后 1730ms 内依次 opened → impact → revealed → done', () => {
+ok('单抽：提交后 6000ms 内依次 opened → impact → revealed → done', () => {
   const events = [];
   const scene = createSingleScene({
-    ctx, width: 375, height: 667, dpr: 2,
-    cards: [cards[0]], mode: 'single', fast: false,
+    ...baseOpts,
+    cards: [cards[0]],
+    mode: 'single',
+    fast: false,
     onEvent: (e) => events.push(e.type),
   });
   scene.autoSlice();
-  run(scene, 130);
+  run(scene, 400);
   assert.ok(events.indexOf('committed') >= 0, '应触发 committed');
   assert.ok(events.indexOf('opened') >= 0, '应触发 opened');
   assert.ok(events.indexOf('impact') >= 0, '应触发 impact');
@@ -98,8 +118,10 @@ ok('单抽：提交后 1730ms 内依次 opened → impact → revealed → done'
 ok('单抽跳过：一次补齐 committed/opened/impact/revealed/done', () => {
   const events = [];
   const scene = createSingleScene({
-    ctx, width: 375, height: 667, dpr: 2,
-    cards: [cards[0]], mode: 'single', fast: false,
+    ...baseOpts,
+    cards: [cards[0]],
+    mode: 'single',
+    fast: false,
     onEvent: (e) => events.push(e.type),
   });
   scene.skipToEnd();
@@ -109,27 +131,33 @@ ok('单抽跳过：一次补齐 committed/opened/impact/revealed/done', () => {
   assert.equal(scene.finished, true);
 });
 
-ok('五连：常规 4570ms 内 5 次 cardRevealed，最后 allRevealed + done', () => {
+ok('五连：常规 12400ms 内 5 次 cardRevealed，最后 allRevealed + done', () => {
   const events = [];
   const scene = createFiveScene({
-    ctx, width: 375, height: 667, dpr: 2,
-    cards, mode: 'five', fast: false,
+    ...baseOpts,
+    cards,
+    mode: 'five',
+    fast: false,
     onEvent: (e) => events.push(e),
   });
   scene.autoSlice();
-  run(scene, 300);
+  run(scene, 800);
   const revealed = events.filter((e) => e.type === 'cardRevealed');
   assert.equal(revealed.length, 5);
-  assert.deepEqual(revealed.map((e) => e.index), [0, 1, 2, 3, 4]);
-  assert.ok(events.some((e) => e.type === 'allRevealed'));
+  assert.deepEqual(revealed.map((e) => e.index).sort((a, b) => a - b), [0, 1, 2, 3, 4]);
+  assert.equal(new Set(revealed.map((e) => e.index)).size, 5, '不得重复揭示同一张卡');
+  const allIdx = events.findIndex((e) => e.type === 'allRevealed');
+  assert.ok(allIdx > events.findIndex((e) => e.type === 'cardRevealed'));
   assert.equal(events[events.length - 1].type, 'done');
 });
 
 ok('五连跳过：补发 5 张 skipped 事件，且先于 allRevealed', () => {
   const events = [];
   const scene = createFiveScene({
-    ctx, width: 375, height: 667, dpr: 2,
-    cards, mode: 'five', fast: true,
+    ...baseOpts,
+    cards,
+    mode: 'five',
+    fast: true,
     onEvent: (e) => events.push(e),
   });
   scene.skipToEnd();
@@ -141,15 +169,17 @@ ok('五连跳过：补发 5 张 skipped 事件，且先于 allRevealed', () => {
   assert.equal(events[events.length - 1].type, 'done');
 });
 
-ok('五连快速模式：3070ms 内完成', () => {
+ok('五连快速模式：0.56 压缩后在 7s 内完成', () => {
   const events = [];
   const scene = createFiveScene({
-    ctx, width: 375, height: 667, dpr: 2,
-    cards, mode: 'five', fast: true,
+    ...baseOpts,
+    cards,
+    mode: 'five',
+    fast: true,
     onEvent: (e) => events.push(e),
   });
   scene.autoSlice();
-  run(scene, 220);
+  run(scene, 460);
   assert.equal(events[events.length - 1].type, 'done');
 });
 

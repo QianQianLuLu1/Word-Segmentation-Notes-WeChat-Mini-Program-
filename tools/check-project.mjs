@@ -567,6 +567,24 @@ for (const file of runtimeFiles) {
 }
 
 /* ------------------------------------------------------------------ *
+ * 4.1 参考预览隔离：docs/visual-prototype 只做文档，不得进入运行包
+ * ------------------------------------------------------------------ */
+const docsPrototype = join(ROOT, 'docs', 'visual-prototype');
+if (isDir(docsPrototype)) {
+  note(`参考预览：docs/visual-prototype 共 ${walk(docsPrototype).length} 个文件，位于 miniprogram/ 之外，不计入主包/分包`);
+} else {
+  warn('文档', 'docs/visual-prototype 不存在：拆卡演出原型预览缺失');
+}
+for (const file of runtimeFiles) {
+  const src = read(file);
+  // 只拦真实引用（import / require / src=），文档注释里提到原型路径不算
+  const refRe = /(?:from\s*|require\s*\(\s*|src\s*=\s*)['"][^'"]*visual-prototype/;
+  if (refRe.test(src)) {
+    fail('包体', `${rel(file)} 引用了 docs/visual-prototype（参考预览不得进入运行包）`);
+  }
+}
+
+/* ------------------------------------------------------------------ *
  * 5. 分包异步化与索引 / manifest 一致性
  * ------------------------------------------------------------------ */
 const scriptFiles = walk(MP).filter((f) => /\.(ts|js)$/.test(f));

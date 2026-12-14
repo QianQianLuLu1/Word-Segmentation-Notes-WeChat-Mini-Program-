@@ -51,6 +51,19 @@ export async function playPackOpening(opts: PlayPackOpeningOptions): Promise<Pac
     tier: opts.tier,
   });
 
+  // 离屏精灵工厂：真机用 wx.createOffscreenCanvas；不可用时自动退回矢量兜底
+  const createCanvas = (w: number, h: number): any => {
+    try {
+      const api = typeof wx !== 'undefined' ? (wx as any) : null;
+      if (api && typeof api.createOffscreenCanvas === 'function') {
+        return api.createOffscreenCanvas({ type: '2d', width: w, height: h });
+      }
+    } catch (e) {
+      return null;
+    }
+    return null;
+  };
+
   const sceneOpts = {
     ctx: opts.ctx,
     width: opts.width,
@@ -60,6 +73,7 @@ export async function playPackOpening(opts: PlayPackOpeningOptions): Promise<Pac
     mode: opts.mode,
     fast: !!opts.fast,
     onEvent: emit,
+    createCanvas,
   };
   let scene: Scene = opts.mode === 'five' ? createFiveScene(sceneOpts) : createSingleScene(sceneOpts);
   stage.attach(scene);

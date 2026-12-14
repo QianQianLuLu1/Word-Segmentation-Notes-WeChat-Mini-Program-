@@ -37,6 +37,8 @@ export interface SceneOptions {
   mode: DrawMode;
   fast: boolean;
   onEvent: (e: StageEvent) => void;
+  /** 离屏画布工厂（真机传 wx.createOffscreenCanvas；测试可传 mock） */
+  createCanvas?: (w: number, h: number) => any;
 }
 
 export interface Scene {
