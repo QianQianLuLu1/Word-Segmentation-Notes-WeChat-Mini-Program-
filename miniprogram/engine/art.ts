@@ -14,6 +14,8 @@
 import { mulberry32, hashStr } from './rng';
 import { LAYOUT } from './ceremony';
 import { FONT_STACK, star4, roundRect, spacedText, measureSpaced } from './draw';
+import { bakePackSprites, PACK_SCHEME } from './packMaterial';
+import type { PackScheme } from './packMaterial';
 import type { Tier } from './ceremony';
 
 export type CanvasFactory = (w: number, h: number) => any;
@@ -35,6 +37,10 @@ export interface Art {
   vignette: any;
   pack: any;
   seal: any;
+  /** 撕裂截面白口 / 撕口内侧暗部 / 覆膜扫光（材质层，见 packMaterial.ts） */
+  lip: any;
+  tearShade: any;
+  packSheen: any;
   back: any;
   faces: any[];
   glowWhite: any;
@@ -220,170 +226,14 @@ function buildVignette(factory: CanvasFactory): any {
 
 /* ------------------------------------------------------------------ *
  * 卡包与封条
+ *
+ * 材质全部在 packMaterial.ts 里烘焙（印刷层 / 纸纹 / 覆膜 / 压纹 / 封口 / 磨损），
+ * 这里只负责按画质决定烘焙倍率：T1 烘 2×，其余 1.25× / 1×，运行时仍是 drawImage。
  * ------------------------------------------------------------------ */
-function buildPack(factory: CanvasFactory, label: string): any {
-  const pw = LAYOUT.spriteW;
-  const ph = LAYOUT.spriteH;
-  const made = safeCanvas(factory, pw, ph, 1);
-  if (!made) return null;
-  const { c: canvas, g } = made;
-
-  g.save();
-  roundRect(g, { x: 0, y: 0, w: pw, h: ph }, 8);
-  g.clip();
-
-  const base = g.createLinearGradient(40, 0, pw - 30, ph);
-  base.addColorStop(0, '#3d51f6');
-  base.addColorStop(0.28, '#2a41ee');
-  base.addColorStop(0.62, '#2034dc');
-  base.addColorStop(1, '#1826b6');
-  g.fillStyle = base;
-  g.fillRect(0, 0, pw, ph);
-
-  const sh = g.createLinearGradient(0, 0, pw, 0);
-  sh.addColorStop(0, 'rgba(0,0,20,.20)');
-  sh.addColorStop(0.12, 'rgba(255,255,255,.10)');
-  sh.addColorStop(0.3, 'rgba(0,0,0,.06)');
-  sh.addColorStop(0.48, 'rgba(255,255,255,.16)');
-  sh.addColorStop(0.6, 'rgba(255,255,255,.03)');
-  sh.addColorStop(0.82, 'rgba(0,0,30,.14)');
-  sh.addColorStop(1, 'rgba(255,255,255,.08)');
-  g.fillStyle = sh;
-  g.fillRect(0, 0, pw, ph);
-
-  const crimp = g.createLinearGradient(0, 0, 0, 84);
-  crimp.addColorStop(0, '#5a6cff');
-  crimp.addColorStop(0.55, '#3a4ef4');
-  crimp.addColorStop(1, '#2a3de0');
-  g.fillStyle = crimp;
-  g.fillRect(0, 0, pw, 84);
-  for (let x = 0; x < pw; x += 7) {
-    g.fillStyle = 'rgba(255,255,255,' + (x % 14 === 0 ? 0.13 : 0.06) + ')';
-    g.fillRect(x, 6, 3, 72);
-  }
-  g.fillStyle = 'rgba(0,0,40,.28)';
-  g.fillRect(0, 82, pw, 6);
-
-  g.fillStyle = '#ffffff';
-  g.font = `700 40px ${FONT_STACK}`;
-  g.textAlign = 'left';
-  g.textBaseline = 'alphabetic';
-  g.fillText('拆词记', 42, 148);
-  g.fillStyle = 'rgba(255,255,255,.55)';
-  g.font = `500 11px ${FONT_STACK}`;
-  spacedText(g, 'FREQUENCY SELECTED', 44, 170, 1.6);
-
-  g.save();
-  g.translate(pw * 0.5, 397);
-  g.rotate(-0.03);
-  const halo = g.createRadialGradient(0, 0, 20, 0, 0, 285);
-  halo.addColorStop(0, 'rgba(255,255,255,.16)');
-  halo.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = halo;
-  g.fillRect(-300, -300, 600, 600);
-  const sg = g.createLinearGradient(-110, -110, 110, 110);
-  sg.addColorStop(0, '#ffffff');
-  sg.addColorStop(0.35, '#eef2ff');
-  sg.addColorStop(0.62, '#b9c7ff');
-  sg.addColorStop(1, '#7f92ee');
-  g.fillStyle = sg;
-  star4(g, 0, 0, 124, 0.3, 0);
-  g.fill();
-  g.strokeStyle = 'rgba(255,255,255,.65)';
-  g.lineWidth = 1.4;
-  g.stroke();
-  g.globalAlpha = 0.45;
-  star4(g, 0, 0, 24, 0.44, Math.PI / 4);
-  g.fillStyle = '#6f84f0';
-  g.fill();
-  g.globalAlpha = 1;
-  const rnd = mulberry32(44);
-  for (let i = 0; i < 38; i += 1) {
-    const a = rnd() * Math.PI * 2;
-    const r = rnd() * 110;
-    g.fillStyle = 'rgba(255,255,255,' + (0.25 + rnd() * 0.5) + ')';
-    g.beginPath();
-    g.arc(Math.cos(a) * r, Math.sin(a) * r, 0.5 + rnd() * 1.4, 0, Math.PI * 2);
-    g.fill();
-  }
-  g.restore();
-
-  g.textAlign = 'center';
-  g.fillStyle = 'rgba(255,255,255,.88)';
-  g.font = `500 13px ${FONT_STACK}`;
-  spacedText(g, label, pw / 2 - measureSpaced(g, label, 1.2) / 2, 700, 1.2);
-  g.fillStyle = 'rgba(255,255,255,.45)';
-  g.font = `400 9px ${FONT_STACK}`;
-  g.fillText('frequency weighted', pw / 2, 722);
-
-  const eg = g.createLinearGradient(0, 0, 0, ph);
-  eg.addColorStop(0, 'rgba(255,255,255,.10)');
-  eg.addColorStop(0.12, 'rgba(0,0,0,0)');
-  eg.addColorStop(0.9, 'rgba(0,0,0,0)');
-  eg.addColorStop(1, 'rgba(0,0,30,.30)');
-  g.fillStyle = eg;
-  g.fillRect(0, 0, pw, ph);
-
-  g.globalAlpha = 0.06;
-  g.globalCompositeOperation = 'overlay';
-  const nr = mulberry32(5);
-  for (let i = 0; i < 1400; i += 1) {
-    const v = 90 + nr() * 165;
-    g.fillStyle = `rgb(${v | 0},${v | 0},${v | 0})`;
-    g.fillRect(nr() * pw, nr() * ph, 1.2, 1.2);
-  }
-  g.globalCompositeOperation = 'source-over';
-  g.globalAlpha = 1;
-
-  g.restore();
-
-  roundRect(g, { x: 0.8, y: 0.8, w: pw - 1.6, h: ph - 1.6 }, 7.5);
-  g.strokeStyle = 'rgba(255,255,255,.30)';
-  g.lineWidth = 1.2;
-  g.stroke();
-  return canvas;
-}
-
-function buildSeal(factory: CanvasFactory): any {
-  const pw = LAYOUT.spriteW;
-  const sh = 96;
-  const made = safeCanvas(factory, pw, sh, 1);
-  if (!made) return null;
-  const { c, g } = made;
-
-  const base = g.createLinearGradient(0, 0, 0, sh);
-  base.addColorStop(0, '#6072ff');
-  base.addColorStop(0.45, '#3a4ef4');
-  base.addColorStop(1, '#2b3ee2');
-  g.fillStyle = base;
-  g.fillRect(0, 0, pw, 86);
-  for (let x = 0; x < pw; x += 7) {
-    g.fillStyle = 'rgba(255,255,255,' + (x % 14 === 0 ? 0.14 : 0.05) + ')';
-    g.fillRect(x, 4, 3, 74);
-  }
-  const rnd = mulberry32(991);
-  g.beginPath();
-  g.moveTo(0, 0);
-  g.lineTo(pw, 0);
-  g.lineTo(pw, 84);
-  for (let x = pw; x >= 0; x -= 8) g.lineTo(x, 84 + (rnd() - 0.5) * 9);
-  g.closePath();
-  try {
-    g.globalCompositeOperation = 'destination-in';
-    g.fillStyle = '#ffffff';
-    g.fill();
-    g.globalCompositeOperation = 'source-over';
-  } catch (e) {
-    g.globalCompositeOperation = 'source-over';
-  }
-  g.strokeStyle = 'rgba(240,244,255,.85)';
-  g.lineWidth = 3;
-  g.beginPath();
-  const rnd2 = mulberry32(991);
-  g.moveTo(0, 84);
-  for (let x = 0; x <= pw; x += 8) g.lineTo(x, 84 + (rnd2() - 0.5) * 9);
-  g.stroke();
-  return c;
+function packScaleFor(tier: Tier): number {
+  if (tier === 'L0') return 2;
+  if (tier === 'L1') return 1.25;
+  return 1;
 }
 
 /* ------------------------------------------------------------------ *
@@ -830,17 +680,22 @@ export function buildArt(
   heroIndex: number,
   packLabel: string,
   tier: Tier,
+  scheme?: PackScheme,
 ): Art | null {
   if (!factory) return null;
   try {
     const hiRes = tier !== 'L2';
     const faces = specs.map((spec, i) => buildFace(factory, spec, i === heroIndex && hiRes ? 2 : 1));
     if (faces.some((f) => !f)) return null;
+    const packs = bakePackSprites(factory, scheme || PACK_SCHEME, packScaleFor(tier), packLabel);
     return {
       bg: buildBg(factory),
       vignette: buildVignette(factory),
-      pack: buildPack(factory, packLabel),
-      seal: buildSeal(factory),
+      pack: packs ? packs.pack : null,
+      seal: packs ? packs.seal : null,
+      lip: packs ? packs.lip : null,
+      tearShade: packs ? packs.shade : null,
+      packSheen: packs ? packs.sheen : null,
       back: buildBack(factory, hiRes ? 2 : 1),
       faces,
       glowWhite: radialSprite(factory, 256, [

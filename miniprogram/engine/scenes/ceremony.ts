@@ -8,8 +8,9 @@
  * 4) T1/T2/T3 三级降级只改「画多少」：竖切片数、粒子条数、镜头/尘埃是否启用。
  */
 import { Timeline } from '../timeline';
-import { clamp01, inv, outBack } from '../easing';
+import { clamp01, inv, outBack, outExpo } from '../easing';
 import { buildArt } from '../art';
+import { TEAR_JAG } from '../packMaterial';
 import type { Art, FaceSpec } from '../art';
 import { RARITY_PALETTE } from '../art';
 import {
@@ -90,12 +91,8 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
   const stages = stagesFor(cue, count);
   const gesture = new CutGesture();
   gesture.setPackRect(LAYOUT.packW, LAYOUT.packH, LAYOUT.packY - LAYOUT.packH / 2);
-  const jag: number[] = (() => {
-    const rnd = mulberry32(4242);
-    const arr: number[] = [];
-    for (let i = 0; i <= 64; i += 1) arr.push((rnd() - 0.5) * 10);
-    return arr;
-  })();
+  // 撕口锯齿由 packMaterial 统一导出：烘焙的撕裂截面与运行时裁剪必须同源
+  const jag: number[] = TEAR_JAG;
 
   let art: Art | null = null;
   let artTried = false;
@@ -297,7 +294,7 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     const tearY = LAYOUT.tearY;
 
     if (art && art.pack) {
-      // 主体：只画锯齿线以下
+      // 主体：只画锯齿线以下。锯齿数组与烘焙撕裂截面共用 TEAR_JAG，两者不会错位。
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(left, topL + tearY);
@@ -307,53 +304,62 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
       ctx.closePath();
       ctx.clip();
       ctx.drawImage(art.pack, left, topL, pw, ph);
-      ctx.strokeStyle = 'rgba(246,248,255,.9)';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      const i0 = Math.floor((1 - tearP) * 64);
-      for (let i = i0; i <= 64; i += 1) {
-        const xx = left + (i / 64) * pw;
-        if (i === i0) ctx.moveTo(xx, topL + tearY + jag[i]);
-        else ctx.lineTo(xx, topL + tearY + jag[i]);
+
+      // 覆膜扫光：预烘的一条亮带按时间平移，仍在包体裁剪内，逐帧只多一次 drawImage
+      if (art.packSheen && tier !== 'L2') {
+        const sweep = ((t - 260) % 2400) / 1350;
+        if (sweep > 0 && sweep < 1) {
+          const bw = pw * 1.15;
+          const bx = left - bw * 0.6 + sweep * (pw + bw * 1.2);
+          ctx.save();
+          ctx.translate(bx, topL);
+          ctx.rotate(0.42);
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = alpha * 0.55;
+          ctx.drawImage(art.packSheen, 0, 0, bw, ph * 1.2);
+          ctx.restore();
+        }
       }
-      ctx.stroke();
       ctx.restore();
 
-      if (tearP < 1) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(left, topL);
-        ctx.lineTo(left + pw * (1 - tearP), topL);
-        ctx.lineTo(left + pw * (1 - tearP), topL + tearY + 8);
-        ctx.lineTo(left, topL + tearY + 8);
-        ctx.closePath();
-        ctx.clip();
-        ctx.drawImage(art.pack, left, topL, pw, ph);
-        ctx.restore();
-      }
-
+      const cutX = left + pw * (1 - tearP);
+      // 封口条：撕下来之后它是「包口后面」的那片，所以先画，后面白口压住它的锯齿
       if (tearP > 0.02 && peelP < 1 && art.seal) {
         const fp = Math.max(peelP, tearP * 0.45);
-        const cutX = left + pw * (1 - tearP);
         const fw = pw * tearP;
+        // 撕开的封口条要「立刻翘起来」：抬升用 easeOut 起步快，
+        // 否则撕口已经开完、条子还贴在包口上，读起来像盖子而不是撕下来的条。
+        const lift = 64 * outExpo(Math.min(1, fp * 2));
         ctx.save();
-        ctx.globalAlpha = alpha * (1 - fp * 0.8);
+        // 撕裂线以下属于包体正面，条子不能盖上去，否则锯齿会从白口里钻出来
+        ctx.beginPath();
+        ctx.rect(left - pw, topL - 260, pw * 3, 260 + tearY - 10);
+        ctx.clip();
+        ctx.globalAlpha = alpha * (1 - fp * 0.55);
         ctx.translate(cutX, topL + tearY);
-        ctx.rotate(-fp * 0.85);
-        ctx.translate(0, -fp * 24);
-        ctx.drawImage(art.seal, 0, 0, art.seal.width, art.seal.height, 0, -76, fw * 0.99, 76);
-        ctx.fillStyle = 'rgba(250,251,255,.9)';
-        ctx.fillRect(0, -7, fw * 0.99, 6);
-        ctx.strokeStyle = 'rgba(255,255,255,.45)';
-        ctx.lineWidth = 1.2;
-        ctx.strokeRect(0, -76, fw * 0.99, 76);
+        ctx.rotate(-lift * 0.0155);
+        ctx.translate(0, -lift);
+        // 取精灵右侧对应的那一段，纹理密度才不会随撕开进度被拉伸
+        const sh = art.seal.height;
+        const sw = art.seal.width * tearP;
+        ctx.drawImage(art.seal, art.seal.width - sw, 0, sw, sh, 0, -78, fw, 88);
+        ctx.restore();
+      }
+      // 撕开的截面：口腔暗部 + 白口，都只出现在已经撕开的那一段
+      if (tearP > 0.004) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(cutX, topL + tearY - 2, pw * tearP, 60);
+        ctx.clip();
+        if (art.tearShade) {
+          ctx.globalAlpha = alpha * Math.min(1, tearP * 2.2);
+          ctx.drawImage(art.tearShade, cutX, topL + tearY + 5, pw * tearP, 26);
+          ctx.globalAlpha = alpha;
+        }
+        if (art.lip) ctx.drawImage(art.lip, left, topL + tearY - 11, pw, 24);
         ctx.restore();
       }
 
-      ctx.strokeStyle = 'rgba(255,255,255,.18)';
-      ctx.lineWidth = 1.6;
-      roundRect(ctx, { x: left + 1, y: topL + 1, w: pw - 2, h: ph - 2 }, 8);
-      ctx.stroke();
     } else {
       drawPackFallback(ctx, { x: left, y: topL, w: pw, h: ph }, packLabel, tearP);
     }
