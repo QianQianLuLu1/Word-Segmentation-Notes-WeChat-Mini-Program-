@@ -1,0 +1,110 @@
+# 第 5 批离屏剖析（after = 本批改动后）
+# 环境：@napi-rs/canvas 0.1.80 / Node v22.23.4 / 离屏 CPU 光栅 1080x1920 dpr1 / 非真机、非 DevTools
+
+## 窗口 1000–1400ms（撕口）
+=== window L0 1000–1400ms frames=24 avg=19.00ms gco切换=224（9.33/帧） ===
+  drawImage|pack             n=   256    10.7/帧    208.4ms    8.682ms/帧
+  drawImage|stage            n=    48     2.0/帧     72.0ms    3.001ms/帧
+  fill|pack                  n=   460    19.2/帧     61.7ms    2.569ms/帧
+  clip|pack                  n=   379    15.8/帧     37.9ms    1.579ms/帧
+  stroke|pack                n=    48     2.0/帧     20.3ms    0.845ms/帧
+  lineTo|pack                n= 26352  1098.0/帧      7.0ms    0.290ms/帧
+  fillText|stage             n=   268    11.2/帧      4.7ms    0.194ms/帧
+  fill|spark                 n=   339    14.1/帧      1.8ms    0.075ms/帧
+  stroke|stage               n=    56     2.3/帧      1.6ms    0.067ms/帧
+  moveTo|pack                n=  4559   190.0/帧      1.5ms    0.064ms/帧
+  closePath|pack             n=  4559   190.0/帧      1.0ms    0.044ms/帧
+  restore|pack               n=   451    18.8/帧      1.0ms    0.043ms/帧
+  lineTo|spark               n=  2373    98.9/帧      0.7ms    0.030ms/帧
+
+## 窗口 1720–2100ms（爆开+爆闪）
+=== window L0 1720–2100ms frames=22 avg=32.28ms gco切换=224（10.18/帧） ===
+  drawImage|pack             n=   154     7.0/帧    141.6ms    6.434ms/帧
+  drawImage|card             n=   196     8.9/帧     92.6ms    4.209ms/帧
+  drawImage|stage            n=    51     2.3/帧     79.5ms    3.614ms/帧
+  fill|pack                  n=   462    21.0/帧     51.6ms    2.345ms/帧
+  fill|card                  n=   396    18.0/帧     44.0ms    2.001ms/帧
+  stroke|card                n=   198     9.0/帧     39.4ms    1.789ms/帧
+  clip|pack                  n=   264    12.0/帧     28.6ms    1.302ms/帧
+  fill|confetti              n=  4821   219.1/帧     27.1ms    1.234ms/帧
+  stroke|pack                n=    44     2.0/帧     18.7ms    0.849ms/帧
+  clip|card                  n=   194     8.8/帧     11.2ms    0.509ms/帧
+  fill|spark                 n=  1584    72.0/帧      8.7ms    0.396ms/帧
+  lineTo|pack                n= 27236  1238.0/帧      8.1ms    0.370ms/帧
+  fillRect|stage             n=     7     0.3/帧      7.8ms    0.354ms/帧
+
+## 窗口 2100–2400ms（升起）
+=== window L0 2100–2400ms frames=18 avg=35.16ms gco切换=224（12.44/帧） ===
+  drawImage|pack             n=   108     6.0/帧    125.7ms    6.984ms/帧
+  drawImage|card             n=   180    10.0/帧    115.2ms    6.403ms/帧
+  drawImage|stage            n=    36     2.0/帧     57.7ms    3.208ms/帧
+  fill|card                  n=   360    20.0/帧     53.0ms    2.947ms/帧
+  stroke|card                n=   180    10.0/帧     44.6ms    2.478ms/帧
+  fill|pack                  n=   405    22.5/帧     43.6ms    2.420ms/帧
+  clip|pack                  n=   189    10.5/帧     24.5ms    1.364ms/帧
+  fill|confetti              n=  3927   218.2/帧     22.8ms    1.268ms/帧
+  stroke|pack                n=    36     2.0/帧     13.3ms    0.741ms/帧
+  clip|card                  n=   180    10.0/帧     12.8ms    0.712ms/帧
+  fill|spark                 n=  1296    72.0/帧      6.6ms    0.368ms/帧
+  lineTo|pack                n= 23976  1332.0/帧      6.4ms    0.357ms/帧
+  stroke|ribbon              n=   180    10.0/帧      6.3ms    0.348ms/帧
+
+## 窗口 2400–3100ms（淡出）
+=== window L0 2400–3100ms frames=42 avg=36.71ms gco切换=224（5.33/帧） ===
+  drawImage|pack             n=   234     5.6/帧    311.6ms    7.420ms/帧
+  drawImage|card             n=   420    10.0/帧    298.5ms    7.107ms/帧
+  fill|card                  n=   840    20.0/帧    134.3ms    3.197ms/帧
+  drawImage|stage            n=    81     1.9/帧    130.9ms    3.116ms/帧
+  fill|pack                  n=   936    22.3/帧    112.5ms    2.678ms/帧
+  stroke|card                n=   420    10.0/帧    108.4ms    2.582ms/帧
+  clip|pack                  n=   390     9.3/帧     64.7ms    1.541ms/帧
+  fill|confetti              n=  7947   189.2/帧     49.5ms    1.178ms/帧
+  clip|card                  n=   420    10.0/帧     31.8ms    0.758ms/帧
+  stroke|pack                n=    78     1.9/帧     29.5ms    0.702ms/帧
+  fill|spark                 n=  3024    72.0/帧     15.0ms    0.357ms/帧
+  fill|ribbon                n=   387     9.2/帧     14.9ms    0.356ms/帧
+  lineTo|pack                n= 55692  1326.0/帧     14.9ms    0.354ms/帧
+
+## 窗口 7600–10600ms（定格）
+=== window L0 7600–10600ms frames=180 avg=12.49ms gco切换=224（1.24/帧） ===
+  drawImage|stage            n=   360     2.0/帧    709.6ms    3.942ms/帧
+  drawImage|other            n=   180     1.0/帧    692.0ms    3.845ms/帧
+  stroke|other               n=   520     2.9/帧    244.4ms    1.358ms/帧
+  fillText|stage             n=  2160    12.0/帧     35.4ms    0.197ms/帧
+  fill|stage                 n=  6480    36.0/帧     28.8ms    0.160ms/帧
+  lineTo|stage               n= 45540   253.0/帧     12.7ms    0.070ms/帧
+  stroke|stage               n=   180     1.0/帧      8.8ms    0.049ms/帧
+  lineTo|other               n= 22880   127.1/帧      6.5ms    0.036ms/帧
+  moveTo|stage               n=  6660    37.0/帧      2.3ms    0.013ms/帧
+  beginPath|stage            n=  6660    37.0/帧      2.2ms    0.012ms/帧
+  restore|stage              n=   900     5.0/帧      2.1ms    0.012ms/帧
+  closePath|stage            n=  6660    37.0/帧      1.7ms    0.010ms/帧
+  save|stage                 n=   900     5.0/帧      1.4ms    0.008ms/帧
+
+## 全片逐 op 聚合
+=== ops L0（含包装开销）frames=732 avg=20.27ms 画布操作合计=13466ms gco切换=225 ===
+  drawImage|stage            n=  1473   3622.9ms    4.949ms/帧  0k
+  drawImage|card             n=  3556   2896.6ms    3.957ms/帧  104k
+  drawImage|pack             n=  1070   1250.7ms    1.709ms/帧  1294k
+  fill|card                  n=  6700   1226.2ms    1.675ms/帧  
+  drawImage|other            n=   251    949.7ms    1.297ms/帧  493k
+  stroke|card                n=  3376    924.4ms    1.263ms/帧  
+  fill|pack                  n=  3623    446.3ms    0.610ms/帧  
+  stroke|other               n=   728    348.1ms    0.476ms/帧  
+  clip|card                  n=  3554    281.9ms    0.385ms/帧  
+  clip|pack                  n=  1729    252.3ms    0.345ms/帧  
+  fill|stage                 n= 10069    160.0ms    0.219ms/帧  
+  stroke|pack                n=   362    145.9ms    0.199ms/帧  
+  fillText|stage             n=  6960    142.5ms    0.195ms/帧  
+  lineTo|card                n=417784    112.2ms    0.153ms/帧  
+  fill|confetti              n= 18740    110.3ms    0.151ms/帧  
+  stroke|stage               n=   740     69.5ms    0.095ms/帧  
+  clip|stage                 n=   309     61.3ms    0.084ms/帧  
+  lineTo|pack                n=201771     56.4ms    0.077ms/帧  
+  fill|spark                 n= 15601     51.6ms    0.070ms/帧  
+  lineTo|stage               n=131726     35.1ms    0.048ms/帧  
+  fill|ribbon                n=   868     29.9ms    0.041ms/帧  
+  lineTo|spark               n=109207     29.9ms    0.041ms/帧  
+  stroke|ribbon              n=   868     28.9ms    0.039ms/帧  
+  moveTo|card                n= 77774     24.4ms    0.033ms/帧  
+  fillRect|stage             n=    19     22.1ms    0.030ms/帧  

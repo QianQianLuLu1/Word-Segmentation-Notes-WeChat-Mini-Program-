@@ -46,7 +46,7 @@ import { createPackRender, drawPack3D } from '../three/pack';
 import type { PackRender } from '../three/pack';
 import { createCardRender, drawCardSlab } from '../three/card';
 import type { CardRender } from '../three/card';
-import { createFx3D, emitFx3D } from '../three/particles3d';
+import { createFx3D, emitFx3D, setFxBatch, setFxFrame } from '../three/particles3d';
 import type { Fx3D } from '../three/particles3d';
 import { DrawList } from '../three/drawlist';
 import { projectShadowQuad, fillShadowQuad, addShadowBounds } from '../three/shadow';
@@ -124,6 +124,9 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
   const lights: LightRig = createLights();
   const list = new DrawList(1500);
   const fx: Fx3D = createFx3D();
+  /** 纸屑批绘的分带边界缓冲（卡牌 + 包体，最多 7 个） */
+  const OCC_MAX = 7;
+  const occBuf = new Float32Array(OCC_MAX);
   const fit: Fit = fitFor(W, H);
   const texPal: Palette = buildPalette(40, 52, 132);
   const edgePal: Palette = buildPalette(232, 236, 250);
@@ -346,6 +349,47 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
   }
 
   /* ---------------- 光照 / 光效工具 ---------------- */
+
+  /* ---------------- 径向光斑 1:1 贴图缓存（第 5 批） ---------------- */
+
+  /**
+   * 稀有度光晕 / 爆闪光斑都是一张 256px 的径向精灵，每帧放大到 ~840–900px。
+   * 离屏实测：放大贴一次 3.2–4.0ms，而「同尺寸 1:1 贴」只要 0.8ms —— 慢的完全是重采样。
+   * 这里按「相对尺寸量化到 1/240」把它烘进一张缓存画布，之后整数平移 1:1 贴：
+   * 尺寸误差 <0.4%、位置取整 ≤0.5px，都落在软光渐变里（A/B mean ≤0.02，见 docs）。
+   * 只在量化档变化时重烘（光晕脉动 2.6s 一周期，全片约 20 次）。
+   */
+  const glowCache = { c: null as any, ctx: null as any, size: 0 };
+
+  function blitGlow(sprite: any, cx: number, cy: number, size: number, alpha: number): boolean {
+    if (!sprite || !(size > 2) || alpha <= 0.004) return false;
+    const s = Math.max(2, Math.round(size));
+    const x = Math.round(cx - s / 2);
+    const y = Math.round(cy - s / 2);
+    if (!glowCache.c || glowCache.size !== s) {
+      if (!opts.createCanvas) return false;
+      const c = opts.createCanvas(s, s);
+      const g = c && c.getContext('2d');
+      if (!c || !g) return false;
+      g.drawImage(sprite, 0, 0, s, s);
+      glowCache.c = c;
+      glowCache.ctx = g;
+      glowCache.size = s;
+    }
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(glowCache.c, 0, 0, s, s, x, y, s, s);
+    ctx.restore();
+    return true;
+  }
+
+  /** 爆闪结束后把这块离屏内存还回去（只服务于 burst 前后 ~400ms） */
+  function releaseGlowCache(): void {
+    glowCache.c = null;
+    glowCache.ctx = null;
+    glowCache.size = 0;
+  }
 
   function glowBillboard(t: number, budget: FxBudget, rar: Rarity, depthBase: number): void {
     const ir = HALO[rar];
@@ -661,13 +705,14 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     const fl = Math.max(0, 1 - inv(cue.burst, cue.burst + 300, t));
     if (fl <= 0) return;
     ctx.save();
-    ctx.globalAlpha = fl * 0.55;
     ctx.globalCompositeOperation = 'lighter';
-    if (art && art.glowWhite) ctx.drawImage(art.glowWhite, 540 - 420, 420, 840, 840);
+    // 840px 光斑同样走 1:1 缓存贴（放大贴单帧 ~4.5ms，是爆开尾帧的主要来源之一）
+    if (art && art.glowWhite) blitGlow(art.glowWhite, 540, 840, 840, fl * 0.55);
     ctx.globalAlpha = fl * 0.22;
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, DESIGN.w, DESIGN.h);
     ctx.restore();
+    if (t > cue.burst + 260) releaseGlowCache();
   }
 
   function drawTrail(): void {
@@ -1174,12 +1219,31 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
         }
       }
 
+      // 低档位（L1/L2）允许把纸屑按同色同 alpha 合并批绘：省 ~36% 的 fill 次数，
+      // 代价只是纸屑互相遮挡的前后关系被压平（L0 必须逐片画，A/B mean 0.32 > 0.15 门限）。
+      setFxBatch(tier !== 'L0');
       shadowPass(budget);
       drawPack(t, budget);
 
       if (t >= cue.burst) {
         const fade = 1 - inv(cue.burst + 2500, cue.burst + 3200, t);
         fx.streak = clamp(fade, 0, 1);
+        // 纸屑批绘的分带边界 = 本帧可见卡牌 + 包体的深度（远→近），保证纸屑与它们的遮挡关系不变
+        let on = 0;
+        if (packState.visible) occBuf[on++] = packState.depth;
+        for (let s = 0; s < count && on < OCC_MAX; s += 1) {
+          if (slots[s].alpha > 0.004 && slots[s].depth >= view.near) occBuf[on++] = slots[s].depth;
+        }
+        for (let i = 1; i < on; i += 1) {
+          const v = occBuf[i];
+          let j = i - 1;
+          while (j >= 0 && occBuf[j] < v) {
+            occBuf[j + 1] = occBuf[j];
+            j -= 1;
+          }
+          occBuf[j + 1] = v;
+        }
+        setFxFrame(occBuf, on, W, H);
         emitFx3D(
           fx,
           list,

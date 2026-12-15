@@ -1,0 +1,17 @@
+{
+  "env": "offscreen CPU raster (@napi-rs/canvas) / Node v22.23.4",
+  "note": "rss/external 是进程级采样，含 Node 堆与字体；画布理论占用单列，便于和真机内存对照",
+  "canvasBytes": {
+    "main": 8294400,
+    "bgFull": 8294400,
+    "cardCache": 8294400,
+    "shadow": 518400,
+    "glowCache": 3686400,
+    "total": 29088000
+  },
+  "rssBaseMB": 118.984375,
+  "rssPeakMB": 199.7734375,
+  "externalBaseMB": 8.907266616821289,
+  "externalPeakMB": 8.912740707397461,
+  "externalEndMB": 8.912740707397461
+}

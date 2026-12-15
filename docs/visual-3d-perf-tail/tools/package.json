@@ -1,0 +1,23 @@
+{
+  "name": "chaiciji-visual-3d-perf-tail-tools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "拆词记 · 第 5 批尾帧收口的离屏剖析 / 基准 / A-B 对比工具（仅开发期，不进小程序包）",
+  "type": "module",
+  "scripts": {
+    "frames": "node prof.mjs frames L0",
+    "ops": "node prof.mjs ops L0",
+    "trace": "node prof.mjs trace L0 2400",
+    "bench": "node render.mjs bench",
+    "frames-png": "node render.mjs frames",
+    "ratios": "node render.mjs ratios",
+    "video": "node render.mjs video",
+    "cache": "node render.mjs cache",
+    "ab": "node ab.mjs",
+    "gate": "node render.mjs gate",
+    "mem": "node render.mjs mem"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.80"
+  }
+}
