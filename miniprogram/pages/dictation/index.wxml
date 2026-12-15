@@ -8,7 +8,7 @@
 
   <view class="empty" wx:elif="{{loadError}}">
     <view class="muted">{{loadError}}</view>
-    <view class="btn btn-ghost" bindtap="onBack">返回</view>
+    <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onBack">返回</view>
   </view>
 
   <block wx:elif="{{card}}">
@@ -21,8 +21,8 @@
       <block wx:if="{{hasAudio}}">
         <view class="muted">点击播放，听到单词后输入拼写。</view>
         <view class="btn-row">
-          <view class="btn btn-primary" bindtap="onPlay">播放发音</view>
-          <view class="btn btn-ghost" bindtap="onStop">停止</view>
+          <view class="btn btn-primary" hover-class="tap-hover" bindtap="onPlay">播放发音</view>
+          <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onStop">停止</view>
         </view>
         <view class="notice" wx:if="{{audioError}}">播放失败：{{audioError}}（可重试；仍失败请确认分包已下载）</view>
       </block>
@@ -42,8 +42,8 @@
       />
 
       <view class="btn-row">
-        <view class="btn btn-primary {{(!hasAudio || submitted) ? 'disabled' : ''}}" bindtap="onSubmit">提交判定</view>
-        <view class="btn btn-ghost" bindtap="onReplay" wx:if="{{hasAudio}}">{{submitted ? '再听一次' : '重播'}}</view>
+        <view class="btn btn-primary {{(!hasAudio || submitted) ? 'disabled' : ''}}" hover-class="tap-hover" bindtap="onSubmit">提交判定</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onReplay" wx:if="{{hasAudio}}">{{submitted ? '再听一次' : '重播'}}</view>
       </view>
 
       <view class="notice" wx:if="{{submitted}}">
@@ -77,8 +77,8 @@
       <view class="practice-zh">{{card.zh}}</view>
       <view class="muted">{{card.example || '（该词条暂未匹配到开源例句）'}}</view>
       <view class="btn-row">
-        <view class="btn btn-ghost" bindtap="onNext">换一个可听写词</view>
-        <view class="btn btn-ghost" bindtap="onBack">返回</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onNext">换一个可听写词</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onBack">返回</view>
       </view>
     </view>
   </block>

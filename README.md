@@ -45,6 +45,9 @@ chaiciji-miniprogram/
 ├── tools/check-project.mjs        项目静态门禁：app.json / 页面文件 / WXML / WXSS / 离线 / 分包异步 / 预览隔离
 ├── tests/                         gacha / timeline / study / data / practice / dictation / audio / seed / resources / storage / engine.smoke
 ├── docs/visual-prototype/         拆卡演出视觉原型（HTML + Canvas 2D 源码 + 报告 + 预览），只作参考，不进运行包
+├── docs/unit-policy.md            WXSS 单位口径：px / rpx 换算、保留 px 的例外清单、新增样式规则
+├── docs/import-guide.md           导入开发者工具、AppID / 基础库、隐私声明、离线与常见问题
+├── docs/manual-acceptance.md      人工验收清单（M-01…M-03、V-01…V-09，可逐项勾选）
 └── miniprogram/
     ├── app.ts / app.json / app.wxss / sitemap.json
     ├── types/runtime.d.ts         performance 全局补充声明（官方 typings 未覆盖；无运行期引用但不可删，见 §7）
@@ -234,11 +237,11 @@ node tools/check-size.mjs              # 体积门禁
 npm run verify                         # 一键：build:data → typecheck → check:syntax → check:project → test → check:size
 ```
 
-本机（Node v22.23.4）实测：
+本机（Node v22.23.4）实测：`npm ci && npm run verify` **exit 0**，**104 项断言全部通过**（0 失败、0 跳过；明细见下方各测试项），`check-project` 0 错误 0 警告。
 
 - `typecheck`：`tsc -p tsconfig.typecheck.json` **0 错误**。使用官方 `miniprogram-api-typings 4.0.7`；`types/runtime.d.ts` 只补官方未覆盖的 `performance` 全局声明。运行期 `.ts` 共 351 处 `any`（手写 302 + 自动生成分片 49），集中在页面 `this: any`、Canvas 句柄与分片解码。**注意**：`types/runtime.d.ts` 没有任何 import，会被开发者工具「未使用文件」提示命中，但它是 `performance` 的唯一全局类型声明，删除后 `tsc` 直接失败，必须保留。
-- `check-syntax`：71 个 `.ts`，语法错误 0，相对引用错误 0。
-- `check-project`：25 个注册页面（主包 9 / 分包 16）、25 个 WXML（662 个标签、110 处事件绑定）、26 个 WXSS、149 个运行期文件、9 个 `require.async` 入口、7 个词库分片、1,200 条音频 manifest；**离线违规 0 项**（含 `wx.request`/`uploadFile`/`downloadFile`/`connectSocket`/`wx.cloud.init`/`callContainer`/`callFunction`/`database`/`uploadFile`/`downloadFile`/`deleteFile`/`getTempFileURL` 与外链，扫描前先抹掉注释），事件处理函数 0 处缺失，`preloadRule` 2 条均在单页 2MB 限制内。
+- `check-syntax`：**71** 个 `.ts`，语法错误 0，相对引用错误 0。
+- `check-project`：25 个注册页面（主包 9 / 分包 16）、25 个 WXML（662 个标签、110 处事件绑定）、26 个 WXSS、**149** 个运行期文件、9 个 `require.async` 入口、7 个词库分片、1,200 条音频 manifest；**离线违规 0 项**（含 `wx.request`/`uploadFile`/`downloadFile`/`connectSocket`/`wx.cloud.init`/`callContainer`/`callFunction`/`database`/`uploadFile`/`downloadFile`/`deleteFile`/`getTempFileURL` 与外链，扫描前先抹掉注释），事件处理函数 0 处缺失，`preloadRule` 2 条均在单页 2MB 限制内。
 - `tabBar` 当前未配置图标（纯文字，微信允许）；门禁已支持校验图标存在性、png/jpg 与 ≤40KB、81×81 建议尺寸，后续补图标即可被覆盖。
 - `gacha`：10/10（10 万次基础概率偏差 <1pp、5/25/80 保底、五连不重复、重抽不推进保底）。
 - `timeline`：16/16（卡包/卡牌比例、五阶段时间码、翻转错峰、镜头与 T1/T2/T3 预算、倍速、skipToEnd、看门狗、62% 手势提交）。
@@ -257,22 +260,22 @@ npm run verify                         # 一键：build:data → typecheck → c
 
 | 包 | 体积 |
 | --- | --- |
-| 主包 | 0.496 MB（519,693 B，含 68KB 索引 + 33KB 种子卡 + 106KB 音频 manifest + 资源自检页 + 拆卡演出引擎） |
-| pkg-data-cet4-a-c | 0.128 MB（133,930 B） |
-| pkg-data-cet4-d-l | 0.176 MB（184,970 B） |
-| pkg-data-cet4-m-r | 0.129 MB（135,168 B） |
-| pkg-data-cet4-s-z | 0.082 MB（86,311 B） |
-| pkg-data-cet6-a-f | 0.088 MB（92,289 B） |
-| pkg-data-cet6-g-p | 0.083 MB（87,263 B） |
-| pkg-data-cet6-q-z | 0.079 MB（83,104 B） |
-| pkg-audio-a（600 条） | 1.196 MB（1,253,839 B） |
-| pkg-audio-b（600 条） | 1.281 MB（1,343,341 B） |
-| pkg-study-pro | 0.019 MB（19,629 B） |
-| pkg-study-master | 0.151 MB（158,775 B，含 50 题造句 + 1,200 对辨析） |
-| pkg-cards | 0.001 MB（1,039 B） |
-| **合计** | **3.909 MB（4,099,351 B）** |
+| 主包 | 0.498 MB（522,174 B，含 68KB 索引 + 33KB 种子卡 + 106KB 音频 manifest + 资源自检页 + 拆卡演出引擎） |
+| pkg-data-cet4-a-c | 0.128 MB（133,954 B） |
+| pkg-data-cet4-d-l | 0.176 MB（184,994 B） |
+| pkg-data-cet4-m-r | 0.129 MB（135,192 B） |
+| pkg-data-cet4-s-z | 0.082 MB（86,335 B） |
+| pkg-data-cet6-a-f | 0.088 MB（92,313 B） |
+| pkg-data-cet6-g-p | 0.083 MB（87,287 B） |
+| pkg-data-cet6-q-z | 0.079 MB（83,128 B） |
+| pkg-audio-a（600 条） | 1.196 MB（1,253,863 B） |
+| pkg-audio-b（600 条） | 1.281 MB（1,343,365 B） |
+| pkg-study-pro | 0.019 MB（19,965 B） |
+| pkg-study-master | 0.152 MB（159,047 B，含 50 题造句 + 1,200 对辨析） |
+| pkg-cards | 0.001 MB（1,063 B） |
+| **合计** | **3.913 MB（4,102,680 B）** |
 
-主包 2MB 上限内仍有约 1.51MB 余量；单分包最大 1.281MB；总计 3.909MB，距离 20MB 上限很远。`docs/visual-prototype/` 位于 `miniprogram/` 之外，不计入任何包体（`check-size` 与 `check-project` 均有提示/校验）。导入开发者工具后请用「详情 → 代码依赖分析」复核编译后体积。
+主包 2MB 上限内仍有约 1.51MB 余量；单分包最大 1.281MB；总计 3.913MB，距离 20MB 上限很远。`docs/visual-prototype/` 位于 `miniprogram/` 之外，不计入任何包体（`check-size` 与 `check-project` 均有提示/校验）。导入开发者工具后请用「详情 → 代码依赖分析」复核编译后体积。
 
 ---
 
@@ -386,7 +389,7 @@ node scripts/build-data.mjs
 
 ## 11. 已知限制与待验证
 
-1. **未在开发者工具/真机验证**：当前仅有 Node 侧语法、引用、逻辑、体积校验。
+1. **未在开发者工具/真机验证**：当前仅有 Node 侧语法、引用、逻辑、体积校验。导入步骤见 [docs/import-guide.md](docs/import-guide.md)，逐项人工验收（M-01…M-03、V-01…V-09）见 [docs/manual-acceptance.md](docs/manual-acceptance.md)。
 2. **`require.async` 需基础库 2.11.2+**（官方分包异步化页面口径；`project.config.json` 的 `libVersion` 已固定为 3.18.2），且分包首次使用前需要下载：完全离线设备首启只能玩已下载的分片。`app.json` 已为首页预下载 `pkg-data-cet4-a-c`、图鉴预下载 `pkg-data-cet4-d-l`；「资源自检与诊断」页可逐项或一次性下载全部数据分包与音频分包，作为离线安装入口。
 3. **分包异步化的 TS 编译**：分片源文件是 `.ts`，`require.async` 指向编译后的 `.js`；若开发者工具对分包内 TS 编译路径处理不同，需在真机复核（加载失败会走兜底提示）。
 4. **Canvas API 兼容性**：`setTransform`、`roundRect` 路径、`globalCompositeOperation='lighter'`、`drawImage(offscreenCanvas)`、`canvas.requestAnimationFrame` 等需真机验证；引擎已避免 `Path2D`、`filter`、`createPattern`，`createConicGradient` 仅在有该 API 时才绘制，噪点改为点阵。
@@ -418,7 +421,7 @@ node scripts/build-data.mjs
 
 - 生成：`scripts/build-data.mjs` 按 `data-source/build-report.json` 的 `rank` 升序取前 300 词（并列按单词排序），输出 `miniprogram/data/seed.ts`。
 - 结构：与分包相同的 `CompactShard`（字段 `w/p/ps/zh/ex/diff/r/lv`），因此 **id、稀有度、难度分与完整分片完全一致**，不需要额外映射。
-- 体积：**33.0KB**（33,843 B），主包 501,627 B，距 2MB 上限约 1.52MB。
+- 体积：**33.0KB**（33,843 B），主包 522,174 B，距 2MB 上限约 1.51MB。
 - 稀有度分布：N 271 / R 20 / SR 9 / SSR 0。高频词天然集中在 N 档；种子池没有 SSR 时，若 A3 掷出 SSR，`drawCards` 会退化为种子池内加权抽取（这是种子模式的已知偏差，完整分片就绪后不再发生）。
 - 三态：`services/data.ts` 的 `cardSourceOf(id)` 返回 `full` / `seed` / `missing`；`resolveCards()` 与 `cardById()` 在分片失败时回退种子卡，`pendingSeedCards()` 会随分片加载自动减少，`mergeCards()` 按 id 去重且完整分片覆盖种子卡。
 - 超时：自动加载最多等 3 秒，超时即回退种子卡；资源自检页的显式下载给 15 秒，避免慢网被误判失败。

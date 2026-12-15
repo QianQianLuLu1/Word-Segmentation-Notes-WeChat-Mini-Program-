@@ -8,7 +8,7 @@
   <view class="card" wx:if="{{noPair}}">
     <view class="title">该词暂无可用的辨析对</view>
     <view class="notice">按词库相似度规则没有找到合格的 2 选 1 词对，已跳过，不做凑题。</view>
-    <view class="btn-row"><view class="btn btn-ghost" bindtap="onBack">返回</view></view>
+    <view class="btn-row"><view class="btn btn-ghost" hover-class="tap-hover" bindtap="onBack">返回</view></view>
   </view>
 
   <block wx:if="{{target && !done}}">
@@ -22,12 +22,13 @@
         wx:for-item="item"
         wx:key="*this"
         data-word="{{item}}"
+        hover-class="tap-hover"
         bindtap="onPick"
       >{{item}}</view>
       <view class="notice {{judged ? (correct ? 'ok' : 'bad') : ''}}" wx:if="{{feedback}}">{{feedback}}</view>
       <view class="btn-row" wx:if="{{judged || feedback}}">
-        <view class="btn btn-primary" bindtap="onNext">下一题</view>
-        <view class="btn btn-ghost" bindtap="onBack">退出</view>
+        <view class="btn btn-primary" hover-class="tap-hover" bindtap="onNext">下一题</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onBack">退出</view>
       </view>
     </view>
     <view class="muted">辨析近 5 次正确率需 ≥70%；释义与音标只引用词库，不生成新内容。</view>
@@ -40,6 +41,6 @@
       <text>{{item.word}}</text>
       <text class="muted">你选 {{item.your}}</text>
     </view>
-    <view class="btn-row"><view class="btn btn-ghost" bindtap="onBack">返回</view></view>
+    <view class="btn-row"><view class="btn btn-ghost" hover-class="tap-hover" bindtap="onBack">返回</view></view>
   </view>
 </view>

@@ -1,8 +1,8 @@
 /* 资源自检页：状态徽标与帧率画布 */
 .state {
-  font-size: 12px;
+  font-size: 24rpx;
   font-weight: 700;
-  padding: 2px 10px;
+  padding: 4rpx 20rpx;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -14,11 +14,12 @@
 
 .fps-canvas {
   width: 100%;
+  /* 画布盒高保留 px：页面按 selector query 的 CSS 像素尺寸绘制，rpx 会在非 750 宽机型上改变坐标系 */
   height: 120px;
-  margin: 10px 0;
+  margin: 20rpx 0;
   background: #f8faff;
   border: 2px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: 24rpx;
   box-sizing: border-box;
 }
 
@@ -37,19 +38,19 @@
 
 .quota-title {
   display: block;
-  font-size: 14px;
+  font-size: 28rpx;
   font-weight: 700;
 }
 
 .quota-text {
   display: block;
-  margin-top: 6px;
+  margin-top: 12rpx;
 }
 
 .quota-hint {
   display: block;
-  margin-top: 10px;
-  font-size: 12px;
+  margin-top: 20rpx;
+  font-size: 24rpx;
   opacity: 0.85;
 }
 

@@ -16,7 +16,7 @@
     <view class="bar"><view class="bar-fill" style="width: {{summary.percent}}%"></view></view>
     <view class="muted">未下载 {{summary.idle}} · 下载中 {{summary.loading}} · 已就绪 {{summary.ready}} · 失败 {{summary.failed}}</view>
     <view class="btn-row">
-      <view class="btn btn-primary {{checkingAll ? 'disabled' : ''}}" bindtap="onCheckAll">{{checkingAll ? '正在逐项下载…' : '全部下载'}}</view>
+      <view class="btn btn-primary {{checkingAll ? 'disabled' : ''}}" hover-class="tap-hover" bindtap="onCheckAll">{{checkingAll ? '正在逐项下载…' : '全部下载'}}</view>
     </view>
   </view>
 
@@ -34,7 +34,7 @@
     <view class="muted" wx:if="{{item.state === 'loading'}}">下载进度 {{item.progress}}%（按耗时估算，非真实字节进度）</view>
     <view class="notice" wx:if="{{item.error}}">{{item.error}}</view>
     <view class="btn-row">
-      <view class="btn btn-ghost {{item.state === 'loading' || item.state === 'ready' ? 'disabled' : ''}}" bindtap="onCheck" data-key="{{item.key}}">{{item.action}}</view>
+      <view class="btn btn-ghost {{item.state === 'loading' || item.state === 'ready' ? 'disabled' : ''}}" hover-class="tap-hover" bindtap="onCheck" data-key="{{item.key}}">{{item.action}}</view>
     </view>
   </view>
 
@@ -60,11 +60,11 @@
       <text class="quota-title">存储预警</text>
       <text class="quota-text">{{quotaText}}</text>
       <view class="btn-row">
-        <view class="btn btn-ghost" bindtap="onClearWrong">清空错题本</view>
-        <view class="btn btn-ghost" bindtap="onClearDaily">清空每日计数</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onClearWrong">清空错题本</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onClearDaily">清空每日计数</view>
       </view>
       <view class="btn-row" wx:if="{{quotaCanEscalate}}">
-        <view class="btn btn-danger" bindtap="onClearProgress">清空学习进度</view>
+        <view class="btn btn-danger" hover-class="tap-hover" bindtap="onClearProgress">清空学习进度</view>
       </view>
       <text class="quota-hint">清理只删除本机记录，不影响图鉴、收藏与设置。</text>
     </view>
@@ -79,8 +79,8 @@
     <view class="muted">仅在页面可见时运行；离开页面会自动停止。</view>
     <view class="notice">{{fpsText}}</view>
     <view class="btn-row">
-      <view class="btn btn-primary {{fpsRunning ? 'disabled' : ''}}" bindtap="onStartFps">{{fpsRunning ? '测量中…' : '开始 3 秒自测'}}</view>
-      <view class="btn btn-ghost" bindtap="onCopy">复制诊断报告</view>
+      <view class="btn btn-primary {{fpsRunning ? 'disabled' : ''}}" hover-class="tap-hover" bindtap="onStartFps">{{fpsRunning ? '测量中…' : '开始 3 秒自测'}}</view>
+      <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onCopy">复制诊断报告</view>
     </view>
   </view>
 </view>

@@ -9,7 +9,7 @@
     <view class="notice">进阶解锁条件：入门连续答对 2 次且间隔 ≥ 4 小时。</view>
   </view>
 
-  <view class="card" wx:for="{{items}}" wx:key="name" bindtap="onOpen" data-url="{{item.url}}">
+  <view class="card" wx:for="{{items}}" wx:key="name" hover-class="tap-hover" bindtap="onOpen" data-url="{{item.url}}">
     <view class="row">
       <text class="word">{{item.name}}</text>
       <text class="muted">进入 ›</text>
@@ -18,6 +18,6 @@
   </view>
 
   <view class="btn-row">
-    <view class="btn btn-ghost" bindtap="onBack">返回</view>
+    <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onBack">返回</view>
   </view>
 </view>

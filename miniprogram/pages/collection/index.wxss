@@ -22,12 +22,13 @@
   right: 0;
   bottom: 0;
   background: #ffffff;
-  border-radius: 22px 22px 0 0;
-  padding: 20px 18px 34px;
+  border-radius: 44rpx 44rpx 0 0;
+  /* 左右与上内边距随屏宽，底部保留 px 以与下面两条 env() 安全区覆盖值同单位衔接 */
+  padding: 40rpx 36rpx 34px;
   padding-bottom: calc(34px + constant(safe-area-inset-bottom));
   padding-bottom: calc(34px + env(safe-area-inset-bottom));
 }
 
 .sheet-body .btn {
-  margin-top: 16px;
+  margin-top: 32rpx;
 }

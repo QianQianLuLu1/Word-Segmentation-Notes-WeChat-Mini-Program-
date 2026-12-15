@@ -9,7 +9,7 @@
   </view>
 
   <view class="card">
-    <view class="row" bindtap="onToggleSeed">
+    <view class="row" hover-class="tap-hover" bindtap="onToggleSeed">
       <view class="col">
         <text class="word">离线种子卡</text>
         <text class="muted">{{seedCount}} 张 · 已合并 {{seedMerged}} 张到完整分片</text>
@@ -18,7 +18,7 @@
     </view>
     <block wx:if="{{seedExpanded}}">
       <view class="grid">
-        <view class="grid-item" wx:for="{{seedList}}" wx:for-item="card" wx:key="id" bindtap="onSelectSeed" data-id="{{card.id}}">
+        <view class="grid-item" wx:for="{{seedList}}" wx:for-item="card" wx:key="id" hover-class="tap-hover" bindtap="onSelectSeed" data-id="{{card.id}}">
           <view class="row">
             <text class="word">{{card.word}}</text>
             <text class="badge badge-{{card.rarity}}">{{card.rarity}}</text>
@@ -33,7 +33,7 @@
   </view>
 
   <view class="card" wx:for="{{shards}}" wx:key="name">
-    <view class="row" bindtap="onToggle" data-name="{{item.name}}">
+    <view class="row" hover-class="tap-hover" bindtap="onToggle" data-name="{{item.name}}">
       <view class="col">
         <text class="word">{{item.level}} · {{item.range}}</text>
         <text class="muted">{{item.words}} 词 · N {{item.rarity[0]}} / R {{item.rarity[1]}} / SR {{item.rarity[2]}} / SSR {{item.rarity[3]}}</text>
@@ -45,7 +45,7 @@
     <block wx:if="{{expanded === item.name}}">
       <view class="notice" wx:if="{{fallbackSeed === item.name}}">离线种子卡 · 该分片完整词库尚未下载，先展示已内置的部分</view>
       <view class="grid">
-        <view class="grid-item" wx:for="{{list}}" wx:key="id" bindtap="onSelect" data-id="{{item.id}}">
+        <view class="grid-item" wx:for="{{list}}" wx:key="id" hover-class="tap-hover" bindtap="onSelect" data-id="{{item.id}}">
           <view class="row">
             <text class="word">{{item.word}}</text>
             <text class="badge badge-{{item.rarity}}">{{item.rarity}}</text>
@@ -62,6 +62,7 @@
   <view class="notice" wx:if="{{error}}">{{error}}</view>
 
   <view class="sheet" wx:if="{{selected}}">
+    <!-- 全屏遮罩 + catchtouchmove 手势层：不作为可点击控件加点击态，避免整屏闪动 -->
     <view class="sheet-mask" bindtap="onClose" catchtouchmove="onSheetTouchMove"></view>
     <view class="sheet-body">
       <view class="row">
@@ -73,7 +74,7 @@
       <view class="muted">{{selected.example || '（该词条暂未匹配到开源例句）'}}</view>
       <view class="divider"></view>
       <view class="muted">难度分 {{selected.difficulty}} · {{selected.level}} · 已抽到 {{selected.count}} 次</view>
-      <view class="btn btn-ghost" bindtap="onClose">关闭</view>
+      <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onClose">关闭</view>
     </view>
   </view>
 </view>

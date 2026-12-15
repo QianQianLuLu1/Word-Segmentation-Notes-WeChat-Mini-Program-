@@ -14,9 +14,9 @@
       <view class="muted" wx:else>该词暂无开源例句</view>
 
       <view class="btn-row">
-        <view class="btn btn-ghost" bindtap="playWord">播放单词</view>
-        <view class="btn btn-primary" bindtap="startRecord">{{recording ? '停止录音' : '开始录音'}}</view>
-        <view class="btn btn-ghost {{recPath ? '' : 'disabled'}}" bindtap="playRecording">回放录音</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="playWord">播放单词</view>
+        <view class="btn btn-primary" hover-class="tap-hover" bindtap="startRecord">{{recording ? '停止录音' : '开始录音'}}</view>
+        <view class="btn btn-ghost {{recPath ? '' : 'disabled'}}" hover-class="tap-hover" bindtap="playRecording">回放录音</view>
       </view>
 
       <view class="notice" wx:if="{{permDenied}}">麦克风未授权，跟读不可用；可先听发音。</view>
@@ -24,12 +24,12 @@
       <view class="hint">自评，不是 AI 评分；录音仅存本机临时文件，不上传。</view>
 
       <view class="btn-row" wx:if="{{recPath && !judged}}">
-        <view class="btn btn-primary" bindtap="onSelf" data-like="1">像</view>
-        <view class="btn btn-ghost" bindtap="onSelf" data-like="0">不太像</view>
+        <view class="btn btn-primary" hover-class="tap-hover" bindtap="onSelf" data-like="1">像</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onSelf" data-like="0">不太像</view>
       </view>
       <view class="notice" wx:if="{{judged}}">{{feedback}}</view>
       <view class="btn-row" wx:if="{{judged}}">
-        <view class="btn btn-primary" bindtap="onNext">下一题</view>
+        <view class="btn btn-primary" hover-class="tap-hover" bindtap="onNext">下一题</view>
       </view>
     </view>
     <view class="muted">进阶每日上限 40 张（软上限）；跟读不参与精通判定。</view>
@@ -39,7 +39,7 @@
     <view class="title">本组完成</view>
     <view class="muted">自评“像” {{score}} / {{queue.length}}</view>
     <view class="btn-row">
-      <view class="btn btn-ghost" bindtap="onBack">返回</view>
+      <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onBack">返回</view>
     </view>
   </view>
 

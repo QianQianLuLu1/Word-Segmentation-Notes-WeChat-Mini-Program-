@@ -6,14 +6,14 @@
   <view class="empty" wx:elif="{{loadError}}">
     <view class="muted">词条加载失败：对应词库分包可能尚未下载完成，且该词不在离线种子卡中，请联网后重试。</view>
     <view class="btn-row">
-      <view class="btn btn-primary" bindtap="onRetry">重试</view>
-      <view class="btn btn-ghost" bindtap="onBackHome">回首页</view>
+      <view class="btn btn-primary" hover-class="tap-hover" bindtap="onRetry">重试</view>
+      <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onBackHome">回首页</view>
     </view>
   </view>
 
   <view class="empty" wx:elif="{{!card}}">
     <view class="muted">没有找到抽卡记录，可能已被清理。</view>
-    <view class="btn btn-primary" bindtap="onAgain">去抽一张</view>
+    <view class="btn btn-primary" hover-class="tap-hover" bindtap="onAgain">去抽一张</view>
   </view>
 
   <block wx:if="{{card}}">
@@ -22,6 +22,7 @@
         class="thumb {{idx === index ? 'active' : ''}}"
         wx:for="{{cards}}"
         wx:key="id"
+        hover-class="tap-hover"
         bindtap="onSelect"
         data-idx="{{index}}"
       >
@@ -38,7 +39,7 @@
       <view class="hero-word">{{card.word}}</view>
       <view class="hero-phonetic">{{card.phonetic}}</view>
       <view class="hero-zh">{{card.pos}} {{card.zh}}</view>
-      <view class="hero-ex" bindtap="onToggleExample">
+      <view class="hero-ex" hover-class="tap-hover" bindtap="onToggleExample">
         <block wx:if="{{showExample || policy.showExample}}">{{card.example}}</block>
         <block wx:else>点击查看例句</block>
       </view>
@@ -53,8 +54,8 @@
       </view>
       <view class="muted">{{statsText}}</view>
       <view class="btn-row">
-        <view class="btn btn-primary" bindtap="onAnswer" data-ok="1">认识</view>
-        <view class="btn btn-ghost" bindtap="onAnswer" data-ok="0">不认识</view>
+        <view class="btn btn-primary" hover-class="tap-hover" bindtap="onAnswer" data-ok="1">认识</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onAnswer" data-ok="0">不认识</view>
       </view>
       <view class="notice">
         入门只展示单词与中文释义；连续答对 2 次且两次间隔 ≥ 4 小时解锁进阶。
@@ -67,17 +68,17 @@
         <text class="muted">离线可用</text>
       </view>
       <view class="btn-row">
-        <view class="btn btn-ghost" bindtap="onPrev" wx:if="{{idx > 0}}">上一张</view>
-        <view class="btn btn-ghost" bindtap="onNext" wx:if="{{idx < cards.length - 1}}">下一张</view>
-        <view class="btn btn-primary" bindtap="onStudy">学习中心</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onPrev" wx:if="{{idx > 0}}">上一张</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onNext" wx:if="{{idx < cards.length - 1}}">下一张</view>
+        <view class="btn btn-primary" hover-class="tap-hover" bindtap="onStudy">学习中心</view>
       </view>
       <view class="btn-row">
-        <view class="btn btn-ghost" bindtap="onPlayAudio">播放发音 {{hasAudio ? '' : '（无）'}}</view>
-        <view class="btn btn-ghost {{hasAudio ? '' : 'disabled'}}" bindtap="onDictation">听写</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onPlayAudio">播放发音 {{hasAudio ? '' : '（无）'}}</view>
+        <view class="btn btn-ghost {{hasAudio ? '' : 'disabled'}}" hover-class="tap-hover" bindtap="onDictation">听写</view>
       </view>
       <view class="btn-row">
-        <view class="btn btn-ghost" bindtap="onAgain">再抽一张</view>
-        <view class="btn btn-ghost" bindtap="onBackHome">回首页</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onAgain">再抽一张</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onBackHome">回首页</view>
       </view>
     </view>
   </block>

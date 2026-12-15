@@ -1,4 +1,5 @@
 /* 全局设计令牌：来自 ui-ux-pro-max 检索结果（Claymorphism / 教育类），字体一律系统字族，无远程字体 */
+/* 单位口径见 docs/unit-policy.md：布局与字号随屏宽用 rpx，边框宽度 / 阴影 / 字距 / 与 Canvas 对齐的值保留 px */
 page {
   --color-primary: #4f46e5;
   --color-secondary: #818cf8;
@@ -11,37 +12,37 @@ page {
   background: var(--color-bg);
   color: var(--color-fg);
   font-family: -apple-system, "PingFang SC", "HarmonyOS Sans SC", "Noto Sans CJK SC", sans-serif;
-  font-size: 15px;
+  font-size: 30rpx;
   line-height: 1.5;
 }
 
 .page {
-  padding: 20px 18px 32px;
+  padding: 40rpx 36rpx 64rpx;
   box-sizing: border-box;
 }
 
 .title {
-  font-size: 24px;
+  font-size: 48rpx;
   font-weight: 700;
   letter-spacing: 1px;
 }
 
 .subtitle {
-  margin-top: 6px;
+  margin-top: 12rpx;
   color: var(--color-muted);
-  font-size: 13px;
+  font-size: 26rpx;
 }
 
 .card {
   background: var(--color-card);
-  border-radius: 18px;
-  padding: 16px;
+  border-radius: 36rpx;
+  padding: 32rpx;
   border: 3px solid #ffffff;
   box-shadow: 0 8px 0 rgba(79, 70, 229, 0.08), 0 12px 24px rgba(30, 27, 75, 0.06);
 }
 
 .card + .card {
-  margin-top: 14px;
+  margin-top: 28rpx;
 }
 
 .row {
@@ -58,19 +59,19 @@ page {
 }
 
 .row + .row {
-  margin-top: 12px;
+  margin-top: 24rpx;
 }
 
 .muted {
   color: var(--color-muted);
-  font-size: 13px;
+  font-size: 26rpx;
 }
 
 .btn {
-  min-height: 48px;
-  padding: 0 22px;
+  min-height: 96rpx;
+  padding: 0 44rpx;
   border-radius: 999px;
-  font-size: 16px;
+  font-size: 32rpx;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -96,12 +97,12 @@ page {
 
 .btn-row {
   display: flex;
-  margin-top: 16px;
+  margin-top: 32rpx;
 }
 
 /* flex 容器的 gap 在旧版 WebView 不生效，统一用相邻兄弟外边距表达间距 */
 .btn-row .btn + .btn {
-  margin-left: 12px;
+  margin-left: 24rpx;
 }
 
 .btn-row .btn {
@@ -112,11 +113,11 @@ page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 34px;
-  height: 22px;
-  padding: 0 8px;
+  min-width: 68rpx;
+  height: 44rpx;
+  padding: 0 16rpx;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 24rpx;
   font-weight: 700;
   color: #ffffff;
 }
@@ -129,7 +130,7 @@ page {
 .divider {
   height: 1px;
   background: var(--color-border);
-  margin: 14px 0;
+  margin: 28rpx 0;
 }
 
 .grid {
@@ -140,58 +141,65 @@ page {
 
 .grid-item {
   width: calc(50% - 5px);
-  margin-bottom: 10px;
+  margin-bottom: 20rpx;
   box-sizing: border-box;
   background: #ffffff;
-  border-radius: 14px;
-  padding: 12px;
+  border-radius: 28rpx;
+  padding: 24rpx;
   border: 2px solid var(--color-border);
 }
 
 .word {
-  font-size: 17px;
+  font-size: 34rpx;
   font-weight: 700;
 }
 
 .phonetic {
   color: var(--color-muted);
-  font-size: 12px;
-  margin-top: 2px;
+  font-size: 24rpx;
+  margin-top: 4rpx;
 }
 
 .zh {
-  font-size: 13px;
-  margin-top: 4px;
+  font-size: 26rpx;
+  margin-top: 8rpx;
 }
 
 .tag {
   display: inline-block;
-  font-size: 11px;
+  font-size: 22rpx;
   color: var(--color-muted);
   background: #eef2ff;
-  border-radius: 6px;
-  padding: 1px 6px;
-  margin-right: 6px;
+  border-radius: 12rpx;
+  padding: 2rpx 12rpx;
+  margin-right: 12rpx;
 }
 
 .notice {
-  font-size: 12px;
+  font-size: 24rpx;
   color: var(--color-muted);
   background: #f8faff;
   border: 1px dashed var(--color-border);
-  border-radius: 12px;
-  padding: 10px 12px;
-  margin-top: 12px;
+  border-radius: 24rpx;
+  padding: 20rpx 24rpx;
+  margin-top: 24rpx;
 }
 
 .input {
-  margin-top: 14px;
-  height: 48px;
-  padding: 0 14px;
+  margin-top: 28rpx;
+  height: 96rpx;
+  padding: 0 28rpx;
   border: 2px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: 24rpx;
   background: #f8faff;
-  font-size: 16px;
+  font-size: 32rpx;
+}
+
+/* 统一点击态：只做透明度 + 短过渡，不改背景色 / 不移位，避免布局跳动与主题色冲突。
+   注意保持在本文件 .disabled 之前，让 .disabled 的 0.45 透明度在按下时仍然生效。 */
+.tap-hover {
+  opacity: 0.82;
+  transition: opacity 120ms ease-out;
 }
 
 .disabled {
@@ -199,9 +207,9 @@ page {
 }
 
 /* 练习页通用 */
-.practice-zh { margin-top: 6px; font-size: 17px; font-weight: 600; }
+.practice-zh { margin-top: 12rpx; font-size: 34rpx; font-weight: 600; }
 .practice-word { font-size: 34rpx; font-weight: 700; letter-spacing: 1rpx; }
-.section-title { font-size: 16px; font-weight: 700; }
+.section-title { font-size: 32rpx; font-weight: 700; }
 .mono { font-family: "SF Mono", Menlo, Consolas, monospace; letter-spacing: 1px; }
 .empty { padding: 40rpx 0; text-align: center; color: #64748b; font-size: 26rpx; }
 .bar-row { display: flex; align-items: center; margin: 8rpx 0; }

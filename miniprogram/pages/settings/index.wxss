@@ -1,16 +1,16 @@
 .setting-name {
-  font-size: 15px;
+  font-size: 30rpx;
   font-weight: 600;
 }
 
 .mono {
-  font-size: 13px;
+  font-size: 26rpx;
   font-weight: 600;
 }
 
 .link {
-  font-size: 13px;
+  font-size: 26rpx;
   color: var(--color-primary);
   font-weight: 600;
-  padding: 6px 0 6px 12px;
+  padding: 12rpx 0 12rpx 24rpx;
 }

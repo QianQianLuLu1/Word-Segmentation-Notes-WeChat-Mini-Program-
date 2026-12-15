@@ -10,7 +10,7 @@
   ></canvas>
 
   <view class="topbar" style="padding-top: {{navTop}}px">
-    <view class="back" bindtap="onBack">‹</view>
+    <view class="back" hover-class="tap-hover" bindtap="onBack">‹</view>
     <view class="topbar-title">{{title}}</view>
     <view class="topbar-count" wx:if="{{mode === 'five'}}">{{revealed}} / {{count}}</view>
   </view>
@@ -39,10 +39,10 @@
   </scroll-view>
 
   <view class="actions">
-    <view class="action btn-ghost" bindtap="onOpen" wx:if="{{!fallback}}">直接开</view>
-    <view class="action btn-ghost" bindtap="onSkip" wx:if="{{!fallback}}">跳过</view>
-    <view class="action btn-ghost" bindtap="onAdvance" wx:if="{{mode === 'five' && showNext && !fallback}}">下一张</view>
-    <view class="action btn-primary" bindtap="onNext" wx:if="{{showNext}}">查看释义</view>
-    <view class="action btn-accent" bindtap="onAgain" wx:if="{{showNext}}">再抽一次</view>
+    <view class="action btn-ghost" hover-class="tap-hover" bindtap="onOpen" wx:if="{{!fallback}}">直接开</view>
+    <view class="action btn-ghost" hover-class="tap-hover" bindtap="onSkip" wx:if="{{!fallback}}">跳过</view>
+    <view class="action btn-ghost" hover-class="tap-hover" bindtap="onAdvance" wx:if="{{mode === 'five' && showNext && !fallback}}">下一张</view>
+    <view class="action btn-primary" hover-class="tap-hover" bindtap="onNext" wx:if="{{showNext}}">查看释义</view>
+    <view class="action btn-accent" hover-class="tap-hover" bindtap="onAgain" wx:if="{{showNext}}">再抽一次</view>
   </view>
 </view>

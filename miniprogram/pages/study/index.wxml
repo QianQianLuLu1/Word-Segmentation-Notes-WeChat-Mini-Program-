@@ -4,7 +4,7 @@
     <text class="muted">最高 mastery {{maxMastery}} / 3</text>
   </view>
 
-  <view class="mode" wx:for="{{modes}}" wx:key="key" data-key="{{item.key}}" bindtap="onOpenMode">
+  <view class="mode" wx:for="{{modes}}" wx:key="key" data-key="{{item.key}}" hover-class="tap-hover" bindtap="onOpenMode">
     <view class="row">
       <view class="mode-name">{{item.label}}</view>
       <view class="badge {{item.unlocked ? 'badge-R' : 'badge-N'}}">{{item.unlocked ? '已解锁' : '未解锁'}}</view>
@@ -33,13 +33,13 @@
       <view class="practice-zh">{{practice.zh}}</view>
       <view class="notice" wx:if="{{seedMode}}">离线种子卡 · 该词分片未就绪，完整词库联网后可加载</view>
       <view class="btn-row">
-        <view class="btn btn-primary" bindtap="onAnswer" data-ok="1">认识</view>
-        <view class="btn btn-ghost" bindtap="onAnswer" data-ok="0">不认识</view>
+        <view class="btn btn-primary" hover-class="tap-hover" bindtap="onAnswer" data-ok="1">认识</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onAnswer" data-ok="0">不认识</view>
       </view>
       <view class="btn-row">
-        <view class="btn btn-ghost" bindtap="onNextWord">换一个词</view>
-        <view class="btn btn-ghost" bindtap="onPlayAudio">播放发音</view>
-        <view class="btn btn-ghost {{hasAudio ? '' : 'disabled'}}" bindtap="onDictation">听写</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onNextWord">换一个词</view>
+        <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onPlayAudio">播放发音</view>
+        <view class="btn btn-ghost {{hasAudio ? '' : 'disabled'}}" hover-class="tap-hover" bindtap="onDictation">听写</view>
       </view>
       <view class="notice" wx:if="{{lastResult}}">{{lastResult}}</view>
       <view class="notice" wx:if="{{soft}}">已达今日上限 {{todayLimit}} 张，软上限：达到后提示，可继续。</view>
@@ -72,23 +72,23 @@
     </view>
     <view class="row">
       <text class="muted">进阶：拼写 / 跟读自评</text>
-      <view class="link" bindtap="onOpenSub" data-url="/pkg-study-pro/pages/install/index">打开</view>
+      <view class="link" hover-class="tap-hover" bindtap="onOpenSub" data-url="/pkg-study-pro/pages/install/index">打开</view>
     </view>
     <view class="row">
       <text class="muted">精通：听写 / 造句 / 辨析</text>
-      <view class="link" bindtap="onOpenSub" data-url="/pkg-study-master/pages/install/index">打开</view>
+      <view class="link" hover-class="tap-hover" bindtap="onOpenSub" data-url="/pkg-study-master/pages/install/index">打开</view>
     </view>
     <view class="row">
       <text class="muted">错题本（全部题型）</text>
-      <view class="link" bindtap="onOpenReview">打开</view>
+      <view class="link" hover-class="tap-hover" bindtap="onOpenReview">打开</view>
     </view>
     <view class="row">
       <text class="muted">卡面与特效资源包</text>
-      <view class="link" bindtap="onOpenSub" data-url="/pkg-cards/pages/install/index">打开</view>
+      <view class="link" hover-class="tap-hover" bindtap="onOpenSub" data-url="/pkg-cards/pages/install/index">打开</view>
     </view>
     <view class="row">
       <text class="muted">单词发音音频包（1,200 词）</text>
-      <view class="link" bindtap="onOpenSub" data-url="/pkg-audio-a/pages/install/index">打开</view>
+      <view class="link" hover-class="tap-hover" bindtap="onOpenSub" data-url="/pkg-audio-a/pages/install/index">打开</view>
     </view>
   </view>
 </view>

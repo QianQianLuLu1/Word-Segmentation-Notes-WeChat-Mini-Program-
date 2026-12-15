@@ -3,6 +3,6 @@
   <view class="muted">{{desc}}</view>
   <view class="notice">本分包只存放词库分片，页面仅用于分包占位与离线预取入口。</view>
   <view class="btn-row">
-    <view class="btn btn-ghost" bindtap="onBack">返回</view>
+    <view class="btn btn-ghost" hover-class="tap-hover" bindtap="onBack">返回</view>
   </view>
 </view>

@@ -1,41 +1,41 @@
 .hero {
-  padding: 18px 4px 10px;
+  padding: 36rpx 8rpx 20rpx;
 }
 
 .hero-title {
-  font-size: 30px;
+  font-size: 60rpx;
   font-weight: 800;
   letter-spacing: 2px;
 }
 
 .hero-sub {
-  margin-top: 4px;
+  margin-top: 8rpx;
   color: var(--color-muted);
-  font-size: 14px;
+  font-size: 28rpx;
 }
 
 .hero-tags {
-  margin-top: 10px;
+  margin-top: 20rpx;
   display: flex;
 }
 
 .hero-tag + .hero-tag {
-  margin-left: 8px;
+  margin-left: 16rpx;
 }
 
 .hero-tag {
-  font-size: 11px;
+  font-size: 22rpx;
   color: var(--color-primary);
   background: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  padding: 2px 10px;
+  padding: 4rpx 20rpx;
 }
 
 .stats {
   display: flex;
   justify-content: space-between;
-  margin-top: 8px;
+  margin-top: 16rpx;
 }
 
 .stat {
@@ -44,24 +44,24 @@
 }
 
 .stat-num {
-  font-size: 22px;
+  font-size: 44rpx;
   font-weight: 700;
   color: var(--color-primary);
 }
 
 .stat-label {
-  font-size: 11px;
+  font-size: 22rpx;
   color: var(--color-muted);
-  margin-top: 2px;
+  margin-top: 4rpx;
 }
 
 .section-title {
-  font-size: 16px;
+  font-size: 32rpx;
   font-weight: 700;
 }
 
 .mono {
-  font-size: 13px;
+  font-size: 26rpx;
   font-weight: 600;
   color: var(--color-fg);
 }

@@ -1,15 +1,15 @@
 .dots {
   display: flex;
-  margin: 10px 0;
+  margin: 20rpx 0;
 }
 
 .dot + .dot {
-  margin-left: 8px;
+  margin-left: 16rpx;
 }
 
 .dot {
-  width: 14px;
-  height: 14px;
+  width: 28rpx;
+  height: 28rpx;
   border-radius: 50%;
   background: #e2e8f0;
 }
