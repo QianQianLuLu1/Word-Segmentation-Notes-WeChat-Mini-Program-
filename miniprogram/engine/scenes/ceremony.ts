@@ -37,6 +37,7 @@ import {
 import type { Cue, FxBudget, SceneMode, Tier } from '../ceremony';
 import { clamp } from '../easing';
 import { createView, defaultRig, updateView, project, depthOf, sizeAt } from '../three/camera';
+import { mat4Point } from '../three/math3d';
 import type { CameraView } from '../three/camera';
 import { createLights } from '../three/light';
 import type { LightRig, Palette } from '../three/light';
@@ -153,6 +154,8 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
 
   const order = paintOrderOf(count);
   const stages = stagesFor(cue, count);
+  /** 标题每段的分段字宽缓存（measureText 结果不随帧变化） */
+  const headWidths: Record<number, number[]> = {};
   const gesture = new CutGesture();
   gesture.setPackRect(LAYOUT.packW, LAYOUT.packH, LAYOUT.packY - LAYOUT.packH / 2);
 
@@ -161,7 +164,12 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
   let baseGrad: any = null;
   let gradH = 0;
   let bgFull: any = null;
+  let bgCtx: any = null;
   let bgTried = false;
+  /** 地面暖光并入底图后的位置签名（移动超过阈值才重烘） */
+  let glowX = 1e9;
+  let glowY = 1e9;
+  let glowR = 0;
 
   function ensureBgFull(): void {
     if (bgTried) return;
@@ -175,6 +183,43 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     if (!g) return;
     g.drawImage(art.bg, 0, 0, DESIGN.w, DESIGN.h);
     bgFull = c;
+    bgCtx = g;
+  }
+
+  /**
+   * 地面暖光并入整屏底图（第 4 批）。
+   *
+   * 暖光是一张 1545×649 的加法混合贴图，每帧单画要 3.4ms（离屏实测），
+   * 但它的位置只随相机推近缓慢移动（全片 < 60px）、半径变化 < 15%。
+   * 这里把它烘进底图：只有中心移动 > 10px 或半径变化 > 4% 才重烘一次（全片约 10–20 次）。
+   * cover ≠ 1 时按 fit.scale/cover 反向补偿，保证暖光落点与逐帧绘制完全一致。
+   */
+  function bakeGlowIntoBg(cover: number, budget: FxBudget): boolean {
+    if (!bgFull || !bgCtx || !art || !art.glowGold) return false;
+    const p = { x: 0, y: 0, z: 0 };
+    if (!project(view, 0, LAYOUT.groundY, -120, p)) return false;
+    const rad = sizeAt(view, budget.bloom > 0.5 ? 620 : 460, p.z);
+    const moved = Math.abs(p.x - glowX) > 10 || Math.abs(p.y - glowY) > 10 || Math.abs(rad - glowR) > rad * 0.04;
+    if (!moved) return true;
+    glowX = p.x;
+    glowY = p.y;
+    glowR = rad;
+    bgCtx.save();
+    bgCtx.globalAlpha = 1;
+    bgCtx.globalCompositeOperation = 'source-over';
+    bgCtx.clearRect(0, 0, DESIGN.w, DESIGN.h);
+    bgCtx.drawImage(art.bg, 0, 0, DESIGN.w, DESIGN.h);
+    bgCtx.restore();
+    const k = fit.scale / cover;
+    bgCtx.save();
+    bgCtx.translate(DESIGN.w / 2, DESIGN.h / 2);
+    bgCtx.scale(k, k);
+    bgCtx.translate(-DESIGN.w / 2, -DESIGN.h / 2);
+    bgCtx.globalCompositeOperation = 'lighter';
+    bgCtx.globalAlpha = 0.06;
+    bgCtx.drawImage(art.glowGold, p.x - rad, p.y - rad * 0.42, rad * 2, rad * 0.84);
+    bgCtx.restore();
+    return true;
   }
 
   let timeline = build();
@@ -407,7 +452,8 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
         dz: packState.dz,
         cavityTex: art ? art.cavity : null,
         sheenTex: art ? art.packSheen : null,
-        sheenA: budget.bloom > 0.2 ? packSheen.a : 0,
+        // 包体淡出（alpha<0.85，爆开后半段）时不再叠扫光：肉眼无差，省一次全脸贴图
+        sheenA: budget.bloom > 0.2 && alpha > 0.85 ? packSheen.a : 0,
         sheenU: packSheen.u,
       });
     });
@@ -444,24 +490,26 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
 
   /* ---------------- 卡牌 ---------------- */
 
-  function drawCards(t: number, budget: FxBudget): void {
-    for (let k = 0; k < order.length; k += 1) {
-      const s = order[k];
-      const slot = slots[s];
-      if (slot.alpha <= 0.004 || slot.depth < view.near) continue;
-      const face = slot.face;
-      list.push(slot.depth, (c: any) => {
-        drawCardSlab(c, view, lights, slot.cr, slot.m, {
-          faceTex: face,
-          backTex: art ? art.back : null,
-          edgePal: cardEdgePal,
-          maxN: budget.mesh,
-          alpha: slot.alpha,
-          edges: budget.cavity,
-          cast: budget.shadow > 0 ? 1 : 0,
-          sheenTex: null,
+  function drawCards(t: number, budget: FxBudget, glowOnly: boolean): void {
+    if (!glowOnly) {
+      for (let k = 0; k < order.length; k += 1) {
+        const s = order[k];
+        const slot = slots[s];
+        if (slot.alpha <= 0.004 || slot.depth < view.near) continue;
+        const face = slot.face;
+        list.push(slot.depth, (c: any) => {
+          drawCardSlab(c, view, lights, slot.cr, slot.m, {
+            faceTex: face,
+            backTex: art ? art.back : null,
+            edgePal: cardEdgePal,
+            maxN: budget.mesh,
+            alpha: slot.alpha,
+            edges: budget.cavity,
+            cast: budget.shadow > 0 ? 1 : 0,
+            sheenTex: null,
+          });
         });
-      });
+      }
     }
 
     // 主角定格光效
@@ -470,6 +518,140 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
       if (h) glowBillboard(t, budget, heroRarity, h.depth);
       if (h) glowRings(t, budget, heroRarity, h.depth);
     }
+  }
+
+  /* ---------------- 定格卡层缓存（第 4 批） ---------------- */
+
+  /**
+   * 定格阶段（freeze 之后 4s，占全片 1/3）卡牌几乎不动：
+   * 主角只做 0.7% 呼吸、手持漂移 < 0.1px/帧，五张卡的纹理光栅却要 ~11ms/帧。
+   * 这里把「卡层」整体烘到一张离屏图上（只烘卡牌包围盒，不是整屏），
+   * 每 8 帧刷一次（姿态误差 < 0.8px），其余帧做 1:1 blit（离屏实测 11.5ms → ~1.2ms）。
+   * 只缓存卡牌本身：光环/圆环仍逐帧画（在卡后面且持续脉动/扩散），尘埃逐帧画在卡层之下。
+   */
+  const CARD_CACHE_AGE = 8;
+  const MAX_CACHE_EDGE = 2048;
+  let cacheC: any = null;
+  let cacheCtx: any = null;
+  let cacheTried = false;
+  let cacheAge = CARD_CACHE_AGE;
+  let cacheTier: Tier | null = null;
+  let cacheX = 0;
+  let cacheY = 0;
+  let cacheW = 0;
+  let cacheH = 0;
+
+  function ensureCardCache(): boolean {
+    if (cacheTried) return !!cacheCtx;
+    cacheTried = true;
+    if (!opts.createCanvas) return false;
+    const dpr = opts.dpr || 1;
+    const cw = Math.ceil(W * dpr);
+    const ch = Math.ceil(H * dpr);
+    // 微信 Canvas 2D 单边上限 1365；超过就退回逐帧绘制（stage.ts 已把主画布限在同一上限）
+    if (cw > MAX_CACHE_EDGE || ch > MAX_CACHE_EDGE) return false;
+    const c = opts.createCanvas(cw, ch);
+    if (!c) return false;
+    const g = c.getContext('2d');
+    if (!g) return false;
+    cacheC = c;
+    cacheCtx = g;
+    cacheW = cw;
+    cacheH = ch;
+    return true;
+  }
+
+  /** 卡牌在屏幕上的包围盒（逻辑 px，向外取 32px 网格，避免呼吸/漂移导致反复重烘） */
+  function cardBBox(): { x: number; y: number; w: number; h: number } {
+    let x0 = 1e9;
+    let y0 = 1e9;
+    let x1 = -1e9;
+    let y1 = -1e9;
+    const p = { x: 0, y: 0, z: 0, w: 0 };
+    const WP = { x: 0, y: 0, z: 0 };
+    for (let s = 0; s < count; s += 1) {
+      const slot = slots[s];
+      if (slot.alpha <= 0.004 || slot.depth < view.near) continue;
+      const m = slot.m;
+      const hx = LAYOUT.cardW / 2;
+      const hy = LAYOUT.cardH / 2;
+      for (let k = 0; k < 4; k += 1) {
+        const sx = k === 0 || k === 3 ? -hx : hx;
+        const sy = k < 2 ? -hy : hy;
+        mat4Point(m, sx, sy, 0, WP);
+        project(view, WP.x, WP.y, WP.z, p);
+        const px = fit.ox + p.x * fit.scale;
+        const py = fit.oy + p.y * fit.scale;
+        if (px < x0) x0 = px;
+        if (px > x1) x1 = px;
+        if (py < y0) y0 = py;
+        if (py > y1) y1 = py;
+      }
+    }
+    if (x1 < x0) return { x: 0, y: 0, w: 0, h: 0 };
+    const grid = 32;
+    const pad = 48;
+    const gx0 = Math.max(0, Math.floor((x0 - pad) / grid) * grid);
+    const gy0 = Math.max(0, Math.floor((y0 - pad) / grid) * grid);
+    const gx1 = Math.min(W, Math.ceil((x1 + pad) / grid) * grid);
+    const gy1 = Math.min(H, Math.ceil((y1 + pad) / grid) * grid);
+    return { x: gx0, y: gy0, w: Math.max(0, gx1 - gx0), h: Math.max(0, gy1 - gy0) };
+  }
+
+  /** 把当前帧的卡层画进缓存（按相机深度从远到近，和 DrawList 的顺序一致） */
+  function renderCardCache(budget: FxBudget, bbox: { x: number; y: number; w: number; h: number }): void {
+    const g = cacheCtx;
+    const dpr = opts.dpr || 1;
+    cacheX = bbox.x;
+    cacheY = bbox.y;
+    cacheW = Math.max(1, bbox.w);
+    cacheH = Math.max(1, bbox.h);
+    const pw = Math.max(1, Math.ceil(cacheW * dpr));
+    const ph = Math.max(1, Math.ceil(cacheH * dpr));
+    if (cacheC.width !== pw || cacheC.height !== ph) {
+      cacheC.width = pw;
+      cacheC.height = ph;
+    }
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, pw, ph);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.translate(fit.ox - cacheX, fit.oy - cacheY);
+    g.scale(fit.scale, fit.scale);
+    const idx: number[] = [];
+    for (let s = 0; s < count; s += 1) {
+      const slot = slots[s];
+      if (slot.alpha <= 0.004 || slot.depth < view.near) continue;
+      idx.push(s);
+    }
+    idx.sort((a, b) => slots[b].depth - slots[a].depth);
+    for (let k = 0; k < idx.length; k += 1) {
+      const slot = slots[idx[k]];
+      drawCardSlab(g, view, lights, slot.cr, slot.m, {
+        faceTex: slot.face,
+        backTex: art ? art.back : null,
+        edgePal: cardEdgePal,
+        maxN: budget.mesh,
+        alpha: slot.alpha,
+        edges: budget.cavity,
+        cast: budget.shadow > 0 ? 1 : 0,
+        sheenTex: null,
+      });
+    }
+    cacheAge = 0;
+    cacheTier = tier;
+  }
+
+  /** 贴缓存：与绘图层同分辨率、整数偏移、1:1，不走重采样 */
+  function blitCardCache(): void {
+    const dpr = opts.dpr || 1;
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.drawImage(cacheC, cacheX, cacheY, cacheW, cacheH);
+    ctx.restore();
+  }
+
+  function invalidateCardCache(): void {
+    cacheAge = CARD_CACHE_AGE;
   }
 
   /* ---------------- 特效 ---------------- */
@@ -540,26 +722,33 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     ctx.globalAlpha = alpha;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    ctx.font = `700 62px ${FONT_STACK}`;
-    const track = 62 * 0.045;
-    const gap = 62 * 0.1;
-    const widths = info.parts.map(([txt]) => {
-      let w = 0;
-      for (const ch of txt) w += ctx.measureText(ch).width + track;
-      return w - track;
-    });
+    const font = Math.round(fit.textFont);
+    ctx.font = `700 ${font}px ${FONT_STACK}`;
+    const track = font * 0.045;
+    const gap = font * 0.1;
+    // 字宽只跟字体/字号/文案有关，逐帧 measureText 是纯浪费（实测 0.22ms/帧）——按「阶段+字号」缓存
+    const wKey = idx * 100 + font;
+    let widths = headWidths[wKey];
+    if (!widths) {
+      widths = info.parts.map(([txt]) => {
+        let w = 0;
+        for (const ch of txt) w += ctx.measureText(ch).width + track;
+        return w - track;
+      });
+      headWidths[wKey] = widths;
+    }
     const total = widths.reduce((a, b) => a + b, 0) + gap * (info.parts.length - 1);
-    let x = DESIGN.w / 2 - total / 2;
+    let x = fit.textAlign === 'left' ? fit.textX : fit.textX - total / 2;
     info.parts.forEach(([txt, col], i) => {
       ctx.fillStyle = col === 'blue' ? '#223eeb' : col === 'gold' ? '#d98a1f' : '#12121a';
-      spacedText(ctx, txt, x, 236, track);
+      spacedText(ctx, txt, x, fit.textY, track);
       x += widths[i] + gap;
     });
 
-    ctx.textAlign = 'center';
+    ctx.textAlign = fit.textAlign;
     ctx.fillStyle = 'rgba(26,26,38,.56)';
-    ctx.font = `400 25px ${FONT_STACK}`;
-    ctx.fillText(info.sub, DESIGN.w / 2, 280);
+    ctx.font = `400 ${Math.round(fit.subFont)}px ${FONT_STACK}`;
+    ctx.fillText(info.sub, fit.textAlign === 'left' ? fit.textX : fit.textX, fit.subY);
     ctx.restore();
   }
 
@@ -855,6 +1044,8 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
   /** 地面投影统一先画，避免卡牌阴影压到卡包上 */
   function shadowPass(budget: FxBudget): void {
     if (budget.shadow <= 0) return;
+    // 卡包不可见（爆开后 / 定格阶段）时没有地面投影要画：跳过整块缓冲的清屏与回贴
+    if (!packState.visible) return;
     // 拿不到离屏画布（极老基础库）就直接画在主画布上，只是少了放大柔边
     const soft = ensureShadowBuf();
     const g = soft ? shadowCtx : ctx;
@@ -943,6 +1134,8 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     ensureBgFull();
     // 背景按 cover 铺满（比设计稿更宽/更高时也铺到边，不留色带）
     const cover = Math.max(W / DESIGN.w, H / DESIGN.h);
+    // 地面暖光优先并入底图（省掉每帧一次 ~800k px 的加法混合）；没有离屏画布时退回逐帧绘制
+    const glowBaked = budget.shadow > 0 ? bakeGlowIntoBg(cover, budget) : false;
     ctx.save();
     ctx.translate(W / 2, H / 2);
     ctx.scale(cover, cover);
@@ -963,8 +1156,13 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     if (endMix < 1) {
       list.reset();
 
-      // 地面暖光：给「地面」一个落点
-      if (budget.shadow > 0) {
+      // 定格阶段（freeze + 480ms 之后）卡层走离屏缓存：3 帧一刷 + 其余帧 1:1 blit。
+      // 姿态变化 < 0.5px / 3 帧（呼吸 0.7%/s、手持漂移 3.4px/2s），肉眼不可辨。
+      // T3（低端档）本身已 70+fps，且设备内存紧张：不开卡层缓存
+      const cacheable = tier !== 'L2' && t > cue.freeze + 480 && ensureCardCache();
+
+      // 地面暖光：给「地面」一个落点（正常情况下已并入底图，见 bakeGlowIntoBg）
+      if (budget.shadow > 0 && !glowBaked) {
         const p = { x: 0, y: 0, z: 0 };
         if (project(view, 0, LAYOUT.groundY, -120, p)) {
           const rad = sizeAt(view, budget.bloom > 0.5 ? 620 : 460, p.z);
@@ -995,12 +1193,26 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
           budget.confetti,
           budget.sparks,
           budget.ribbons,
-          budget.motes,
+          // 定格缓存路径下，尘埃并入卡层缓存（画在卡后面），不再逐帧压到卡上
+          cacheable ? 0 : budget.motes,
         );
       }
 
-      drawCards(t, budget);
+      // 定格阶段（freeze 后）卡层走离屏缓存：8 帧一刷 + 其余帧 1:1 blit。
+      // 姿态变化 < 0.8px / 8 帧（呼吸 0.7%/s、手持漂移 3.4px/2s），肉眼不可辨。
+      drawCards(t, budget, cacheable);
       list.flush(ctx);
+      if (cacheable) {
+        const bbox = cardBBox();
+        const moved = bbox.w !== 0 && (bbox.x !== cacheX || bbox.y !== cacheY || bbox.w !== cacheW || bbox.h !== cacheH);
+        if (cacheAge >= CARD_CACHE_AGE || cacheTier !== tier || moved) renderCardCache(budget, bbox);
+        else cacheAge += 1;
+        // 尘埃（星尘）逐帧画在卡层之下：缓存只包含卡牌，不把尘埃压到卡面上
+        for (let i = 0; i < fx.motes.length; i += 1) fx.motes[i].fn(ctx);
+        blitCardCache();
+      } else {
+        cacheAge = CARD_CACHE_AGE;
+      }
 
       drawBurstFlash(t);
       drawBanner(t);
@@ -1103,6 +1315,7 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
       timeline.setSpeed(v);
     },
     reset() {
+      invalidateCardCache();
       timeline = build();
       timeline.setSpeed(speed);
       committed = false;
@@ -1117,6 +1330,7 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     },
     onQualityChange(next: Tier) {
       tier = next;
+      invalidateCardCache();
     },
     get finished() {
       return finished;

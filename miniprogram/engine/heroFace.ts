@@ -96,7 +96,8 @@ function bakeFace(opts: HeroFaceOpts): any {
 
 /**
  * 在结果页的 canvas 上画一帧 3D 卡面。
- * 返回 false 表示环境不支持（调用方保留 CSS 渐变卡面即可）。
+ * 返回 false 表示环境不支持（没有 2d canvas / 离屏画布创建失败）。
+ * 调用方必须「隐藏平面卡面」（.is-3d-off），不能保留 CSS 渐变卡 —— 否则会把 2D 画面带回来。
  */
 export function paintHeroFace(ctx: any, opts: HeroFaceOpts): boolean {
   if (!ctx || !opts || opts.width <= 0 || opts.height <= 0) return false;

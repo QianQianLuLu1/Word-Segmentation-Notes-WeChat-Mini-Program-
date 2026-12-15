@@ -1,0 +1,8 @@
+01-rest.png vs 01-rest.png: mean=0.00 max=0 >8=0.00%
+02-tear.png vs 02-tear.png: mean=0.00 max=0 >8=0.00%
+03-burst.png vs 03-burst.png: mean=0.00 max=31 >8=0.01%
+04-rise.png vs 04-rise.png: mean=0.00 max=23 >8=0.01%
+05-flip.png vs 05-flip.png: mean=0.00 max=0 >8=0.00%
+06-fan.png vs 06-fan.png: mean=0.00 max=0 >8=0.00%
+07-freeze.png vs 07-freeze.png: mean=0.11 max=46 >8=0.11%
+08-ssr.png vs 08-ssr.png: mean=0.12 max=46 >8=0.11%

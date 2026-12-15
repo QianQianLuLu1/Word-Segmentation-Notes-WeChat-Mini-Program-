@@ -31,7 +31,7 @@
       </view>
     </view>
 
-    <view class="hero-card rarity-{{card.rarity}} {{hero3d ? 'is-3d' : ''}}">
+    <view class="hero-card rarity-{{card.rarity}} {{hero3d ? 'is-3d' : ''}} {{hero3dOff ? 'is-3d-off' : ''}}">
       <canvas type="2d" id="heroFace" class="hero-face"></canvas>
       <view class="row">
         <text class="hero-level">{{card.level}}</text>

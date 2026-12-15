@@ -1,0 +1,48 @@
+### windows L0
+=== L0（含剖析开销）frames=732 avg=20.51ms p95=34.70ms ===
+   0s  n= 48 avg=17.14 p95=27.14
+   1s  n= 60 avg=26.48 p95=34.70
+   2s  n= 60 avg=34.77 p95=37.66
+   3s  n= 60 avg=21.00 p95=24.01
+   4s  n= 60 avg=21.50 p95=26.78
+   5s  n= 60 avg=22.13 p95=27.09
+   6s  n= 60 avg=23.40 p95=33.69
+   7s  n= 60 avg=17.90 p95=32.97
+   8s  n= 60 avg=13.81 p95=31.56
+   9s  n= 60 avg=10.99 p95=28.82
+  10s  n= 60 avg=18.44 p95=34.32
+  11s  n= 60 avg=18.55 p95=25.45
+  12s  n= 24 avg=18.68 p95=20.99
+
+### trace 1984ms（撕口/爆开）
+=== trace L0 t≈2000ms total=46.56ms（含调用点抓取开销） ===
+  drawImage|pack|engine/three/texture.ts:334:7)|921px n=  4 4.98ms
+  drawImage|card|engine/three/texture.ts:334:7)|301px n=  8 4.00ms
+  drawImage|pack|engine/three/texture.ts:334:7)|461px n=  2 2.86ms
+  drawImage|stage|engine/scenes/ceremony.ts:1142:21)|0px n=  1 2.75ms
+  drawImage|card|engine/three/texture.ts:334:7)|901px n=  2 1.53ms
+  clip|pack|engine/three/texture.ts:331:7)|        n=  6 1.51ms
+  stroke|card|engine/three/card.ts:328:7)|         n=  5 1.32ms
+  stroke|card|engine/three/card.ts:309:11)|        n=  5 1.27ms
+  clip|card|engine/three/texture.ts:331:7)|        n= 10 1.02ms
+  fill|confetti|engine/three/particles3d.ts:210:11)|1k n=108 0.82ms
+  stroke|ribbon|engine/three/particles3d.ts:328:11)| n= 10 0.64ms
+  clip|pack|engine/three/texture.ts:151:9)|        n=  3 0.63ms
+  stroke|pack|engine/three/pack.ts:482:9)|         n=  1 0.50ms
+  fill|pack|engine/three/pack.ts:242:7)|345k       n=  1 0.48ms
+  drawImage|stage|engine/scenes/ceremony.ts:1095:13)|665px n=  1 0.48ms
+  fill|pack|engine/three/pack.ts:535:9)|12k        n=  3 0.45ms
+  fill|confetti|engine/three/particles3d.ts:210:11)|0k n=108 0.45ms
+  stroke|pack|engine/three/pack.ts:489:11)|        n=  1 0.41ms
+
+### trace 9000ms（定格）
+=== trace L0 t≈9002ms total=42.93ms（含调用点抓取开销） ===
+  drawImage|other|engine/scenes/ceremony.ts:365:9|893px n=  1 4.18ms
+  drawImage|stage|engine/scenes/ceremony.ts:1142:21)|0px n=  1 2.95ms
+  stroke|other|engine/scenes/ceremony.ts:403:11|   n=  3 2.52ms
+  drawImage|stage|engine/scenes/ceremony.ts:649:9)|1080px n=  1 1.60ms
+  fill|stage|engine/scenes/ceremony.ts:833:9)|34k  n=  1 0.19ms
+  stroke|stage|engine/scenes/ceremony.ts:838:9)|   n=  1 0.14ms
+  fill|stage|engine/three/particles3d.ts:360:11)|0k n= 30 0.02ms
+  fill|stage|engine/scenes/ceremony.ts:845:9)|1k   n=  1 0.01ms
+  fill|stage|engine/three/particles3d.ts:360:11)|1k n=  4 0.00ms

@@ -91,6 +91,18 @@ export function drawPlanarTexture(
     nv = 1;
   }
 
+  // 屏幕面积上限（第 4 批）：细分的目的是把仿射误差压到 1px，
+  // 但当整片在屏幕上只占几万像素时（典型：翻转到 90° 的封口条被压成一条窄边），
+  // 每格不足 1px 的误差本来就看不出来。
+  // 旧规则只看边长差，会给这种窄条切到 6×4=24 格、再拆成 48 个带裁剪的 drawImage，
+  // 单帧 18.7ms 换 0 视觉收益（离屏实测）；这里按面积给格数封顶。
+  const areaCells = Math.max(1, Math.min(cap * cap, Math.ceil(area / 22000)));
+  while (nu * nv > areaCells) {
+    if (nu >= nv && nu > 1) nu -= 1;
+    else if (nv > 1) nv -= 1;
+    else break;
+  }
+
   // 局部网格 → 屏幕
   const du = 1 / nu;
   const dv = 1 / nv;
@@ -144,6 +156,9 @@ export function drawPlanarTexture(
   const th = tex.height;
   const tu = (tx1 - tx0) / nu;
   const tv = (ty1 - ty0) / nv;
+  // 只有一格时不需要逐格裁剪：四角就是真实投影角点，直接一次仿射铺满，
+  // 靠外层 clip（若有）收边。省掉的是一次 40+ 点路径的 AA 裁剪。
+  const single = nu === 1 && nv === 1;
 
   for (let j = 0; j < nv; j += 1) {
     for (let i = 0; i < nu; i += 1) {
@@ -179,7 +194,7 @@ export function drawPlanarTexture(
       const devX = ax + cx - bx - ddx;
       const devY = ay + cy - by - ddy;
       if (devX * devX + devY * devY <= 0.64) {
-        drawQuad(ctx, tex, sx, sy, tu, tv, ax, ay, bx, by, ddx, ddy);
+        drawQuad(ctx, tex, sx, sy, tu, tv, ax, ay, bx, by, ddx, ddy, !single);
       } else {
         drawTri(ctx, tex, sx, sy, tu, tv, 0, 0, 1, 0, 0, 1, ax, ay, bx, by, ddx, ddy);
         drawTri(ctx, tex, sx, sy, tu, tv, 1, 0, 1, 1, 0, 1, bx, by, cx, cy, ddx, ddy);
@@ -189,6 +204,7 @@ export function drawPlanarTexture(
   }
 
   ctx.restore();
+  if ((globalThis as any).__TEXLOG__) (globalThis as any).__TEXLOG__.push({ tex: tex.width + 'x' + tex.height, nu, nv, cells, area: Math.round(area), dev: Math.round(Math.hypot(x10 + x01 - x11 - x00, y10 + y01 - y11 - y00)), wTop: Math.round(wTop), wBot: Math.round(wBot), hL: Math.round(hL), hR: Math.round(hR) });
   return cells;
 }
 
@@ -218,6 +234,7 @@ function drawQuad(
   y1: number,
   x3: number,
   y3: number,
+  doClip: boolean,
 ): void {
   const a = (x1 - x0) / sw;
   const b = (y1 - y0) / sw;
@@ -225,6 +242,16 @@ function drawQuad(
   const d = (y3 - y0) / sh;
   const e = x0 - a * sx - c * sy;
   const f = y0 - b * sx - d * sy;
+
+  if (!doClip) {
+    // 单格：不裁剪、不外扩源矩形，四角已是精确投影点，边缘由外层 clip / 卡缘补画
+    ctx.save();
+    ctx.transform(a, b, c, d, e, f);
+    ctx.drawImage(tex, sx, sy, sw, sh, sx, sy, sw, sh);
+    ctx.restore();
+    return;
+  }
+
   const x2 = x1 + x3 - x0;
   const y2 = y1 + y3 - y0;
   const mx = (x1 + x3) / 2;

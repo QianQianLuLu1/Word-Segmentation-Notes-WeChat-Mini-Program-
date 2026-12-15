@@ -234,6 +234,28 @@ if (!/from\s*['"]\.\/ceremony['"]/.test(fiveSrc) || !/createCeremonyScene/.test(
 }
 
 /* ------------------------------------------------------------------ *
+ * 5c. 结果页 3D 卡面失败兜底：必须「明确隐藏」平面卡，不得回落 2D 渐变卡
+ * ------------------------------------------------------------------ */
+const resultTs = join(MP, 'pages/result/index.ts');
+const resultWxml = join(MP, 'pages/result/index.wxml');
+const resultWxss = join(MP, 'pages/result/index.wxss');
+if (!existsSync(resultTs) || !existsSync(resultWxml) || !existsSync(resultWxss)) {
+  fail('结果页', 'pages/result/index.{ts,wxml,wxss} 缺失');
+} else {
+  const ts = stripComments(read(resultTs));
+  if (!/hero3dOff/.test(ts)) fail('结果页', '缺少 hero3dOff 状态：3D 卡面失败时必须隐藏平面卡面');
+  if (!/setData\(\{\s*hero3dOff:\s*true/.test(ts)) {
+    fail('结果页', '3D 卡面失败路径没有置 hero3dOff=true（会回落到 2D 渐变卡）');
+  }
+  if (!/paintHeroFace\s*\(/.test(ts)) fail('结果页', '结果页必须用 engine/heroFace.ts 画 3D 卡面');
+  if (!/is-3d-off/.test(read(resultWxml))) fail('结果页', 'wxml 没有把 hero3dOff 接到 is-3d-off 类');
+  if (!/\.hero-card\.is-3d-off\s*\{[^}]*background:\s*transparent/.test(read(resultWxss))) {
+    fail('结果页', '.hero-card.is-3d-off 必须把平面卡面背景去掉（background: transparent）');
+  }
+  note('结果页兜底：3D 卡面失败 → .is-3d-off 隐藏平面卡（不回落到 2D）');
+}
+
+/* ------------------------------------------------------------------ *
  * 输出
  * ------------------------------------------------------------------ */
 console.log('=== 拆卡画面 3D-only 门禁 ===');

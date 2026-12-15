@@ -21,7 +21,7 @@ import {
   depthOf,
   sizeAt,
 } from '../miniprogram/engine/three/camera.ts';
-import { fitFor, rectInsideCanvas, designToScreenX, screenToDesignX, DESIGN_W, DESIGN_H } from '../miniprogram/engine/three/screen.ts';
+import { fitFor, rectInsideCanvas, rectInsideSafe, designToScreenX, screenToDesignX, DESIGN_W, DESIGN_H } from '../miniprogram/engine/three/screen.ts';
 import { DrawList } from '../miniprogram/engine/three/drawlist.ts';
 import {
   offsetPoly,
@@ -256,31 +256,72 @@ ok('光照色板：预烘 48 个颜色字符串，越亮越白，冷/暖两套�
   assert.notEqual(paletteColor(pal, 1, 0), paletteColor(pal, 1, 2));
 });
 
-ok('屏幕适配：等比内接 + 居中，9:16 / 9:19.5 / 3:4 / 1:1 都不裁切', () => {
-  const ratios = [
+ok('屏幕适配：竖屏等比内接 + 居中，9:16 / 9:19.5 / 3:4 / 1:1 都不裁切', () => {
+  // 第 4 批：竖屏沿用等比内接；更宽的比例（3:4 / 1:1 / 横屏）改成「内容带内接」，
+  // 只裁掉内容带之外的背景装饰，卡包 / 卡牌 / 文案仍然完整、并留出安全边。
+  const portrait = [
     [1080, 1920, '9:16'],
     [1080, 2340, '9:19.5'],
-    [1080, 1440, '3:4'],
-    [1080, 1080, '1:1'],
+    [750, 1334, '9:16@2x'],
   ];
-  for (const [w, h, name] of ratios) {
+  for (const [w, h, name] of portrait) {
     const fit = fitFor(w, h);
-    assert.ok(Math.abs(fit.scale - Math.min(w / 1080, h / 1920)) < 1e-9, name + ' scale');
+    assert.ok(Math.abs(fit.scale - Math.min(w / 1080, h / 1920)) < 1e-9, name + ' 竖屏仍等比内接');
     assert.ok(Math.abs(fit.ox * 2 + 1080 * fit.scale - w) < 0.51, name + ' 水平居中');
     assert.ok(Math.abs(fit.oy * 2 + 1920 * fit.scale - h) < 0.51, name + ' 垂直居中');
-    // 设计稿四角必须落在画布内
     assert.ok(rectInsideCanvas(fit, 0, 0, 1080, 1920), name + ' 设计稿应完整可见');
+  }
+
+  // 定格主角卡在投影后约 790×906 设计 px（cardW·heroScale·focal/dist），比裸尺寸大，
+  // 用投影尺寸做断言才算真的「不裁切」。
+  const heroW = LAYOUT.cardW * LAYOUT.heroScale * 1.353;
+  const heroH = LAYOUT.cardH * LAYOUT.heroScale * 1.353;
+  const heroX = 540 - heroW / 2;
+  const heroY = LAYOUT.heroY - heroH / 2;
+  const wide = [
+    [1080, 1440, '3:4'],
+    [1080, 1080, '1:1'],
+    [1362, 951, 'iPad 横屏'],
+    [1024, 768, '4:3 横屏'],
+  ];
+  for (const [w, h, name] of wide) {
+    const fit = fitFor(w, h);
+    const contain = Math.min(w / 1080, h / 1920);
+    assert.ok(fit.scale >= contain - 1e-9, name + ' 内容不应比等比内接更小');
+    // 等比：只有一个 scale，没有 x/y 分别拉伸 —— 不会变形
+    assert.ok(Math.abs(Math.abs(designToScreenX(fit, 0) - designToScreenX(fit, 1080)) - 1080 * fit.scale) < 1e-6, name + ' 无变形');
     // 卡包
     const packX = 540 - LAYOUT.packW / 2;
     const packY = LAYOUT.packY - LAYOUT.packH / 2;
-    assert.ok(rectInsideCanvas(fit, packX, packY, LAYOUT.packW, LAYOUT.packH), name + ' 卡包不应被裁');
-    // 定格主角卡（按最大缩放估算）
-    const cw = LAYOUT.cardW * LAYOUT.heroScale;
-    const ch = LAYOUT.cardH * LAYOUT.heroScale;
-    assert.ok(rectInsideCanvas(fit, 540 - cw / 2, LAYOUT.heroY - ch / 2, cw, ch), name + ' 主角卡不应被裁');
-    // 标题安全区
-    assert.ok(designToScreenX(fit, 120) > 0 && designToScreenX(fit, 960) < w, name + ' 文案安全区');
+    assert.ok(rectInsideSafe(fit, packX, packY, LAYOUT.packW, LAYOUT.packH), name + ' 卡包不应被裁');
+    // 定格主角卡（投影后尺寸）
+    assert.ok(rectInsideSafe(fit, heroX, heroY, heroW, heroH), name + ' 主角卡不应被裁');
+    // 标题：竖排模式下整段落在安全区内
+    if (fit.mode !== 'landscape') {
+      assert.ok(rectInsideSafe(fit, 120, 168, 840, 132), name + ' 标题安全区');
+    }
   }
+
+  // 1:1 要有构图（内容占满纵向），不是把 9:16 缩成一条细带
+  for (const [w, h, name, minFill] of [[1080, 1080, '1:1', 0.88], [1080, 1440, '3:4', 0.85]]) {
+    const fit = fitFor(w, h);
+    const fill = (1580 - 168) * fit.scale / h;
+    assert.ok(fill >= minFill, name + ' 内容带应占满纵向（实测 ' + fill.toFixed(3) + '）');
+  }
+});
+
+ok('屏幕适配：横屏把舞台靠右、文案左对齐放进左栏', () => {
+  const fit = fitFor(1362, 951);
+  assert.equal(fit.mode, 'landscape');
+  assert.equal(fit.textAlign, 'left');
+  // 文案左边界在安全边内
+  assert.ok(fit.ox + fit.textX * fit.scale >= 40 - 0.5, '文案左边界安全');
+  // 标题宽度不超过左栏
+  const colW = fit.ox - (fit.ox + fit.textX * fit.scale) - 12;
+  assert.ok(fit.textFont * fit.scale * 9.6 <= colW + 1, '标题应放得进左栏（' + (fit.textFont * fit.scale * 9.6).toFixed(0) + ' <= ' + colW.toFixed(0) + '）');
+  // 舞台整体在右半屏
+  assert.ok(designToScreenX(fit, 540) > 1362 * 0.5, '舞台中心偏右');
+  assert.ok(designToScreenX(fit, 1080) <= 1362 - 40 + 0.5, '舞台右边不压边');
 });
 
 ok('屏幕适配：反变换能把触摸点映射回设计坐标', () => {

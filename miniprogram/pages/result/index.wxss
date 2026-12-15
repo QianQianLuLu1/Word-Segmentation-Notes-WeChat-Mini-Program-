@@ -140,3 +140,29 @@
 .empty view + view {
   margin-top: 32rpx;
 }
+
+/* 3D 卡面失败时的兜底（第 4 批）：明确隐藏平面卡面，只保留文字。
+   绝不回落到 2D 渐变卡 —— 3D-only 门禁 (tools/check-3d-only.mjs) 会检查这条路径。 */
+.hero-card.is-3d-off {
+  background: transparent;
+  box-shadow: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.hero-card.is-3d-off > .row,
+.hero-card.is-3d-off > .hero-word,
+.hero-card.is-3d-off > .hero-phonetic,
+.hero-card.is-3d-off > .hero-zh,
+.hero-card.is-3d-off > .hero-ex,
+.hero-card.is-3d-off > .hero-meta {
+  color: #1f2233;
+}
+
+.hero-card.is-3d-off > .hero-phonetic {
+  color: #6b7280;
+}
+
+.hero-card.is-3d-off > .hero-ex {
+  background: rgba(31, 34, 51, 0.06);
+}

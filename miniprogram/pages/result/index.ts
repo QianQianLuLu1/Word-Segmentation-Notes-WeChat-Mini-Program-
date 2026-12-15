@@ -21,6 +21,8 @@ Page({
     statsText: '还未学习',
     showExample: false,
     hero3d: false,
+    // 3D 卡面拿不到时（没有 2d canvas / 离屏画布失败）：明确隐藏平面卡面，不回落到 2D 渐变卡
+    hero3dOff: false,
     hasAudio: false,
     cardSeed: false,
     loading: false,
@@ -128,19 +130,29 @@ Page({
 
   /**
    * 结果页卡面：在 canvas 上用卡牌渲染器画一帧 3D 卡面（不含文字）。
-   * 任何一步失败都静默返回，页面保留 CSS 渐变卡面 —— 不阻塞任何交互。
+   * 成功 → .is-3d（平面卡面淡出，只留 canvas）；
+   * 失败 → .is-3d-off（明确隐藏平面卡面，只保留文字），绝不回落到 2D 渐变卡。
    */
   paintHero(this: any) {
     const card = this.data.card;
     if (!card) return;
+    const giveUp = () => {
+      if (!this.data.hero3d && !this.data.hero3dOff) this.setData({ hero3dOff: true });
+    };
     const q = (wx as any).createSelectorQuery && (wx as any).createSelectorQuery();
-    if (!q) return;
+    if (!q) {
+      giveUp();
+      return;
+    }
     q.in(this)
       .select('#heroFace')
       .fields({ node: true, size: true })
       .exec((res: any) => {
         const info = res && res[0];
-        if (!info || !info.node || !info.width || !info.height) return;
+        if (!info || !info.node || !info.width || !info.height) {
+          giveUp();
+          return;
+        }
         try {
           const dpr = Math.min(3, (wx as any).getWindowInfo ? (wx as any).getWindowInfo().pixelRatio || 2 : 2);
           const canvas = info.node;
@@ -157,9 +169,13 @@ Page({
             createCanvas: (w: number, h: number) =>
               (wx as any).createOffscreenCanvas ? (wx as any).createOffscreenCanvas({ type: '2d', width: w, height: h }) : null,
           });
-          if (ok && !this.data.hero3d) this.setData({ hero3d: true });
+          if (ok) {
+            if (!this.data.hero3d || this.data.hero3dOff) this.setData({ hero3d: true, hero3dOff: false });
+          } else {
+            giveUp();
+          }
         } catch (e) {
-          /* 环境不支持 2d canvas：保留 CSS 卡面 */
+          giveUp();
         }
       });
   },
