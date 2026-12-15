@@ -1,6 +1,8 @@
 # full JSONL
 
-一词一行 JSON，目录和 [full TSV](../full_line_tsv/README.md) 对齐。
+> 本文件是上游仓库 [KyleBing/english-vocabulary](https://github.com/KyleBing/english-vocabulary) 中 `full_line_jsonl/` 目录 README 的随数据副本，用于记录词表格式。本仓库只保留 `sentence/正序` 的四级、六级两个文件与 `sample_sentence.jsonl`；下文中未随本仓库分发的示例文件与目录，均指上游仓库内的路径。
+
+一词一行 JSON，目录和 `../full_line_tsv/README.md` 对齐。
 
 ```
 {simple,sentence,full}/{正序,乱序}/四级.jsonl
@@ -8,9 +10,9 @@
 
 | 目录 | 一行里有什么 | 示例 |
 |------|----------------|------|
-| `simple/` | 词条、释义、短语 | [sample_simple.jsonl](./sample_simple.jsonl) |
+| `simple/` | 词条、释义、短语 | `sample_simple.jsonl`（未随本仓库分发） |
 | `sentence/` | + 音标、例句 | [sample_sentence.jsonl](./sample_sentence.jsonl) |
-| `full/` | 完整结构（同近义、真题等） | [sample_full.jsonl](./sample_full.jsonl) |
+| `full/` | 完整结构（同近义、真题等） | `sample_full.jsonl`（未随本仓库分发） |
 
 乱序不并进正序。转 TSV：`python3 scripts/json_to_line.py --check`
 

@@ -2,9 +2,9 @@
 
 完全离线、原生 TypeScript + WXML/WXSS 的「拆卡式背单词」小程序。动画为自研 Canvas 2D 引擎，**不依赖 pack-opener / PixiJS / 任何 npm 运行时依赖**，不请求网络、不使用 CDN、远程字体或图片。开发期仅使用 2 个固定版本 devDependencies（`typescript 5.6.3`、`miniprogram-api-typings 4.0.7`）做 `tsc --noEmit` 类型检查，均不打入小程序包。
 
-当前词库：**CET-4 4,543 + CET-6 新增 2,118 = 6,661 词**，按 7 个首字母分片放在分包里，主包只带 68KB 索引 + **300 张离线种子卡（33KB）**。另有 **1,200 词离线发音**（CET-4 1,176 / CET-6 24）与听写闭环，音频分 2 个分包。**A12 种子卡按方案默认实现（300 张），待产品确认。**
+当前词库：**CET-4 4,543 + CET-6 新增 2,118 = 6,661 词**，按 7 个首字母分片放在分包里，主包只带 68KB 索引 + **300 张离线种子卡（33KB）**。另有 **1,200 词离线发音**（CET-4 1,176 / CET-6 24）与听写闭环，音频分 2 个分包。**A12 种子卡已实现（300 张，按词频前 300）。**
 
-> 本工程**未在微信开发者工具与真机上验证过**（开发环境无法启动 DevTools）。已通过的 Node 侧校验（含 `tsc` 类型检查与静态项目门禁）见第 7 节，真机兼容性项见第 11 节。
+> 本工程**尚未在微信开发者工具与真机上验证**。已通过的 Node 侧校验（含 `tsc` 类型检查与静态项目门禁）见第 7 节，真机兼容性项见第 11 节。
 
 ---
 
@@ -31,8 +31,9 @@ chaiciji-miniprogram/
 ├── package.json / package-lock.json  开发期脚本 + 2 个固定版本 devDependencies
 ├── data-source/                   词库原始文件、许可证、构建报告（运行期不读取）
 │   ├── SOURCES.md                 来源 URL、commit、sha256、字段与构建规则、合规提示
-│   ├── build-report.json          逐词 rank/score/rarity（6,661 行，测试与审计用）
+│   ├── build-report.json          逐词 id/rank/score/稀有度/分片（6,661 条，测试与审计用）
 │   ├── build-summary.json         词数、分布、分片体积、缺失字段
+│   ├── audio/                     1,200 词选词清单（selected-words.json）与音频汇总
 │   ├── wordlists/                 KyleBing CET4/CET6 jsonl + LICENSE（BSD-3）
 │   └── ecdict/                    ecdict-cet.csv（192KB）+ LICENSE（MIT）；完整 66MB CSV 不入库
 ├── scripts/
@@ -48,7 +49,7 @@ chaiciji-miniprogram/
     ├── app.ts / app.json / app.wxss / sitemap.json
     ├── types/runtime.d.ts         performance 全局补充声明（官方 typings 未覆盖）
     ├── data/index.ts              68KB 索引：7 分片词表 + 稀有度编码 + 计数 + 分片反查
-    ├── data/seed.ts               主包种子卡 300 张（33KB，A12 方案默认）
+    ├── data/seed.ts               主包种子卡 300 张（33KB，A12）
     ├── data/audio-manifest.ts      音频 manifest：wordId → 分包/路径/时长/字节
     ├── services/data.ts           三态（full/seed/missing）：懒加载 + 种子回退 + 同 id 合并
     ├── services/audio.ts          发音：require.async 分包 + InnerAudioContext + 失败兜底
@@ -63,7 +64,8 @@ chaiciji-miniprogram/
     ├── engine/art.ts              程序化材质烘焙：卡包 / 卡面 / 卡背 / 光晕 / 背景（离屏 Canvas）
     ├── engine/scenes/ceremony.ts  演出渲染器：撕口、爆开、升起、翻转、定格、粒子与镜头
     ├── engine/                    时间轴、粒子闭式解、画质降级与帧看门狗
-    ├── pages/                     home / pack / result / collection / study / dictation / review / settings
+    ├── models/                    word.ts（WordCard + CompactShard 解码）/ progress.ts（学习进度）
+    ├── pages/                     home / pack / result / collection / study / dictation / review / settings / resources
     ├── pkg-data-cet4-a-c/         分包：shards/cet4-a-c.ts + 占位页
     ├── pkg-data-cet4-d-l/
     ├── pkg-data-cet4-m-r/
@@ -179,7 +181,7 @@ chaiciji-miniprogram/
 
 | 项 | 状态 |
 | --- | --- |
-| 例句朗读 | 不做（体积不可承受，方案 A8） |
+| 例句朗读 | 不做（体积不可承受，A8） |
 | 造句题库规模 | 50 题（原创）；未做母语审校，仅语法规则自校 + 抽查 |
 | 录音相关 | 录音/回放已实现，但无 ASR；权限流程未真机验证 |
 | 图鉴搜索 / 按稀有度全局筛选 | 未实现（当前按分片浏览） |
@@ -204,7 +206,7 @@ chaiciji-miniprogram/
 | 跟读 | 纯自评（无 ASR） | `FOLLOW_READ` |
 | 五连抽 | 一包 5 张 | `FIVE_DRAW_COUNT` / `FIVE.count` |
 | 精通判定 | 听写 ≥80% 且 辨析 ≥70% 且 造句 ≥70%（各近 5 次窗口） | `MASTERY` / `maybePromoteMastery` |
-| 种子卡（A12） | 300 张，按词频前 300；**方案默认，待产品确认** | `data/seed.ts` / `SEED_COUNT` |
+| 种子卡（A12） | 300 张，按词频前 300 | `data/seed.ts` / `SEED_COUNT` |
 
 ---
 
@@ -213,9 +215,9 @@ chaiciji-miniprogram/
 ```bash
 npm install                            # 仅类型检查需要；2 个 devDependencies 已钉版本
 npm run typecheck                      # tsc -p tsconfig.typecheck.json（noEmit）：0 错误
-node tools/check-syntax.mjs            # 68 个 .ts：语法 0 错、引用 0 错
+node tools/check-syntax.mjs            # 73 个 .ts：语法 0 错、引用 0 错
 node tools/check-project.mjs           # 项目静态门禁：app.json / WXML / WXSS / 离线 / 分包异步
-node scripts/build-data.mjs            # 生成 7 分片 + 索引 + 构建报告（可复现，sha256 不变）
+node scripts/build-data.mjs            # 生成 7 分片 + 索引 + 构建报告（分片/索引/种子卡字节可复现；报告含 generatedAt 时间戳）
 node tests/gacha.test.mjs              # 10 项
 node tests/timeline.test.mjs           # 16 项
 node tests/study.test.mjs              # 11 项
@@ -233,10 +235,9 @@ npm run verify                         # 一键：build:data → typecheck → c
 
 本机（Node v22.23.4）实测：
 
-- `typecheck`：初次 **7 个类型错误**（`engine/stage.ts` 缺 `performance` 声明 3 处、`pages/study/index.ts` 的 `next` 可能为 `null` 4 处），修复后 **0 错误**。使用官方 `miniprogram-api-typings 4.0.7`，删除了原来的本地 `declare const wx: any` 声明文件；**新增 `any` 0 处**，当前运行期 `.ts` 共 256 处 `any`（集中在既有页面 `this: any`、Canvas 句柄与自动生成分片，未因本次门禁扩大）。
-- `check-syntax`：68 个 `.ts`，语法错误 0，相对引用错误 0。
-- `check-project`：25 个注册页面（主包 9 / 分包 16）、25 个 WXML（655 个标签、106 处事件绑定）、26 个 WXSS、146 个运行期文件、9 个 `require.async` 入口、7 个词库分片、1,200 条音频 manifest；**离线违规 0 项**，事件处理函数 0 处缺失，`preloadRule` 2 条均在单页 2MB 限制内。
-- 门禁修复：8 个页面各补 `.json` 与 `.wxss`（共 16 个文件）；9 条 `require.async` 路径由 `../../pkg-*` 修正为 `../pkg-*`（原写法会跳出 `miniprogram/` 根目录）；`app.wxss` 补充 5 个跨页共用 class（`practice-zh`、`practice-word`、`section-title`、`mono`、`empty`）。
+- `typecheck`：`tsc -p tsconfig.typecheck.json` **0 错误**。使用官方 `miniprogram-api-typings 4.0.7`；`types/runtime.d.ts` 只补官方未覆盖的 `performance` 全局声明。运行期 `.ts` 共 351 处 `any`（手写 302 + 自动生成分片 49），集中在页面 `this: any`、Canvas 句柄与分片解码。
+- `check-syntax`：73 个 `.ts`，语法错误 0，相对引用错误 0。
+- `check-project`：25 个注册页面（主包 9 / 分包 16）、25 个 WXML（653 个标签、106 处事件绑定）、26 个 WXSS、151 个运行期文件、9 个 `require.async` 入口、7 个词库分片、1,200 条音频 manifest；**离线违规 0 项**，事件处理函数 0 处缺失，`preloadRule` 2 条均在单页 2MB 限制内。
 - `tabBar` 当前未配置图标（纯文字，微信允许）；门禁已支持校验图标存在性、png/jpg 与 ≤40KB、81×81 建议尺寸，后续补图标即可被覆盖。
 - `gacha`：10/10（10 万次基础概率偏差 <1pp、5/25/80 保底、五连不重复、重抽不推进保底）。
 - `timeline`：16/16（卡包/卡牌比例、五阶段时间码、翻转错峰、镜头与 T1/T2/T3 预算、倍速、skipToEnd、看门狗、62% 手势提交）。
@@ -248,13 +249,13 @@ npm run verify                         # 一键：build:data → typecheck → c
 - `seed`：8/8（300 张唯一、必填字段、id/稀有度/难度与全量索引一致、按 rank 取词、33.1KB ≤120KB）。
 - `resources`：10/10（三态、同 id 合并去重、资源四态与进度、汇总、帧率统计与 3 秒计时、诊断报告无 undefined）。
 - `engine.smoke`：5/5（mock canvas 实跑单抽/跳过/五连/快速，事件顺序正确）。
-- 全量 `ffprobe`：1,200 条全部 `mp3 / 22050Hz / 1ch`，失败 0；抽样 `volumedetect` 平均 -11.2 ~ -18.3 dB（非静音）。
+- 全量 `ffprobe`：1,200 条全部 `mp3 / 22050Hz / 1ch`，失败 0；全量 `volumedetect` 的 mean_volume 为 -22.8 ~ -8.8 dB（中位 -15.9 dB，非静音）。
 
 ### 体积（源文件，未经 DevTools 编译）
 
 | 包 | 体积 |
 | --- | --- |
-| 主包 | 0.442 MB（463,253 B，含 68KB 索引 + 33KB 种子卡 + 106KB 音频 manifest + 资源自检页 + 拆卡演出引擎） |
+| 主包 | 0.479 MB（501,759 B，含 68KB 索引 + 33KB 种子卡 + 106KB 音频 manifest + 资源自检页 + 拆卡演出引擎） |
 | pkg-data-cet4-a-c | 0.128 MB（133,884 B） |
 | pkg-data-cet4-d-l | 0.176 MB（184,924 B） |
 | pkg-data-cet4-m-r | 0.129 MB（135,122 B） |
@@ -267,9 +268,9 @@ npm run verify                         # 一键：build:data → typecheck → c
 | pkg-study-pro | 0.016 MB（16,598 B） |
 | pkg-study-master | 0.151 MB（158,004 B，含 50 题造句 + 1,200 对辨析） |
 | pkg-cards | 0.001 MB（996 B） |
-| **合计** | **3.852 MB（4,038,652 B）** |
+| **合计** | **3.888 MB（4,077,158 B）** |
 
-主包 2MB 上限内仍有约 1.56MB 余量；单分包最大 1.281MB；总计 3.852MB，距离 20MB 上限很远。`docs/visual-prototype/` 位于 `miniprogram/` 之外，不计入任何包体（`check-size` 与 `check-project` 均有提示/校验）。导入开发者工具后请用「详情 → 代码依赖分析」复核编译后体积。
+主包 2MB 上限内仍有约 1.52MB 余量；单分包最大 1.281MB；总计 3.888MB，距离 20MB 上限很远。`docs/visual-prototype/` 位于 `miniprogram/` 之外，不计入任何包体（`check-size` 与 `check-project` 均有提示/校验）。导入开发者工具后请用「详情 → 代码依赖分析」复核编译后体积。
 
 ---
 
@@ -312,7 +313,7 @@ node scripts/build-data.mjs
 | 时长 min / p50 / max | 128 / 569 / 987 ms |
 | 500–900ms 区间 | 839 条（69.9%） |
 | 解码 | 1,200/1,200 `mp3 · 22050Hz · 1ch` |
-| 响度 | 抽样平均 -11.2 ~ -18.3 dB，非静音 |
+| 响度 | mean_volume -22.8 ~ -8.8 dB（中位 -15.9），非静音 |
 
 短于 500ms 的多为 `by`、`a` 等单音节功能词，按自然语速生成，未做静音填充或变速。
 
@@ -328,7 +329,7 @@ node scripts/build-data.mjs
 1. 播放（可重播）→ 2. 输入拼写 → 3. 判定（大小写/首尾空格不敏感）→ 4. 记录近 5 次窗口 → 5. 推进 SRS。
 - 达标：窗口满 5 次且正确率 ≥80%（A2 的听写分量）。
 - SRS：听写单独维护 `dictationStep` 0–4，间隔复用 5 档 `10min / 1d / 3d / 7d / 15d`；答对进一档、答错退一档，并写 `dictationDueAt`。A1 的 3/5/7 档总表未改动。
-- A2 精通：听写达标只是三个分量之一，辨析/造句仍是占位页，因此不会把 `mastery` 提升到 2；页面明确显示还差哪些分量。
+- A2 精通：听写达标只是三个分量之一，还需辨析与造句各自 ≥70%；三项同时达标才把 `mastery` 提升到 2，页面明确显示还差哪些分量。
 
 ---
 
@@ -352,12 +353,12 @@ node scripts/build-data.mjs
 - 三个独立窗口，各取最近 5 次：听写 ≥80%、辨析 ≥70%、造句 ≥70%；不足 5 次一律不算达标。
 - 三项**同时**达标 → `maybePromoteMastery` 把 `mastery` 提到 2；只升不降，窗口回落也不清除。
 - 学习页与听写页显示三条进度条 + 未达标原因（次数、当前正确率、还差几次）。
-- **与旧脚手架的行为差异**：此前「进阶连对 3 次 + 拼写正确」会直接升到 2，现按 A2 改为三项窗口决定；`A1` 的通过线/SRS/上限未动。
+- 进阶解锁仍按「连对 3 次 + 拼写正确」；精通不再由连对次数直接触发，只由三项窗口决定。`A1` 的通过线/SRS/上限未动。
 
-### 10.3 每日上限（A7 待确认假设）
+### 10.3 每日上限（A7）
 
 - 60 / 40 / 25 已在四个入口落地：入门认识/不认识、进阶拼写、进阶跟读、精通听写/造句/辨析。
-- A7 未定义超限行为，本轮采用**软上限**：弹窗提示「已达今日上限」，用户可确认继续；继续后页面标注「软上限，可继续」。该假设需产品确认。
+- A7 未定义超限行为，当前实现为**软上限**：弹窗提示「已达今日上限」，用户可确认继续；继续后页面标注「软上限，可继续」。
 
 ### 10.4 造句题库
 
@@ -384,7 +385,7 @@ node scripts/build-data.mjs
 ## 11. 已知限制与待验证
 
 1. **未在开发者工具/真机验证**：当前仅有 Node 侧语法、引用、逻辑、体积校验。
-2. **`require.async` 需基础库 2.17.3+**，且分包首次使用前需要下载：完全离线设备首启只能玩已下载的分片。`app.json` 已为首页预下载 `pkg-data-cet4-a-c`、图鉴预下载 `pkg-data-cet4-d-l`；正式版需按方案 3.4 提供「离线包安装」。
+2. **`require.async` 需基础库 2.17.3+**，且分包首次使用前需要下载：完全离线设备首启只能玩已下载的分片。`app.json` 已为首页预下载 `pkg-data-cet4-a-c`、图鉴预下载 `pkg-data-cet4-d-l`；「资源自检与诊断」页可逐项或一次性下载全部数据分包与音频分包，作为离线安装入口。
 3. **分包异步化的 TS 编译**：分片源文件是 `.ts`，`require.async` 指向编译后的 `.js`；若开发者工具对分包内 TS 编译路径处理不同，需在真机复核（加载失败会走兜底提示）。
 4. **Canvas API 兼容性**：`setTransform`、`roundRect` 路径、`globalCompositeOperation='lighter'`、`drawImage(offscreenCanvas)`、`canvas.requestAnimationFrame` 等需真机验证；引擎已避免 `Path2D`、`filter`、`createPattern`，`createConicGradient` 仅在有该 API 时才绘制，噪点改为点阵。
 5. **画布触摸坐标**使用 `e.touches[0].x/y`，个别基础库返回 `clientX` 时需换算。
@@ -392,8 +393,8 @@ node scripts/build-data.mjs
 7. **卡面英文/音标画在 Canvas 上**，中文释义在 WXML 层；低端机可把卡面文字上移。
 8. **演出总时长**：五连 12.4s（快速 6.94s）、单抽 6.0s，按五阶段累加；如产品要求更短，可整体调 `ceremony.ts` 的 cue 或提高快速模式倍率。
 9. **数据合规**：见第 3 节与 SOURCES.md，商用前需法务确认。
-10. **A12 为方案默认**：主包种子卡 300 张已实现（N 271 / R 20 / SR 9 / SSR 0），尚未经产品确认；种子池无 SSR，抽到 SSR 时退化为种子池加权抽取。
-11. **发音未做人工试听/ASR 回识**：环境无音频输出与离线 ASR，只验证了格式、时长、非静音、可解码；主观音质需人工抽听。
+10. **A12 种子卡**：主包种子卡 300 张已实现（N 271 / R 20 / SR 9 / SSR 0）；种子池无 SSR，抽到 SSR 时退化为种子池加权抽取。
+11. **发音未做人工试听/ASR 回识**：只验证了格式、时长、非静音、可解码；主观音质需人工抽听。
 12. **首次播放需下载音频分包**：完全离线设备若从未下载 `pkg-audio-a/b`，播放会返回 `pkg-failed` 并提示；可在「资源自检与诊断」页预先逐项下载。
 13. **听写不单独提升精通**：A2 还要求辨析/造句 ≥70%，三者同时达标才提升；学习页显示三项进度。
 14. **录音链路未真机验证**：`RecorderManager` 的权限拒绝引导、mp3 参数与回放只在代码层完成，需真机复核。
@@ -402,7 +403,7 @@ node scripts/build-data.mjs
 17. **静态门禁不能替代真机**：标签闭合、事件函数、`@import`、离线 API、分包异步路径均可静态验证；录音授权回流与 UI、Canvas 真机帧率、分包实际下载耗时、DevTools 编译后体积仍需人工复核。
 18. **类型检查依赖开发期 npm 包**：`typescript` 与 `miniprogram-api-typings` 只在本地运行，不进入小程序包；开发者工具编译插件只做转译，不承担类型检查。若换机后需要复跑门禁，请先 `npm install`（版本已钉死，`package-lock.json` 已入库）。
 19. **tabBar 未配置图标**：当前为纯文字 tabBar，符合微信规范；补充图标后 `check-project` 会校验文件存在、png/jpg 格式与 ≤40KB。
-20. **种子卡回退未真机验证**：三态与同 id 合并有 Node 测试；真机上分包下载失败时的 `require.async` 拒绝时序、动画是否赶在 2.5s 超时前完成，仍需真机复核。
+20. **种子卡回退未真机验证**：三态与同 id 合并有 Node 测试；真机上分包下载失败时的 `require.async` 拒绝时序、动画是否赶在 3 秒超时前完成，仍需真机复核。
 21. **资源自检进度是估算值**：微信未提供分包下载字节进度，页面按耗时渐近到 95%；「已就绪」表示本次会话已成功加载，不代表磁盘安装状态。
 22. **帧率自测为参考值**：优先用 `canvas.requestAnimationFrame`，不可用时回落 `setTimeout(16)`；不同页面/机型数值不可直接横比。
 23. **离线可用性依赖微信分包缓存**：首次联网下载后系统可能清理缓存，需真机验证长期离线场景。
@@ -411,11 +412,11 @@ node scripts/build-data.mjs
 
 ## 12. 离线首启、种子卡与资源自检
 
-### 12.1 种子卡（A12，方案默认，待产品确认）
+### 12.1 种子卡（A12）
 
 - 生成：`scripts/build-data.mjs` 按 `data-source/build-report.json` 的 `rank` 升序取前 300 词（并列按单词排序），输出 `miniprogram/data/seed.ts`。
 - 结构：与分包相同的 `CompactShard`（字段 `w/p/ps/zh/ex/diff/r/lv`），因此 **id、稀有度、难度分与完整分片完全一致**，不需要额外映射。
-- 体积：**33.1KB**（33,880 B），主包 407,394 B，距 2MB 上限约 1.61MB。
+- 体积：**33.1KB**（33,880 B），主包 501,759 B，距 2MB 上限约 1.52MB。
 - 稀有度分布：N 271 / R 20 / SR 9 / SSR 0。高频词天然集中在 N 档；种子池没有 SSR 时，若 A3 掷出 SSR，`drawCards` 会退化为种子池内加权抽取（这是种子模式的已知偏差，完整分片就绪后不再发生）。
 - 三态：`services/data.ts` 的 `cardSourceOf(id)` 返回 `full` / `seed` / `missing`；`resolveCards()` 与 `cardById()` 在分片失败时回退种子卡，`pendingSeedCards()` 会随分片加载自动减少，`mergeCards()` 按 id 去重且完整分片覆盖种子卡。
 - 超时：自动加载最多等 3 秒，超时即回退种子卡；资源自检页的显式下载给 15 秒，避免慢网被误判失败。
