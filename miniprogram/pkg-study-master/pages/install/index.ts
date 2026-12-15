@@ -1,4 +1,5 @@
 import { AUDIO_MANIFEST } from '../../../data/audio-manifest';
+import { safeNavigateBack } from '../../../utils/page';
 
 /**
  * 精通入口没有「当前词条」上下文：听写页必须带 id 才能工作，
@@ -31,6 +32,6 @@ Page({
     wx.navigateTo({ url: e.currentTarget.dataset.url });
   },
   onBack() {
-    wx.navigateBack({ delta: 1 });
+    safeNavigateBack();
   },
 });

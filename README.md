@@ -13,7 +13,7 @@
 1. 微信开发者工具 → 导入项目 → 选择本仓库根目录（含 `project.config.json`）。
 2. AppID 已写为 `touristappid`（测试号）。
 3. 运行小程序本身**不需要 `npm install`**（运行时零依赖）；只有本地类型检查需要：`npm install && npm run typecheck`（2 个固定版本 devDependencies，不会打入小程序包；`miniprogramRoot` 仍为 `miniprogram/`）。
-4. TypeScript 由开发者工具编译插件处理（`setting.useCompilerPlugins: ["typescript"]`，`tsconfig.json` 在项目根目录）；`tsconfig.typecheck.json` 只供命令行类型检查使用。
+4. TypeScript 由开发者工具的编译插件转译（`setting.useCompilerPlugins: ["typescript"]`）：插件用 Babel 仅剥离类型，**不读取 `tsconfig.json`、不做类型检查**；类型检查走 `npm run typecheck`（`tsconfig.typecheck.json`）。
 5. 打开后：首页 → 单抽 / 五连抽（会按词 id 懒加载对应词库分包）→ 结果页 → 图鉴（按分片展开）→ 学习中心。
 6. 首次未联网也能抽卡/学习：命中主包 300 张种子卡；联网后到「设置 / 首页 → 资源自检与诊断」逐项下载 7 个数据分片与 2 个音频分包，之后完全离线可用。
 
@@ -26,7 +26,7 @@
 ```
 chaiciji-miniprogram/
 ├── project.config.json            appid=touristappid, miniprogramRoot=miniprogram/, libVersion=3.18.2, urlCheck=true
-├── tsconfig.json                  DevTools 编译用配置（types: []）
+├── tsconfig.json                  TypeScript 基础配置（types: []），供 tsconfig.typecheck.json extends；编译插件不读取
 ├── tsconfig.typecheck.json        tsc --noEmit 类型检查配置（加载 miniprogram-api-typings）
 ├── package.json / package-lock.json  开发期脚本 + 2 个固定版本 devDependencies
 ├── data-source/                   词库原始文件、许可证、构建报告（运行期不读取）
@@ -43,11 +43,11 @@ chaiciji-miniprogram/
 ├── tools/check-size.mjs           主包 2MB / 分包 2MB / 合计 20MB 门禁
 ├── tools/check-syntax.mjs         类型擦除后语法 + 相对 import 解析
 ├── tools/check-project.mjs        项目静态门禁：app.json / 页面文件 / WXML / WXSS / 离线 / 分包异步 / 预览隔离
-├── tests/                         gacha / timeline / study / data / practice / dictation / audio / seed / resources / engine.smoke
+├── tests/                         gacha / timeline / study / data / practice / dictation / audio / seed / resources / storage / engine.smoke
 ├── docs/visual-prototype/         拆卡演出视觉原型（HTML + Canvas 2D 源码 + 报告 + 预览），只作参考，不进运行包
 └── miniprogram/
     ├── app.ts / app.json / app.wxss / sitemap.json
-    ├── types/runtime.d.ts         performance 全局补充声明（官方 typings 未覆盖）
+    ├── types/runtime.d.ts         performance 全局补充声明（官方 typings 未覆盖；无运行期引用但不可删，见 §7）
     ├── data/index.ts              68KB 索引：7 分片词表 + 稀有度编码 + 计数 + 分片反查
     ├── data/seed.ts               主包种子卡 300 张（33KB，A12）
     ├── data/audio-manifest.ts      音频 manifest：wordId → 分包/路径/时长/字节
@@ -215,9 +215,9 @@ chaiciji-miniprogram/
 ```bash
 npm install                            # 仅类型检查需要；2 个 devDependencies 已钉版本
 npm run typecheck                      # tsc -p tsconfig.typecheck.json（noEmit）：0 错误
-node tools/check-syntax.mjs            # 73 个 .ts：语法 0 错、引用 0 错
+node tools/check-syntax.mjs            # 71 个 .ts：语法 0 错、引用 0 错
 node tools/check-project.mjs           # 项目静态门禁：app.json / WXML / WXSS / 离线（含 wx.cloud.*）/ 分包异步
-node scripts/build-data.mjs            # 生成 7 分片 + 索引 + 构建报告（分片/索引/种子卡字节可复现；报告含 generatedAt 时间戳）
+node scripts/build-data.mjs            # 生成 7 分片 + 索引 + 构建报告（全部产物字节可复现，报告不含时间戳，跑完工作区仍干净）
 node tests/gacha.test.mjs              # 10 项
 node tests/timeline.test.mjs           # 16 项
 node tests/study.test.mjs              # 11 项
@@ -226,7 +226,8 @@ node tests/practice.test.mjs           # 14 项（造句题库/辨析引用/窗�
 node tests/dictation.test.mjs          # 8 项（听写窗口/门槛/SRS 5 档/A2 阻塞项）
 node tests/audio.test.mjs              # 8 项（manifest↔文件、分包体积、MP3 头、抽样 ffprobe）
 node --experimental-loader ./tests/ts-loader.mjs tests/seed.test.mjs       # 8 项（300 张唯一/字段/id/稀有度/体积）
-node --experimental-loader ./tests/ts-loader.mjs tests/resources.test.mjs  # 10 项（三态/合并/状态机/进度/帧率/报告）
+node --experimental-loader ./tests/ts-loader.mjs tests/resources.test.mjs  # 12 项（三态/合并/状态机/进度/帧率/报告/配额阈值）
+node --experimental-loader ./tests/ts-loader.mjs tests/storage.test.mjs    # 3 项（错题本/每日计数/学习进度清理边界）
 node --experimental-loader ./tests/ts-loader.mjs tests/engine.smoke.mjs   # 5 项
 node tools/check-size.mjs              # 体积门禁
 
@@ -235,9 +236,9 @@ npm run verify                         # 一键：build:data → typecheck → c
 
 本机（Node v22.23.4）实测：
 
-- `typecheck`：`tsc -p tsconfig.typecheck.json` **0 错误**。使用官方 `miniprogram-api-typings 4.0.7`；`types/runtime.d.ts` 只补官方未覆盖的 `performance` 全局声明。运行期 `.ts` 共 351 处 `any`（手写 302 + 自动生成分片 49），集中在页面 `this: any`、Canvas 句柄与分片解码。
-- `check-syntax`：73 个 `.ts`，语法错误 0，相对引用错误 0。
-- `check-project`：25 个注册页面（主包 9 / 分包 16）、25 个 WXML（653 个标签、107 处事件绑定）、26 个 WXSS、151 个运行期文件、9 个 `require.async` 入口、7 个词库分片、1,200 条音频 manifest；**离线违规 0 项**（含 `wx.request`/`uploadFile`/`downloadFile`/`connectSocket`/`wx.cloud.init`/`callContainer`/`callFunction`/`database`/`uploadFile`/`downloadFile`/`deleteFile`/`getTempFileURL` 与外链，扫描前先抹掉注释），事件处理函数 0 处缺失，`preloadRule` 2 条均在单页 2MB 限制内。
+- `typecheck`：`tsc -p tsconfig.typecheck.json` **0 错误**。使用官方 `miniprogram-api-typings 4.0.7`；`types/runtime.d.ts` 只补官方未覆盖的 `performance` 全局声明。运行期 `.ts` 共 351 处 `any`（手写 302 + 自动生成分片 49），集中在页面 `this: any`、Canvas 句柄与分片解码。**注意**：`types/runtime.d.ts` 没有任何 import，会被开发者工具「未使用文件」提示命中，但它是 `performance` 的唯一全局类型声明，删除后 `tsc` 直接失败，必须保留。
+- `check-syntax`：71 个 `.ts`，语法错误 0，相对引用错误 0。
+- `check-project`：25 个注册页面（主包 9 / 分包 16）、25 个 WXML（662 个标签、110 处事件绑定）、26 个 WXSS、149 个运行期文件、9 个 `require.async` 入口、7 个词库分片、1,200 条音频 manifest；**离线违规 0 项**（含 `wx.request`/`uploadFile`/`downloadFile`/`connectSocket`/`wx.cloud.init`/`callContainer`/`callFunction`/`database`/`uploadFile`/`downloadFile`/`deleteFile`/`getTempFileURL` 与外链，扫描前先抹掉注释），事件处理函数 0 处缺失，`preloadRule` 2 条均在单页 2MB 限制内。
 - `tabBar` 当前未配置图标（纯文字，微信允许）；门禁已支持校验图标存在性、png/jpg 与 ≤40KB、81×81 建议尺寸，后续补图标即可被覆盖。
 - `gacha`：10/10（10 万次基础概率偏差 <1pp、5/25/80 保底、五连不重复、重抽不推进保底）。
 - `timeline`：16/16（卡包/卡牌比例、五阶段时间码、翻转错峰、镜头与 T1/T2/T3 预算、倍速、skipToEnd、看门狗、62% 手势提交）。
@@ -247,7 +248,8 @@ npm run verify                         # 一键：build:data → typecheck → c
 - `dictation`：8/8（近 5 次窗口、80% 门槛、不足 5 次不达标、SRS 5 档升降、A2 阻塞项）。
 - `audio`：8/8（1,200 条一一对应、各 600 条/包且 ≤1.85MB、MP3 头、时长/字节、40 条抽样 ffprobe）。
 - `seed`：8/8（300 张唯一、必填字段、id/稀有度/难度与全量索引一致、按 rank 取词、33.0KB ≤120KB）。
-- `resources`：10/10（三态、同 id 合并去重、资源四态与进度、汇总、帧率统计与 3 秒计时、诊断报告无 undefined）。
+- `resources`：12/12（三态、同 id 合并去重、资源四态与进度、汇总、帧率统计与 3 秒计时、诊断报告无 undefined、配额阈值纯函数）。
+- `storage`：3/3（清空错题本 / 每日计数 / 学习进度的 key 边界，图鉴、收藏、设置与统计按预期保留）。
 - `engine.smoke`：5/5（mock canvas 实跑单抽/跳过/五连/快速，事件顺序正确）。
 - 全量 `ffprobe`：1,200 条全部 `mp3 / 22050Hz / 1ch`，失败 0；全量 `volumedetect` 的 mean_volume 为 -22.8 ~ -8.8 dB（中位 -15.9 dB，非静音）。
 
@@ -255,22 +257,22 @@ npm run verify                         # 一键：build:data → typecheck → c
 
 | 包 | 体积 |
 | --- | --- |
-| 主包 | 0.489 MB（512,759 B，含 68KB 索引 + 33KB 种子卡 + 106KB 音频 manifest + 资源自检页 + 拆卡演出引擎） |
-| pkg-data-cet4-a-c | 0.128 MB（133,884 B） |
-| pkg-data-cet4-d-l | 0.176 MB（184,924 B） |
-| pkg-data-cet4-m-r | 0.129 MB（135,122 B） |
-| pkg-data-cet4-s-z | 0.082 MB（86,265 B） |
-| pkg-data-cet6-a-f | 0.088 MB（92,243 B） |
-| pkg-data-cet6-g-p | 0.083 MB（87,217 B） |
-| pkg-data-cet6-q-z | 0.079 MB（83,058 B） |
-| pkg-audio-a（600 条） | 1.196 MB（1,253,793 B） |
-| pkg-audio-b（600 条） | 1.281 MB（1,343,295 B） |
-| pkg-study-pro | 0.018 MB（18,787 B） |
-| pkg-study-master | 0.151 MB（158,662 B，含 50 题造句 + 1,200 对辨析） |
-| pkg-cards | 0.001 MB（993 B） |
-| **合计** | **3.901 MB（4,091,002 B）** |
+| 主包 | 0.496 MB（519,693 B，含 68KB 索引 + 33KB 种子卡 + 106KB 音频 manifest + 资源自检页 + 拆卡演出引擎） |
+| pkg-data-cet4-a-c | 0.128 MB（133,930 B） |
+| pkg-data-cet4-d-l | 0.176 MB（184,970 B） |
+| pkg-data-cet4-m-r | 0.129 MB（135,168 B） |
+| pkg-data-cet4-s-z | 0.082 MB（86,311 B） |
+| pkg-data-cet6-a-f | 0.088 MB（92,289 B） |
+| pkg-data-cet6-g-p | 0.083 MB（87,263 B） |
+| pkg-data-cet6-q-z | 0.079 MB（83,104 B） |
+| pkg-audio-a（600 条） | 1.196 MB（1,253,839 B） |
+| pkg-audio-b（600 条） | 1.281 MB（1,343,341 B） |
+| pkg-study-pro | 0.019 MB（19,629 B） |
+| pkg-study-master | 0.151 MB（158,775 B，含 50 题造句 + 1,200 对辨析） |
+| pkg-cards | 0.001 MB（1,039 B） |
+| **合计** | **3.909 MB（4,099,351 B）** |
 
-主包 2MB 上限内仍有约 1.51MB 余量；单分包最大 1.281MB；总计 3.901MB，距离 20MB 上限很远。`docs/visual-prototype/` 位于 `miniprogram/` 之外，不计入任何包体（`check-size` 与 `check-project` 均有提示/校验）。导入开发者工具后请用「详情 → 代码依赖分析」复核编译后体积。
+主包 2MB 上限内仍有约 1.51MB 余量；单分包最大 1.281MB；总计 3.909MB，距离 20MB 上限很远。`docs/visual-prototype/` 位于 `miniprogram/` 之外，不计入任何包体（`check-size` 与 `check-project` 均有提示/校验）。导入开发者工具后请用「详情 → 代码依赖分析」复核编译后体积。
 
 ---
 

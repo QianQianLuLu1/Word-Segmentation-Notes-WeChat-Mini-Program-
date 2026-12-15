@@ -311,6 +311,33 @@ export function clearWrong(): void {
   write(KEY_WRONG, []);
 }
 
+/** 立即从内存与本地存储移除单个 key，并解除写失败标记（清理入口专用，绕过节流写） */
+function drop(key: string): void {
+  delete memory[key];
+  delete dirty[key];
+  blocked.delete(key);
+  try {
+    (wx as any).removeStorageSync(key);
+  } catch (e) {
+    // ignore
+  }
+}
+
+/** 清空每日计数：只删除 dc:daily，不影响学习进度、错题本、图鉴收藏与设置 */
+export function clearDaily(): void {
+  drop(KEY_DAILY);
+}
+
+/**
+ * 清空学习进度：删除 26 个 dc:progress:<首字母> 分桶与旧版 dc:progress。
+ * 保留 dc:gacha（图鉴/收藏）、dc:meta（设置）、dc:stats（抽卡统计与学习天数）、dc:wrong（错题本），
+ * 并保留 dc:progress-v2 迁移标记，避免旧数据被重新读回。
+ */
+export function clearProgress(): void {
+  for (const bucket of PROGRESS_BUCKETS) drop(KEY_PROGRESS_PREFIX + bucket);
+  drop(KEY_PROGRESS);
+}
+
 export function clearAll(): void {
   const keys = Object.keys(memory).concat([
     KEY_META,

@@ -21,3 +21,39 @@
   border-radius: 12px;
   box-sizing: border-box;
 }
+
+/* 存储配额预警：沿用全局 .notice 的尺寸，仅按阈值换色（与状态徽标同色系） */
+.notice.quota-warn {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fbbf24;
+}
+
+.notice.quota-danger {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #f87171;
+}
+
+.quota-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.quota-text {
+  display: block;
+  margin-top: 6px;
+}
+
+.quota-hint {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+}

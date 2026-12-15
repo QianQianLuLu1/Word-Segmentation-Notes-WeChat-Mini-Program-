@@ -22,6 +22,7 @@ import {
 import { pickQueue } from '../../../services/session';
 import type { StudyMode } from '../../../services/study';
 import type { WordCard } from '../../../models/word';
+import { safeNavigateBack } from '../../../utils/page';
 
 const NEED = 10;
 
@@ -65,7 +66,7 @@ Page({
             this.setData({ soft: true });
             this.start();
           } else {
-            wx.navigateBack({ delta: 1 });
+            safeNavigateBack();
           }
         },
       });
@@ -160,7 +161,7 @@ Page({
 
   onBack() {
     flushAll();
-    wx.navigateBack({ delta: 1 });
+    safeNavigateBack();
   },
 
   onUnload() {

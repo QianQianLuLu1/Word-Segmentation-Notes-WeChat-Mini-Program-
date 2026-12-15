@@ -18,8 +18,8 @@ import {
   RESOURCE_LABEL,
 } from '../../services/resources';
 import type { ResourceItem } from '../../services/resources';
-import { formatReport } from '../../services/diagnostics';
-import { getGachaState } from '../../services/storage';
+import { formatReport, quotaStatus } from '../../services/diagnostics';
+import { getGachaState, clearWrong, clearDaily, clearProgress, flushAll } from '../../services/storage';
 import { FpsMeter } from '../../engine/fps';
 import type { FpsStats } from '../../engine/fps';
 import { queryCanvas, readRuntimeEnv, toast } from '../../utils/page';
@@ -39,6 +39,10 @@ Page({
     fpsRunning: false,
     deviceRows: [] as any[],
     storageText: '',
+    quotaLevel: 'ok',
+    quotaPercent: 0,
+    quotaText: '',
+    quotaCanEscalate: false,
     coverageRows: [] as any[],
     seedCount: DATA_STATUS.seedCount,
   },
@@ -50,6 +54,9 @@ Page({
   fpsRaf: 0 as any,
   fpsHandle: null as any,
   visible: false,
+  /** 已尝试过低风险清理：仍超阈值时才开放「清空学习进度」 */
+  lowRiskCleaned: false,
+  cleaning: false,
 
   onLoad(this: any) {
     this.rebuild();
@@ -174,6 +181,9 @@ Page({
       storage = {};
     }
     const keys = Array.isArray(storage.keys) ? storage.keys.length : 0;
+    const currentSize = Number(storage.currentSize) || 0;
+    const limitSize = Number(storage.limitSize) || 0;
+    const quota = quotaStatus(currentSize, limitSize);
     const shards = shardList();
     const audio = audioPackages();
     const readyShards = shards.filter((s) => s.loaded).length;
@@ -188,7 +198,11 @@ Page({
         { label: 'benchmark', value: String(info.benchmarkLevel || 0) },
         { label: '屏幕', value: `${info.windowWidth || 0}×${info.windowHeight || 0} @${info.pixelRatio || 1}x` },
       ],
-      storageText: `${Number(storage.currentSize) || 0}KB / ${Number(storage.limitSize) || 0}KB · ${keys} 个 key`,
+      storageText: `${currentSize}KB / ${limitSize}KB · ${keys} 个 key`,
+      quotaLevel: quota.level,
+      quotaPercent: quota.percent,
+      quotaText: quota.text,
+      quotaCanEscalate: quota.level !== 'ok' && this.lowRiskCleaned,
       coverageRows: [
         { label: '种子卡', value: `${DATA_STATUS.seedCount} 张` },
         { label: '数据分片', value: `${readyShards} / ${shards.length} 已就绪` },
@@ -196,6 +210,69 @@ Page({
         { label: '发音覆盖', value: `${coverage.words} 词` },
         { label: 'voice', value: coverage.voice },
       ],
+    });
+    return quota;
+  },
+
+  /** 低风险清理：错题本 / 每日计数。清理后立即刷新诊断并回报占用 */
+  cleanLowRisk(this: any, options: { title: string; content: string; run: () => void; done: string }) {
+    if (this.cleaning) return;
+    this.cleaning = true;
+    wx.showModal({
+      title: options.title,
+      content: options.content,
+      success: (res: any) => {
+        if (!res.confirm) return;
+        options.run();
+        flushAll();
+        this.lowRiskCleaned = true;
+        const quota = this.refreshDiagnostics();
+        toast(`${options.done}，当前占用 ${quota.percent}%`);
+      },
+      complete: () => {
+        this.cleaning = false;
+      },
+    });
+  },
+
+  onClearWrong(this: any) {
+    this.cleanLowRisk({
+      title: '清空错题本',
+      content: '将删除本机错题记录（最多 100 条）。不影响学习进度（SRS/掌握度）、图鉴收藏与设置。',
+      run: clearWrong,
+      done: '错题本已清空',
+    });
+  },
+
+  onClearDaily(this: any) {
+    this.cleanLowRisk({
+      title: '清空每日计数',
+      content: '将把今日入门 / 进阶 / 精通计数清零并删除每日计数记录。不影响学习进度、错题本、图鉴收藏与设置。',
+      run: clearDaily,
+      done: '每日计数已清空',
+    });
+  },
+
+  /** 二次确认后才允许清空学习进度；清理后回到低风险状态，避免重复提示 */
+  onClearProgress(this: any) {
+    if (this.cleaning) return;
+    this.cleaning = true;
+    wx.showModal({
+      title: '清空学习进度',
+      content: '将删除全部单词的学习进度（SRS 复习间隔与掌握度），不可恢复。图鉴、收藏与设置会保留。',
+      confirmText: '仍要清空',
+      confirmColor: '#dc2626',
+      success: (res: any) => {
+        if (!res.confirm) return;
+        clearProgress();
+        flushAll();
+        this.lowRiskCleaned = false;
+        const quota = this.refreshDiagnostics();
+        toast(`学习进度已清空，当前占用 ${quota.percent}%`);
+      },
+      complete: () => {
+        this.cleaning = false;
+      },
     });
   },
 
@@ -253,7 +330,7 @@ Page({
     const report = this.buildReportText();
     wx.setClipboardData({
       data: report,
-      success: () => toast('诊断报告已复制'),
+      // 成功分支不再自绘 toast：微信自身的「内容已复制」提示已足够，两者会重叠互相覆盖
       fail: (err: any) => {
         // 隐私未声明（errno 112）时剪贴板会被平台拦截，提示要能指向真实原因
         const code = String((err && (err.errno || err.errCode)) || '');

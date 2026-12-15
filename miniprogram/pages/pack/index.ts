@@ -11,7 +11,7 @@ import {
 import { playPackOpening } from '../../engine/packOpening';
 import type { PackOpeningController } from '../../engine/packOpening';
 import { Stage } from '../../engine/stage';
-import { queryCanvas, readRuntimeEnv, toast, vibrate } from '../../utils/page';
+import { queryCanvas, readRuntimeEnv, safeNavigateBack, toast, vibrate } from '../../utils/page';
 import type { StageEvent } from '../../engine/events';
 import type { WordCard } from '../../models/word';
 
@@ -257,7 +257,7 @@ Page({
   },
 
   onBack(this: any) {
-    wx.navigateBack({ delta: 1 });
+    safeNavigateBack();
   },
 
   onHide(this: any) {

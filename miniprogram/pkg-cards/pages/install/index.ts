@@ -1,3 +1,5 @@
+import { safeNavigateBack } from '../../../utils/page';
+
 Page({
   data: {
     budget: '1.55 MB',
@@ -9,6 +11,6 @@ Page({
     note: '当前项目全部卡面由 Canvas 2D 代码绘制（渐变 + 文字），不含任何二进制图片。',
   },
   onBack() {
-    wx.navigateBack({ delta: 1 });
+    safeNavigateBack();
   },
 });

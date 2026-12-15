@@ -282,7 +282,10 @@ Page({
       toast('该词无发音音频，听写不可用');
       return;
     }
-    wx.navigateTo({ url: `/pages/dictation/index?id=${encodeURIComponent(card.id)}` });
+    wx.navigateTo({
+      url: `/pages/dictation/index?id=${encodeURIComponent(card.id)}`,
+      fail: () => toast('页面打开失败'),
+    });
   },
 
   onOpenMode(this: any, e: any) {
@@ -298,7 +301,10 @@ Page({
       this.refresh();
       return;
     }
-    wx.navigateTo({ url: mode.target + '?id=' + (this.data.practice ? this.data.practice.id : '') });
+    wx.navigateTo({
+      url: mode.target + '?id=' + (this.data.practice ? this.data.practice.id : ''),
+      fail: () => toast('页面打开失败'),
+    });
   },
 
   onOpenSub(this: any, e: any) {
@@ -307,7 +313,7 @@ Page({
   },
 
   onOpenReview() {
-    wx.navigateTo({ url: '/pages/review/index' });
+    wx.navigateTo({ url: '/pages/review/index', fail: () => toast('页面打开失败') });
   },
 
   onUnload() {

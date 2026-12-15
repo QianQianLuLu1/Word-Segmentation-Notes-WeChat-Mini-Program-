@@ -1,6 +1,7 @@
 import { getGachaState, getProgressMap, getStats } from '../../services/storage';
 import { DATA_STATUS } from '../../services/data';
 import { DAILY_LIMIT } from '../../constants/index';
+import { toast } from '../../utils/page';
 
 Page({
   data: {
@@ -34,12 +35,12 @@ Page({
   },
 
   onSingle(this: any) {
-    wx.navigateTo({ url: '/pages/pack/index?mode=single' });
+    wx.navigateTo({ url: '/pages/pack/index?mode=single', fail: () => toast('页面打开失败') });
   },
 
   onFive(this: any, e: any) {
     const fast = e.currentTarget.dataset.fast ? '1' : '0';
-    wx.navigateTo({ url: `/pages/pack/index?mode=five&fast=${fast}` });
+    wx.navigateTo({ url: `/pages/pack/index?mode=five&fast=${fast}`, fail: () => toast('页面打开失败') });
   },
 
   onCollection(this: any) {
@@ -51,6 +52,6 @@ Page({
   },
 
   onResources(this: any) {
-    wx.navigateTo({ url: '/pages/resources/index' });
+    wx.navigateTo({ url: '/pages/resources/index', fail: () => toast('页面打开失败') });
   },
 });

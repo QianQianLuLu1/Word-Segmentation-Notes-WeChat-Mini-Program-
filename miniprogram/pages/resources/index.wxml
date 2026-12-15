@@ -56,6 +56,18 @@
       <text class="muted">存储占用</text>
       <text class="mono">{{storageText}}</text>
     </view>
+    <view class="notice quota-{{quotaLevel}}" wx:if="{{quotaLevel !== 'ok'}}">
+      <text class="quota-title">存储预警</text>
+      <text class="quota-text">{{quotaText}}</text>
+      <view class="btn-row">
+        <view class="btn btn-ghost" bindtap="onClearWrong">清空错题本</view>
+        <view class="btn btn-ghost" bindtap="onClearDaily">清空每日计数</view>
+      </view>
+      <view class="btn-row" wx:if="{{quotaCanEscalate}}">
+        <view class="btn btn-danger" bindtap="onClearProgress">清空学习进度</view>
+      </view>
+      <text class="quota-hint">清理只删除本机记录，不影响图鉴、收藏与设置。</text>
+    </view>
   </view>
 
   <view class="card">

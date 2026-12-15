@@ -19,7 +19,7 @@ import {
 } from '../../services/storage';
 import { createProgress } from '../../models/progress';
 import { AUDIO_MANIFEST } from '../../data/audio-manifest';
-import { toast } from '../../utils/page';
+import { safeNavigateBack, toast } from '../../utils/page';
 
 Page({
   data: {
@@ -197,7 +197,7 @@ Page({
   },
 
   onBack(this: any) {
-    wx.navigateBack({ delta: 1 });
+    safeNavigateBack();
   },
 
   onUnload(this: any) {

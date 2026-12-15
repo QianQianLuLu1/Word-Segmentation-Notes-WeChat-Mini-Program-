@@ -18,7 +18,7 @@ import {
   formatBytes,
 } from '../miniprogram/services/resources.ts';
 import { FpsMeter, computeFps } from '../miniprogram/engine/fps.ts';
-import { formatReport } from '../miniprogram/services/diagnostics.ts';
+import { formatReport, quotaStatus } from '../miniprogram/services/diagnostics.ts';
 import {
   cardSourceOf,
   mergeCards,
@@ -193,6 +193,24 @@ ok('诊断报告：字段齐全、无 undefined、包含资源与帧率', () => 
     assert.ok(text.includes(token), `报告缺少：${token}`);
   }
   assert.ok(!text.includes('undefined'));
+});
+
+ok('配额预警：<80% 静默，80% 起黄色，95% 起红色', () => {
+  assert.deepEqual(quotaStatus(700, 10240), { level: 'ok', percent: 6, text: '' });
+  const warn = quotaStatus(8192, 10240);
+  assert.equal(warn.level, 'warn');
+  assert.equal(warn.percent, 80);
+  assert.ok(warn.text.includes('存储已用 80%，建议清理'), warn.text);
+  assert.ok(warn.text.includes('不影响图鉴、收藏与设置'), warn.text);
+  const danger = quotaStatus(9728, 10240);
+  assert.equal(danger.level, 'danger');
+  assert.equal(danger.percent, 95);
+  assert.ok(danger.text.includes('95%') && danger.text.includes('立即清理'), danger.text);
+});
+
+ok('配额预警：limit 缺失或为 0 时不误报', () => {
+  assert.deepEqual(quotaStatus(120, 0), { level: 'ok', percent: 0, text: '' });
+  assert.deepEqual(quotaStatus(NaN, 10240), { level: 'ok', percent: 0, text: '' });
 });
 
 console.log(`resources.test PASS (${passed} checks)`);

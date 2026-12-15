@@ -12,6 +12,7 @@ import { DAILY_LIMIT, SOFT_LIMIT, maybePromoteMastery, recordPractice } from '..
 import { daySeed, shuffleSeeded } from '../../../services/session';
 import { SENTENCE_BANK } from '../../data/sentences';
 import type { SentenceItem } from '../../data/sentences';
+import { safeNavigateBack } from '../../../utils/page';
 
 const NEED = 10;
 
@@ -45,7 +46,7 @@ Page({
         cancelText: '返回',
         success: (res: any) => {
           if (res.confirm) this.setData({ soft: true });
-          else wx.navigateBack({ delta: 1 });
+          else safeNavigateBack();
         },
       });
     }
@@ -104,7 +105,7 @@ Page({
 
   onBack() {
     flushAll();
-    wx.navigateBack({ delta: 1 });
+    safeNavigateBack();
   },
 
   onUnload() {

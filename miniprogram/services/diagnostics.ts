@@ -48,6 +48,41 @@ export interface DiagnosticsInput {
   draws: number;
 }
 
+/** 配额阈值：≥80% 提示清理，≥95% 视为接近上限 */
+export const QUOTA_WARN_PERCENT = 80;
+export const QUOTA_DANGER_PERCENT = 95;
+
+export type QuotaLevel = 'ok' | 'warn' | 'danger';
+
+export interface QuotaStatus {
+  level: QuotaLevel;
+  percent: number;
+  text: string;
+}
+
+/** 存储配额预警：纯计算，便于 Node 测试；limit 缺失时不做任何提示 */
+export function quotaStatus(currentSizeKB: number, limitSizeKB: number): QuotaStatus {
+  const current = Number(currentSizeKB) || 0;
+  const limit = Number(limitSizeKB) || 0;
+  if (limit <= 0) return { level: 'ok', percent: 0, text: '' };
+  const percent = Math.floor((current / limit) * 100);
+  if (percent >= QUOTA_DANGER_PERCENT) {
+    return {
+      level: 'danger',
+      percent,
+      text: `存储已用 ${percent}%，接近上限，请立即清理。可先清空错题本与每日计数，不影响图鉴、收藏与设置。`,
+    };
+  }
+  if (percent >= QUOTA_WARN_PERCENT) {
+    return {
+      level: 'warn',
+      percent,
+      text: `存储已用 ${percent}%，建议清理。可先清空错题本与每日计数，不影响图鉴、收藏与设置。`,
+    };
+  }
+  return { level: 'ok', percent, text: '' };
+}
+
 function pad(value: string | number, fallback = '未知'): string {
   const text = String(value === undefined || value === null ? '' : value).trim();
   return text || fallback;

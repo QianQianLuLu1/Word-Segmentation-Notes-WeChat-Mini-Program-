@@ -98,7 +98,10 @@ Page({
   onDictation(this: any) {
     const card = this.data.card;
     if (!card) return;
-    wx.navigateTo({ url: `/pages/dictation/index?id=${encodeURIComponent(card.id)}` });
+    wx.navigateTo({
+      url: `/pages/dictation/index?id=${encodeURIComponent(card.id)}`,
+      fail: () => toast('页面打开失败'),
+    });
   },
 
   onPrev(this: any) {

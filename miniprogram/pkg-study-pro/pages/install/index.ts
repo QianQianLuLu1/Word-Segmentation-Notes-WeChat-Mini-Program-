@@ -1,3 +1,5 @@
+import { safeNavigateBack } from '../../../utils/page';
+
 Page({
   data: {
     passLine: '75%',
@@ -12,6 +14,6 @@ Page({
     wx.navigateTo({ url: e.currentTarget.dataset.url });
   },
   onBack() {
-    wx.navigateBack({ delta: 1 });
+    safeNavigateBack();
   },
 });

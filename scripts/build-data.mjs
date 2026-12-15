@@ -438,8 +438,9 @@ export function shardNameOf(id: string): string | null {
   writeFileSync(join(OUT, 'data', 'index.ts'), indexCode, 'utf8');
   const indexBytes = statSync(join(OUT, 'data', 'index.ts')).size;
 
+  // 报告是入库产物，不写 generatedAt / 时间戳：否则每次 build:data（含 npm run verify）
+  // 都会弄脏工作区，且产物字节不可复现。来源版本已由 sources 里的 commit 固定。
   const report = {
-    generatedAt: new Date().toISOString(),
     sources: {
       wordlists: 'KyleBing/english-vocabulary@731240a848dca14e2cf17510f384312b788863c1',
       ecdict: 'skywind3000/ECDICT@39cfb9672c0906b63569e0453c2e6abfb9ab182a',

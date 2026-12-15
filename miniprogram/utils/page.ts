@@ -100,6 +100,19 @@ export function toast(title: string): void {
   }
 }
 
+/**
+ * 返回上一页：以非首屏页面为入口（场景值 / 分享 / 冷启动直达）时页面栈只有一层，
+ * wx.navigateBack 会静默失败并停在原地，此时 reLaunch 回首页兜底。
+ */
+export function safeNavigateBack(fallbackUrl = '/pages/home/index'): void {
+  wx.navigateBack({
+    delta: 1,
+    fail: () => {
+      wx.reLaunch({ url: fallbackUrl });
+    },
+  });
+}
+
 export function vibrate(type: 'light' | 'medium' | 'heavy'): void {
   try {
     wx.vibrateShort({ type });

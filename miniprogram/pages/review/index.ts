@@ -1,4 +1,5 @@
 import { getWrong, clearWrong, flushAll } from '../../services/storage';
+import { safeNavigateBack } from '../../utils/page';
 
 Page({
   data: {
@@ -26,7 +27,7 @@ Page({
 
   onBack() {
     flushAll();
-    wx.navigateBack({ delta: 1 });
+    safeNavigateBack();
   },
 
   onUnload() {

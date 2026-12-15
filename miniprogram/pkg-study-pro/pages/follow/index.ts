@@ -6,17 +6,19 @@ import { recordFollow } from '../../../services/study';
 import { pickQueue } from '../../../services/session';
 import { hasAudio, playWord } from '../../../services/audio';
 import type { WordCard } from '../../../models/word';
+import { safeNavigateBack } from '../../../utils/page';
 
 const NEED = 8;
 
 /**
- * RecorderManager 是全局唯一实例，且官方未提供 offStop / offError，
+ * RecorderManager 是全局唯一实例，且官方未提供 offStop / offError / offInterruptionBegin，
  * 每个页面实例都注册一次回调会不断叠加（并向已卸载页面 setData），
  * 因此只在模块级注册一次，再分发给当前页面。
  */
 let recorderBound = false;
 let stopHandler: ((res: any) => void) | null = null;
 let errorHandler: ((err: any) => void) | null = null;
+let interruptionHandler: (() => void) | null = null;
 
 function bindRecorder(recorder: any): void {
   if (recorderBound) return;
@@ -26,6 +28,11 @@ function bindRecorder(recorder: any): void {
   });
   recorder.onError((err: any) => {
     if (errorHandler) errorHandler(err);
+  });
+  // 录音被微信语音/通话或系统音频占用打断时只会触发本回调（不会走 onStop），
+  // 页面据此回到非录音态，否则 UI 会一直停在「停止录音」。
+  recorder.onInterruptionBegin(() => {
+    if (interruptionHandler) interruptionHandler();
   });
 }
 
@@ -89,8 +96,14 @@ Page({
       this.setData({ recording: false });
       wx.showToast({ title: recordErrorText(err), icon: 'none' });
     };
+    this.onRecInterruption = () => {
+      if (!this.alive) return;
+      this.setData({ recording: false });
+      wx.showToast({ title: '录音被系统打断，请重新录制', icon: 'none' });
+    };
     stopHandler = this.onRecStop;
     errorHandler = this.onRecError;
+    interruptionHandler = this.onRecInterruption;
     const queue = pickQueue('pro', NEED, Date.now(), getProgressMap(), indexPool());
     const today = dailyCount('pro');
     this.setData({ queue, today });
@@ -102,7 +115,7 @@ Page({
         cancelText: '返回',
         success: (res: any) => {
           if (res.confirm) this.setData({ soft: true });
-          else wx.navigateBack({ delta: 1 });
+          else safeNavigateBack();
         },
       });
     }
@@ -240,14 +253,15 @@ Page({
 
   onBack() {
     flushAll();
-    wx.navigateBack({ delta: 1 });
+    safeNavigateBack();
   },
 
   onUnload(this: any) {
     this.alive = false;
-    // RecorderManager 无法 offStop/offError：先摘掉分发目标再 stop，避免回调打到已卸载页面
+    // RecorderManager 无法 offStop/offError/offInterruptionBegin：先摘掉分发目标再 stop，避免回调打到已卸载页面
     if (stopHandler === this.onRecStop) stopHandler = null;
     if (errorHandler === this.onRecError) errorHandler = null;
+    if (interruptionHandler === this.onRecInterruption) interruptionHandler = null;
     try {
       if (this.data.recording) this.recorder.stop();
       if (this.player) this.player.destroy();
