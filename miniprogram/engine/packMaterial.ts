@@ -303,26 +303,50 @@ export function packSilhouette(n: number): number[] {
   const seg = Math.max(3, Math.round(n / 4));
   const pts: number[] = [];
   const w = PACK_W;
-  const rt = topWave(1);
-  const rb = bottomWave(1);
-  for (let i = 0; i < seg; i += 1) {
-    const t = i / seg;
-    const y = topWave(t);
-    pts.push(px(t * w, y), y);
+  // 圆角 10u（P2-1）：参考的软包四角不是直角，直角在 3D 侧壁上会读成纸盒。
+  // 两侧/上下仍保留软包的波浪，只把四个角切圆。
+  const R = 10;
+  const t0 = topWave(0);
+  const t1 = topWave(1);
+  const b0 = bottomWave(0);
+  const b1 = bottomWave(1);
+  const arc = (cx: number, cy: number, a0: number, a1: number): void => {
+    const steps = 3;
+    for (let i = 1; i <= steps; i += 1) {
+      const a = a0 + (a1 - a0) * (i / steps);
+      pts.push(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+    }
+  };
+  // 顶边（左→右）
+  for (let i = 0; i <= seg; i += 1) {
+    const x = R + (w - 2 * R) * (i / seg);
+    const y = topWave(x / w);
+    pts.push(px(x, y), y);
   }
-  for (let i = 0; i < seg; i += 1) {
-    const y = rt + (rb - rt) * (i / seg);
+  // 右上圆角
+  arc(px(w - R, t1) - R, t1 + R, -Math.PI / 2, 0);
+  // 右缘
+  for (let i = 1; i < seg; i += 1) {
+    const y = t1 + R + (b1 - R - (t1 + R)) * (i / seg);
     pts.push(px(w, y), y);
   }
-  for (let i = 0; i < seg; i += 1) {
-    const t = 1 - i / seg;
-    const y = bottomWave(t);
-    pts.push(px(t * w, y), y);
+  // 右下圆角
+  arc(px(w - R, b1) - R, b1 - R, 0, Math.PI / 2);
+  // 底边（右→左）
+  for (let i = 0; i <= seg; i += 1) {
+    const x = w - R - (w - 2 * R) * (i / seg);
+    const y = bottomWave(x / w);
+    pts.push(px(x, y), y);
   }
-  for (let i = 0; i < seg; i += 1) {
-    const y = rb + (rt - rb) * (i / seg);
+  // 左下圆角
+  arc(R, b0 - R, Math.PI / 2, Math.PI);
+  // 左缘
+  for (let i = 1; i < seg; i += 1) {
+    const y = b0 - R - (b0 - R - (t0 + R)) * (i / seg);
     pts.push(0, y);
   }
+  // 左上圆角
+  arc(R, t0 + R, Math.PI, Math.PI * 1.5);
   return pts;
 }
 
@@ -754,6 +778,28 @@ export function bakePack(factory: Factory, scheme: PackScheme, scale: number, la
   drawCrimp(g, sw, 0, CRIMP_TOP, false, 771);
   drawCrimp(g, sw, CRIMP_BOT, h, true, 991);
 
+  /* 5b. 压纹对比补强（P1-1）：参考的竖楞 mean|dL/dx| ≥3.6，旧版只有 2.4。
+     叠一层高频「暗楞 + 亮楞」，只在上下封口带内，不碰包体。 */
+  g.save();
+  g.globalCompositeOperation = 'overlay';
+  const ribPitch = 5.1;
+  const crimpBands: Array<[number, number]> = [
+    [0, CRIMP_TOP],
+    [CRIMP_BOT, h],
+  ];
+  for (let bi = 0; bi < crimpBands.length; bi += 1) {
+    const y0 = crimpBands[bi][0];
+    const y1 = crimpBands[bi][1];
+    for (let x = 0; x < w; x += ribPitch) {
+      g.fillStyle = 'rgba(8,14,58,.22)';
+      g.fillRect(x, y0, 2.1, y1 - y0);
+      g.fillStyle = 'rgba(255,255,255,.20)';
+      g.fillRect(x + 2.5, y0, 1.7, y1 - y0);
+    }
+  }
+  g.restore();
+  g.globalCompositeOperation = 'source-over';
+
   /* 6. 折痕：上折痕是暗线 + 下方反弹光；下折痕只有暗线 */
   g.fillStyle = sw.crease;
   g.globalAlpha = 0.55;
@@ -817,6 +863,37 @@ export function bakePack(factory: Factory, scheme: PackScheme, scale: number, la
   if (grainA) tile(g, grainA, w, h, 0.16, 'overlay', 0.62);
   drawEmblem(g, sw, w * 0.5 - 1, 367, 152);
 
+  /* 8b. 星箔统一（P1-2）：徽标八个折面各自渐变会在交界留下直线接缝。
+     用同一条星形路径裁一张连续银箔渐变把接缝盖掉，再叠一条锐高光带，
+     得到「一块连续箔 + 一条随视角走的光」而不是拼贴。 */
+  g.save();
+  starPath(g, w * 0.5 - 1, 367, 152);
+  g.clip();
+  const foil = g.createLinearGradient(w * 0.5 - 152, 367 - 152, w * 0.5 + 132, 367 + 96);
+  foil.addColorStop(0, 'rgba(226,236,255,.58)');
+  foil.addColorStop(0.24, 'rgba(255,255,255,.66)');
+  foil.addColorStop(0.44, 'rgba(198,211,234,.52)');
+  foil.addColorStop(0.62, 'rgba(122,137,174,.50)');
+  foil.addColorStop(0.84, 'rgba(168,184,214,.42)');
+  foil.addColorStop(1, 'rgba(210,222,244,.46)');
+  g.globalCompositeOperation = 'overlay';
+  g.fillStyle = foil;
+  g.fillRect(w * 0.5 - 165, 200, 330, 340);
+
+  const spec = g.createLinearGradient(w * 0.5 - 150, 280, w * 0.5 + 90, 450);
+  spec.addColorStop(0, 'rgba(255,255,255,0)');
+  spec.addColorStop(0.42, 'rgba(255,255,255,.92)');
+  spec.addColorStop(0.5, 'rgba(255,255,255,.22)');
+  spec.addColorStop(0.62, 'rgba(214,232,255,.36)');
+  spec.addColorStop(1, 'rgba(255,255,255,0)');
+  g.globalCompositeOperation = 'lighter';
+  g.globalAlpha = 0.55;
+  g.fillStyle = spec;
+  g.fillRect(w * 0.5 - 165, 200, 330, 340);
+  g.restore();
+  g.globalCompositeOperation = 'source-over';
+  g.globalAlpha = 1;
+
   /* 9. 印刷字 */
   printText(g, '拆词记', 42 * k, 148 * k, `700 ${40 * k}px "PingFang SC","Noto Sans CJK SC",sans-serif`, 'rgba(255,255,255,.97)', 'left', 0);
   printText(g, 'FREQUENCY SELECTED', 44 * k, 170 * k, `500 ${11 * k}px "PingFang SC","Noto Sans CJK SC",sans-serif`, 'rgba(255,255,255,.60)', 'left', 1.6 * k);
@@ -879,6 +956,15 @@ export function bakePack(factory: Factory, scheme: PackScheme, scale: number, la
     g.fillRect(0, y0, wd, y1 - y0);
   }
 
+  // 左缘 4px 蓝相柔光（P1-4）：参考是 #DFE7FC→#737CE3 的窄过渡，
+  // 旧版是 8px 中性灰白刀线，色相和包体不同族。
+  const lb = g.createLinearGradient(0, 0, 4.4, 0);
+  lb.addColorStop(0, 'rgba(223,231,252,.58)');
+  lb.addColorStop(0.38, 'rgba(150,163,235,.30)');
+  lb.addColorStop(1, 'rgba(115,124,227,0)');
+  g.fillStyle = lb;
+  g.fillRect(0, 0, 4.4, h);
+
   // 右缘的暗部与滚光必须跟着透视边走：矩形渐变在内收段会被裁掉亮边，
   // 右缘会变成一条「没有高光的硬切口」。这里沿实际边缘分几道描边叠加，
   // 由外到内依次是 亮滚边(1.4) → 亮晕(3.4) → 暗部(9/20/34)，只画在包体一侧。
@@ -926,6 +1012,28 @@ export function bakePack(factory: Factory, scheme: PackScheme, scale: number, la
   g.strokeStyle = `rgba(255,255,255,${0.10 + sw.rimAlpha * 0.20})`;
   g.lineWidth = 1;
   g.stroke();
+
+  /* 10b. 主光方向梯度（P0-5）：3D 面光在平面上是常数，横跨 ΔL 只有 12。
+     平面光照的位置差异是「离光源越远越暗」，烘焙层补一层横向衰减 + 左 1/3 窄亮带，
+     几何侧壁/倒角仍然走真实法线着色，两者叠加后前脸横跨 ΔL≥25。 */
+  const dirLight = g.createLinearGradient(0, 0, w, 0);
+  dirLight.addColorStop(0, 'rgba(255,255,255,.17)');
+  dirLight.addColorStop(0.1, 'rgba(255,255,255,.075)');
+  dirLight.addColorStop(0.28, 'rgba(255,255,255,0)');
+  dirLight.addColorStop(0.6, 'rgba(7,11,48,.13)');
+  dirLight.addColorStop(1, 'rgba(4,7,36,.46)');
+  g.fillStyle = dirLight;
+  g.fillRect(0, 0, w, h);
+
+  // 左 1/3 的窄镜面光带（20–40u 宽，比邻近区域高 ≥12 L）
+  const strip = g.createLinearGradient(w * 0.1, 0, w * 0.29, 0);
+  strip.addColorStop(0, 'rgba(236,244,255,0)');
+  strip.addColorStop(0.4, 'rgba(242,248,255,.16)');
+  strip.addColorStop(0.52, 'rgba(255,255,255,.24)');
+  strip.addColorStop(0.68, 'rgba(230,240,255,.12)');
+  strip.addColorStop(1, 'rgba(230,240,255,0)');
+  g.fillStyle = strip;
+  g.fillRect(w * 0.1, CREASE_TOP, w * 0.19, h - CREASE_TOP - 12);
 
   /* 11. 磨损：四角擦白、边缘豁口、细划痕 */
   const wr = mulberry32(20261215);
@@ -1131,6 +1239,59 @@ export function bakeLip(factory: Factory, scheme: PackScheme, scale: number): an
   g.strokeStyle = 'rgba(24,34,80,.28)';
   g.lineWidth = 0.8;
   g.stroke();
+  return c;
+}
+
+/**
+ * 撕口内腔后壁（P0-2）：旧版是一整块 rgba(22,24,52,.88) 的近黑，
+ * 100% 放大读作「破洞」。这里按参考帧做成「被照亮的纸腔」：
+ *   顶部（袋底）最亮 #F7FAFF → 撕口线附近 #D2DCF2，侧壁做 18% 内阴影，
+ *   再叠 8 条纸叠层的横向分界，撕口带内能测到 ≥3 个明暗层次。
+ * 纹理坐标与卡包同源（460×702，y 向下），运行时贴在内腔平面上。
+ */
+export function bakeCavity(factory: Factory): any {
+  const w = PACK_W;
+  const h = PACK_H;
+  const made = layer(factory, w, h, 1);
+  if (!made) return null;
+  const { c, g } = made;
+  // 可见区域只到撕口线（y≈110），梯度主要铺在前 160u
+  const grd = g.createLinearGradient(0, 0, 0, 240);
+  grd.addColorStop(0, '#f9fbff');
+  grd.addColorStop(0.34, '#eaf0fc');
+  grd.addColorStop(0.62, '#dde5f7');
+  grd.addColorStop(1, '#c9d4ef');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, w, h);
+
+  // 侧壁内阴影：越靠左右越暗，读出袋子的宽度
+  const side = g.createLinearGradient(0, 0, w, 0);
+  side.addColorStop(0, 'rgba(38,52,96,.30)');
+  side.addColorStop(0.07, 'rgba(38,52,96,.10)');
+  side.addColorStop(0.5, 'rgba(38,52,96,0)');
+  side.addColorStop(0.93, 'rgba(38,52,96,.12)');
+  side.addColorStop(1, 'rgba(38,52,96,.32)');
+  g.fillStyle = side;
+  g.fillRect(0, 0, w, h);
+
+  // 纸叠层：内腔里的横向分界（只在前 160u，越深越弱）
+  const rnd = mulberry32(9091);
+  for (let i = 0; i < 9; i += 1) {
+    const y = 8 + i * 17 + rnd() * 5;
+    const a = 0.1 * (1 - y / 200);
+    if (a <= 0.01) continue;
+    g.fillStyle = `rgba(96,112,158,${a.toFixed(3)})`;
+    g.fillRect(14 + rnd() * 20, y, w - 28 - rnd() * 30, 1.4);
+    g.fillStyle = `rgba(255,255,255,${(a * 1.3).toFixed(3)})`;
+    g.fillRect(14 + rnd() * 20, y + 1.6, w - 28 - rnd() * 30, 1.1);
+  }
+
+  // 纸纤维噪点
+  for (let i = 0; i < 900; i += 1) {
+    const v = rnd();
+    g.fillStyle = v > 0.5 ? 'rgba(255,255,255,.16)' : 'rgba(120,136,178,.10)';
+    g.fillRect(rnd() * w, rnd() * 220, 1.2, 1);
+  }
   return c;
 }
 

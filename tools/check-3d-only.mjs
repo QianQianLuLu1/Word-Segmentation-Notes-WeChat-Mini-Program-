@@ -207,6 +207,23 @@ const sceneSrc = existsSync(SCENES[0]) ? stripComments(read(SCENES[0])) : '';
 for (const sym of ['drawPack3D', 'drawCardSlab', 'emitFx3D', 'shadowPass']) {
   if (!sceneSrc.includes(sym)) fail('3D', `scenes/ceremony.ts 未使用 3D 主路径符号 ${sym}`);
 }
+
+/* ------------------------------------------------------------------ *
+ * 5b. 第 3 批质量项：厚度 / 内腔 / 接触阴影的接线必须在位
+ *     （这些是「做了但没接」的高发点：几何写好了，场景没传贴图/没开开关）
+ * ------------------------------------------------------------------ */
+for (const sym of ['cavityTex', 'packSheen', 'shadowBlob', 'sidePal', 'sheenA']) {
+  if (!sceneSrc.includes(sym)) fail('3D', `scenes/ceremony.ts 缺少第 3 批质量接线：${sym}`);
+}
+if (!/cavity:\s*budget\.cavity/.test(sceneSrc)) fail('3D', 'scenes/ceremony.ts 必须把 budget.cavity 传给 drawPack3D');
+const packSrc = existsSync(join(MP, 'engine/three/pack.ts')) ? read(join(MP, 'engine/three/pack.ts')) : '';
+if (!/expandRightX/.test(packSrc)) fail('3D', 'pack.ts 必须用 expandRightX 保证 yaw=0 时右侧壁可见');
+if (!/SIDE_CHEAT/.test(packSrc)) fail('3D', 'pack.ts 缺少 SIDE_CHEAT（厚度作弊常数）');
+if (!/drawLip|drawPaperLayers/.test(packSrc)) fail('3D', 'pack.ts 缺少撕裂截面 / 纸叠层');
+const shadowSrc = existsSync(join(MP, 'engine/three/shadow.ts')) ? read(join(MP, 'engine/three/shadow.ts')) : '';
+if (!/176,176,230/.test(shadowSrc)) fail('3D', 'shadow.ts 的阴影颜色必须是 mix(bg, packTint) 的冷紫，不能是褐灰');
+if (!/core|blob/.test(shadowSrc)) fail('3D', 'shadow.ts 缺少接触核 / 柔边核');
+
 const singleSrc = existsSync(SCENES[1]) ? read(SCENES[1]) : '';
 const fiveSrc = existsSync(SCENES[2]) ? read(SCENES[2]) : '';
 if (!/from\s*['"]\.\/ceremony['"]/.test(singleSrc) || !/createCeremonyScene/.test(singleSrc)) {

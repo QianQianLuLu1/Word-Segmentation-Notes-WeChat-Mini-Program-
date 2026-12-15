@@ -4,8 +4,8 @@
  *   - 前脸：贴 packMaterial 烘焙的印刷面，按撕口线拆成上（封口条）/ 下（包体）两片；
  *   - 倒角：前 / 后各一圈斜切环，法线是「轮廓外法线 + ±z」的混合，单独受光；
  *   - 侧壁：沿轮廓一圈，按法线分组着色，投出体积感；
- *   - 内腔：撕开后露出的暗部，压在前脸后面；
- *   - 撕口：上半片绕封口线做 3D 翻转 + 位移，撕裂截面的纸口用薄条几何表现。
+ *   - 内腔：撕开后露出的纸腔 —— 后壁贴纹理（上暗下亮）、纸叠层、齿根 AO；
+ *   - 撕口：上半片绕封口线做 3D 翻转 + 位移，撕裂截面的纸口用三层薄条表现。
  *
  * 所有屏幕坐标都是「设计坐标」，投影在 camera.ts。
  */
@@ -16,12 +16,15 @@ import { project, depthOf } from './camera';
 import type { LightRig, Palette } from './light';
 import { shadeFace, createShade, paletteColor } from './light';
 import type { PackShape, Poly } from './geometry';
-import { buildPackShape, clipHalfPlaneX, offsetPoly } from './geometry';
+import { buildPackShape, clipHalfPlaneX, scalePoly, expandRightX } from './geometry';
 import type { ShadeOut } from './light';
 import { drawPlanarTexture, traceLocalPoly } from './texture';
 
 export interface PackRender {
   shape: PackShape;
+  /** 右缘外扩后的轮廓（侧壁用：yaw=0 时也保证右壁可见） */
+  outlineR: Poly;
+  insetR: Poly;
   segs: number;
   t: number;
   bevel: number;
@@ -33,12 +36,14 @@ export interface PackRender {
   mFront: Mat4;
   mFlap: Mat4;
   mBase: Mat4;
+  mCav: Mat4;
   tmpA: Mat4;
   tmpB: Mat4;
   lipX: Float32Array;
   lipY: Float32Array;
   innerPoly: Poly;
   edgePal: Palette;
+  sidePal: Palette;
   shade: ShadeOut;
   nrm: { x: number; y: number; z: number };
   pt: { x: number; y: number; z: number };
@@ -52,11 +57,25 @@ const RING_WALL_B = 3;
 const RING_BEVEL_B = 4;
 const RING_INNER = 5;
 const RINGS = 6;
+
+/**
+ * 右缘外扩量（world 单位）。
+ * 只靠真实 yaw（静止时 −3°）侧壁只有 2px，56 单位的厚度读不出来（P0-3）。
+ * 参考片用「右缘内收 2.1%W」的透视作弊，这里做等价处理：
+ * 后壁轮廓右缘外扩 9u、左缘不动 —— 等效于相机略偏左看，右壁稳定可见。
+ */
+const SIDE_CHEAT = 18;
 /** 撕口纸口厚度（设计像素） */
-const LIP = 2.8;
+const LIP = 2.2;
 const TEETH = 32;
 
-export function createPackRender(segments: number, bevel: number, thickness: number, edgePal: Palette): PackRender {
+export function createPackRender(
+  segments: number,
+  bevel: number,
+  thickness: number,
+  edgePal: Palette,
+  sidePal?: Palette,
+): PackRender {
   const shape = buildPackShape(segments, bevel);
   const n = shape.outline.length / 2;
   const wallN = new Float32Array(n * 3);
@@ -76,18 +95,16 @@ export function createPackRender(segments: number, bevel: number, thickness: num
     wallN[i * 3 + 1] = ny / l;
     wallN[i * 3 + 2] = 0;
 
-    let fx = (nx / l) * 0.72;
-    let fy = (ny / l) * 0.72;
-    let fz = 0.7;
-    let fl = Math.sqrt(fx * fx + fy * fy + fz * fz) || 1;
-    bevFn[i * 3] = fx / fl;
-    bevFn[i * 3 + 1] = fy / fl;
-    bevFn[i * 3 + 2] = fz / fl;
-    fz = -0.7;
-    fl = Math.sqrt(fx * fx + fy * fy + fz * fz) || 1;
-    bevBn[i * 3] = fx / fl;
-    bevBn[i * 3 + 1] = fy / fl;
-    bevBn[i * 3 + 2] = fz / fl;
+    // 前倒角法线：外法线 0.72 + z 0.7；后倒角：外法线 0.72 − z 0.7
+    const bx0 = (nx / l) * 0.72;
+    const by0 = (ny / l) * 0.72;
+    let fl = Math.sqrt(bx0 * bx0 + by0 * by0 + 0.49) || 1;
+    bevFn[i * 3] = bx0 / fl;
+    bevFn[i * 3 + 1] = by0 / fl;
+    bevFn[i * 3 + 2] = 0.7 / fl;
+    bevBn[i * 3] = bx0 / fl;
+    bevBn[i * 3 + 1] = by0 / fl;
+    bevBn[i * 3 + 2] = -0.7 / fl;
   }
 
   const lipX = new Float32Array(TEETH + 1);
@@ -100,6 +117,8 @@ export function createPackRender(segments: number, bevel: number, thickness: num
 
   return {
     shape,
+    outlineR: expandRightX(shape.outline, shape.w, SIDE_CHEAT),
+    insetR: expandRightX(shape.inset, shape.w, SIDE_CHEAT),
     segs: n,
     t: thickness,
     bevel,
@@ -111,12 +130,14 @@ export function createPackRender(segments: number, bevel: number, thickness: num
     mFront: mat4(),
     mFlap: mat4(),
     mBase: mat4(),
+    mCav: mat4(),
     tmpA: mat4(),
     tmpB: mat4(),
     lipX,
     lipY,
-    innerPoly: offsetPoly(shape.inset, 12),
+    innerPoly: scalePoly(shape.inset, (shape.w - 24) / shape.w, (shape.h - 24) / shape.h),
     edgePal,
+    sidePal: sidePal || edgePal,
     shade: createShade(),
     nrm: { x: 0, y: 0, z: 0 },
     pt: { x: 0, y: 0, z: 0 },
@@ -152,6 +173,62 @@ function ringPath(ctx: any, rd: PackRender, k: number, i0: number, i1: number, r
   }
 }
 
+/** 两条环之间的一段带（i0..i1），逐段取法线着色，同色段合并成一次 fill */
+function drawBand(
+  ctx: any,
+  rd: PackRender,
+  li: LightRig,
+  view: CameraView,
+  m: Mat4,
+  inner: number,
+  outer: number,
+  normals: Float32Array,
+  step: number,
+  groups: number,
+  alpha: number,
+  lumK: number,
+  pal: Palette,
+): void {
+  if (!rd.ringOk[inner] || !rd.ringOk[outer]) return;
+  const n = rd.segs;
+  const baseI = inner * n * 2;
+  const baseO = outer * n * 2;
+  const seg = Math.max(1, Math.ceil(n / groups));
+  ctx.globalAlpha = alpha;
+  for (let g = 0; g < n; g += seg) {
+    const gEnd = Math.min(n, g + seg);
+    // 取该段中点法线做一次 Lambert
+    let nx = 0;
+    let ny = 0;
+    let nz = 0;
+    for (let i = g; i < gEnd; i += 1) {
+      nx += normals[i * 3];
+      ny += normals[i * 3 + 1];
+      nz += normals[i * 3 + 2];
+    }
+    const nl = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+    nx /= nl;
+    ny /= nl;
+    nz /= nl;
+    mat4Dir(m, nx, ny, nz, rd.nrm);
+    // 视向量在面上的变化很小，用包心代替段中心（省一次投影）
+    shadeFace(li, view, rd.nrm.x, rd.nrm.y, rd.nrm.z, m[3], m[7], m[10], rd.shade);
+    const col = paletteColor(pal, rd.shade.lum * lumK, rd.shade.tint);
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    for (let i = g; i < gEnd; i += 1) {
+      const j = (i + 1) % n;
+      ctx.moveTo(rd.rings[baseI + i * 2], rd.rings[baseI + i * 2 + 1]);
+      ctx.lineTo(rd.rings[baseI + j * 2], rd.rings[baseI + j * 2 + 1]);
+      ctx.lineTo(rd.rings[baseO + j * 2], rd.rings[baseO + j * 2 + 1]);
+      ctx.lineTo(rd.rings[baseO + i * 2], rd.rings[baseO + i * 2 + 1]);
+      ctx.closePath();
+    }
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
 function tintPoly(ctx: any, poly: Poly, m: Mat4, view: CameraView, color: string, alpha: number): void {
   if (!traceLocalPoly(ctx, poly, m, view)) return;
   ctx.save();
@@ -184,6 +261,14 @@ export interface PackDrawOpts {
   dz: number;
   /** 统一缩放（片尾 3D 定格卡包用；主演出保持 1） */
   scale?: number;
+  /** 内腔后壁纹理（上暗下亮 + 纸叠层） */
+  cavityTex?: any;
+  /** 视角相关高光扫光条 */
+  sheenTex?: any;
+  /** 高光强度 0..1（由 sheenAt 算） */
+  sheenA?: number;
+  /** 高光面内横向偏移 −1..1 */
+  sheenU?: number;
 }
 
 /** 画卡包，返回包心的相机深度（供深度排序） */
@@ -192,6 +277,7 @@ export function drawPack3D(ctx: any, view: CameraView, li: LightRig, rd: PackRen
   mat4FromEuler(rd.mBase, opts.dx, opts.dy, opts.dz, 0, opts.tiltY, opts.tiltX, sc, sc, sc);
   const m = rd.mBase;
   const hz = rd.t / 2;
+  const b = rd.bevel;
   const shape = rd.shape;
   const alpha = opts.alpha;
   if (alpha <= 0.004) return 0;
@@ -199,31 +285,64 @@ export function drawPack3D(ctx: any, view: CameraView, li: LightRig, rd: PackRen
   mat4FromEuler(rd.mFront, 0, 0, hz, 0, 0, 0, 1, 1, 1);
   mat4Multiply(rd.mFront, m, rd.mFront);
 
+  // 环的 z：前脸 hz → 前倒角底 hz-b → 后倒角底 −hz+b → 后脸 −hz
   projectRing(rd, RING_FRONT, m, view, shape.outline, hz);
-  projectRing(rd, RING_BEVEL_F, m, view, shape.inset, hz - rd.bevel * 0.35);
-  projectRing(rd, RING_WALL_F, m, view, shape.outline, hz - rd.bevel);
-  projectRing(rd, RING_WALL_B, m, view, shape.outline, -hz + rd.bevel);
-  projectRing(rd, RING_BEVEL_B, m, view, shape.inset, -hz + rd.bevel * 0.35);
-  projectRing(rd, RING_INNER, m, view, shape.inset, hz - rd.bevel - 6);
+  projectRing(rd, RING_BEVEL_F, m, view, shape.inset, hz - b);
+  projectRing(rd, RING_WALL_F, m, view, shape.outline, hz - b);
+  projectRing(rd, RING_WALL_B, m, view, rd.outlineR, -hz + b);
+  projectRing(rd, RING_BEVEL_B, m, view, rd.insetR, -hz);
+  // 内腔后壁：z 压到接近后脸，撕开后才有「袋子里的深度」
+  const cavZ = -hz + 8;
+  projectRing(rd, RING_INNER, m, view, rd.innerPoly, cavZ);
 
-  // 1) 内腔：撕开后露出的暗部
-  if (opts.cavity && opts.tearP > 0.01 && rd.ringOk[RING_INNER]) {
-    ctx.save();
-    ctx.beginPath();
-    ringPath(ctx, rd, RING_INNER, 0, rd.segs - 1, false);
-    ctx.closePath();
-    ctx.globalAlpha = alpha * Math.min(1, opts.tearP * 3);
-    ctx.fillStyle = 'rgba(22,24,52,0.88)';
-    ctx.fill();
-    ctx.restore();
+  const groups = Math.max(2, Math.min(12, opts.groups));
+
+  // 1) 内腔：后壁（纹理）→ 纸叠层 → 齿根 AO。全部压在前脸后面。
+  if (opts.cavity && opts.tearP > 0.01) {
+    const cav = Math.min(1, opts.tearP * 3);
+    const ax = -shape.w / 2;
+    const ay = shape.h / 2;
+    const bx = shape.w / 2;
+    const by = -shape.h / 2;
+    mat4FromEuler(rd.mCav, 0, 0, cavZ, 0, 0, 0, 1, 1, 1);
+    mat4Multiply(rd.mCav, m, rd.mCav);
+    if (opts.cavityTex) {
+      const tw = opts.cavityTex.width;
+      const th = opts.cavityTex.height;
+      drawPlanarTexture(
+        ctx,
+        opts.cavityTex,
+        ax,
+        ay,
+        bx,
+        by,
+        0,
+        0,
+        tw,
+        th,
+        rd.innerPoly,
+        rd.mCav,
+        view,
+        Math.min(6, opts.maxN),
+        alpha * cav,
+      );
+    } else if (rd.ringOk[RING_INNER]) {
+      ctx.save();
+      ctx.beginPath();
+      ringPath(ctx, rd, RING_INNER, 0, rd.segs - 1, false);
+      ctx.closePath();
+      ctx.globalAlpha = alpha * cav;
+      ctx.fillStyle = '#dbe3f6';
+      ctx.fill();
+      ctx.restore();
+    }
+    // 纸叠层：内腔里 3 条平行于撕口的浅色层，越深越暗 —— 读作「袋子里的纸」
+    drawPaperLayers(ctx, rd, view, m, cavZ, hz, alpha * cav);
   }
 
-  // 2) 侧壁与前后倒角：按法线分组，一组一次填充
-  const groups = Math.max(2, Math.min(12, opts.groups));
-  const step = Math.ceil(rd.segs / groups);
-  drawBand(ctx, rd, view, li, m, RING_WALL_F, RING_WALL_B, rd.wallN, step, groups, alpha);
-  drawBand(ctx, rd, view, li, m, RING_BEVEL_F, RING_WALL_F, rd.bevFn, step, groups, alpha);
-  drawBand(ctx, rd, view, li, m, RING_WALL_B, RING_BEVEL_B, rd.bevBn, step, groups, alpha);
+  // 2) 后倒角（最远）先画；侧壁与前倒角放到前脸之后 ——
+  //    透视下前面比后面投影宽 ~2.7%，先画的侧壁会被前脸完全盖住（实测只剩 4px）。
+  drawBand(ctx, rd, li, view, m, RING_BEVEL_B, RING_WALL_B, rd.bevBn, 1, groups, alpha, 0.34, rd.sidePal);
 
   // 前脸：下半片（包体）
   // 注意 y 轴方向：局部坐标 y 向上，纹理像素 y 向下，所以平面下沿对应纹理顶边
@@ -235,8 +354,11 @@ export function drawPack3D(ctx: any, view: CameraView, li: LightRig, rd: PackRen
   const tw = opts.tex ? opts.tex.width : 0;
   const th = opts.tex ? opts.tex.height : 0;
 
+  // 未撕开时正面一次画完（整张轮廓），撕开后拆成下/上两片 —— 省掉一次大贴图 +
+  // 一次裁剪（静止帧占全片 40% 时长，这是最划算的一刀）
+  const lowerPoly = opts.tearP <= 0.001 ? shape.outline : shape.lower;
   if (opts.tex) {
-    drawPlanarTexture(ctx, opts.tex, ax, ay, bx, by, 0, 0, tw, th, shape.lower, rd.mFront, view, opts.maxN, alpha);
+    drawPlanarTexture(ctx, opts.tex, ax, ay, bx, by, 0, 0, tw, th, lowerPoly, rd.mFront, view, opts.maxN, alpha);
   } else {
     ctx.save();
     traceLocalPoly(ctx, shape.lower, rd.mFront, view);
@@ -247,9 +369,14 @@ export function drawPack3D(ctx: any, view: CameraView, li: LightRig, rd: PackRen
   }
 
   // 前脸受光：正面法线 (0,0,1) 的 Lambert，随包体倾角变化。
-  // 只在最后对整张轮廓乘算一次，避免上/下两片各叠一层（面积翻倍且接缝会重）。
   mat4Dir(m, 0, 0, 1, rd.nrm);
   shadeFace(li, view, rd.nrm.x, rd.nrm.y, rd.nrm.z, m[3], m[7], m[10] + hz, rd.shade);
+
+  // 撕口下缘的投影线：封口条把光挡住，在包体上压一条深蓝线（P0-2 ③）
+  // 只在封口条真的翻起后才画：撕开但未翻起时这条线会读成「锯齿贴纸」。
+  if (opts.tearP > 0.004 && opts.peelP > 0.08) {
+    drawTearShadowLine(ctx, rd, view, m, hz, alpha * Math.min(1, opts.peelP * 2.2));
+  }
 
   // 4) 上半片未撕开的部分：仍贴着包体前脸
   let flapDepth = 0;
@@ -258,8 +385,6 @@ export function drawPack3D(ctx: any, view: CameraView, li: LightRig, rd: PackRen
     if (left.length >= 6) {
       drawPlanarTexture(ctx, opts.tex, ax, ay, bx, by, 0, 0, tw, th, left, rd.mFront, view, opts.maxN, alpha);
     }
-  } else if (opts.tex) {
-    drawPlanarTexture(ctx, opts.tex, ax, ay, bx, by, 0, 0, tw, th, shape.upper, rd.mFront, view, opts.maxN, alpha);
   }
 
   // 5) 撕开的上半片：绕封口线做 3D 翻转 + 位移
@@ -268,9 +393,10 @@ export function drawPack3D(ctx: any, view: CameraView, li: LightRig, rd: PackRen
     if (flap.length >= 6) {
       const angle = -opts.peelP * 1.62;
       const pivY = shape.tearY;
-      // 绕 (0, tearY, hz) 旋转，再抬起
+      // 绕 (0, tearY, hz) 旋转，再抬起；横向位移只跟 peelP 走，
+      // 跟着 tearP 走会让「撕开但未翻起」也错开 23u，读成一排菱形色块（P0-2）
       mat4FromEuler(rd.tmpA, 0, pivY, hz, 0, 0, angle, 1, 1, 1);
-      mat4FromEuler(rd.tmpB, opts.tearP * 30, -pivY - opts.peelP * 54, opts.peelP * 40, 0, 0, 0, 1, 1, 1);
+      mat4FromEuler(rd.tmpB, opts.peelP * 26, -pivY - opts.peelP * 54, opts.peelP * 40, 0, 0, 0, 1, 1, 1);
       mat4Multiply(rd.mFlap, rd.tmpA, rd.tmpB);
       mat4Multiply(rd.mFlap, m, rd.mFlap);
 
@@ -293,8 +419,8 @@ export function drawPack3D(ctx: any, view: CameraView, li: LightRig, rd: PackRen
       );
       tintPoly(ctx, flap, rd.mFlap, view, paletteColor(rd.edgePal, rd.shade.lum * 1.04, rd.shade.tint), alpha * 0.32);
 
-      // 撕裂截面的纸口（只画被撕开的这一段，用 flap 的裁剪兜住）
-      if (opts.cavity) {
+      // 撕裂截面：三层纸口（白 → 米 → 冷灰），只画被撕开的这一段
+      if (opts.cavity && opts.peelP > 0.06) {
         ctx.save();
         if (traceLocalPoly(ctx, flap, rd.mFlap, view)) {
           ctx.clip();
@@ -311,87 +437,185 @@ export function drawPack3D(ctx: any, view: CameraView, li: LightRig, rd: PackRen
   } else {
     tintPoly(ctx, shape.lower, rd.mFront, view, paletteColor(rd.edgePal, rd.shade.lum, rd.shade.tint), alpha * 0.3);
   }
+
+  // 6) 侧壁与前倒角：画在前脸之后，保证右缘 11–13px 的厚度稳定可见（P0-3）
+  drawBand(ctx, rd, li, view, m, RING_WALL_B, RING_WALL_F, rd.wallN, 1, groups, alpha, 0.85, rd.sidePal);
+  drawBand(ctx, rd, li, view, m, RING_WALL_F, RING_BEVEL_F, rd.bevFn, 1, groups, alpha, 1.22, rd.edgePal);
+
+  // 7) 视角相关高光：预烘扫光条，按主光反射位置平移（不逐帧建渐变）
+  if (opts.sheenTex && (opts.sheenA || 0) > 0.02) {
+    const a = Math.min(1, opts.sheenA || 0);
+    const su = opts.sheenU || 0;
+    const sw = shape.w * 0.62;
+    const x0 = su * shape.w * 0.42 - sw / 2;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    drawPlanarTexture(
+      ctx,
+      opts.sheenTex,
+      x0,
+      ay,
+      x0 + sw,
+      by,
+      0,
+      0,
+      opts.sheenTex.width,
+      opts.sheenTex.height,
+      shape.lower,
+      rd.mFront,
+      view,
+      Math.min(4, opts.maxN),
+      alpha * a * 0.85,
+    );
+    ctx.restore();
+  }
+
+  // 7) 边缘：外沿亮线 + 内沿折痕暗线（参考的「亮线 + 暗折线」双段边，P1-6）
+  if (rd.ringOk[RING_FRONT]) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ringPath(ctx, rd, RING_FRONT, 0, rd.segs - 1, false);
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(232,238,255,.42)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    if (rd.ringOk[RING_BEVEL_F]) {
+      ctx.beginPath();
+      ringPath(ctx, rd, RING_BEVEL_F, 0, rd.segs - 1, false);
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(12,18,64,.30)';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   void flapDepth;
   return depthOf(view, m[3], m[7], m[10]);
 }
 
-/** 撕口截面的薄条：沿锯齿线、z 从 hz 到 hz-LIP，用两张三线表拼成带 */
-function drawLip(ctx: any, rd: PackRender, view: CameraView, hz: number, alpha: number): void {
+/**
+ * 内腔的纸叠层：沿撕口线往下（袋内）做 4 条越来越暗的横带。
+ * 这些带在 2D 屏幕上会随包的 tilt 一起变形，所以必须走 3D 顶点而不是屏幕矩形。
+ */
+function drawPaperLayers(
+  ctx: any,
+  rd: PackRender,
+  view: CameraView,
+  m: Mat4,
+  cavZ: number,
+  hz: number,
+  alpha: number,
+): void {
+  const shape = rd.shape;
   const n = rd.lipX.length;
-  ctx.globalAlpha = alpha;
-  ctx.fillStyle = '#eef2fb';
+  const cols = ['#f7faff', '#e8eefb', '#d6dff2'];
+  for (let k = 0; k < 3; k += 1) {
+    const z = cavZ + 1.5 + k * 2.2;
+    const d0 = 1.2 + k * 3.6;
+    const d1 = d0 + 2.6;
+    ctx.beginPath();
+    let ok = true;
+    for (let i = 0; i < n && ok; i += 1) {
+      mat4Point(m, rd.lipX[i], rd.lipY[i] + d0, z, rd.pt);
+      if (!project(view, rd.pt.x, rd.pt.y, rd.pt.z, rd.pr)) ok = false;
+      else if (i === 0) ctx.moveTo(rd.pr.x, rd.pr.y);
+      else ctx.lineTo(rd.pr.x, rd.pr.y);
+    }
+    for (let i = n - 1; i >= 0 && ok; i -= 1) {
+      mat4Point(m, rd.lipX[i], rd.lipY[i] + d1, z, rd.pt);
+      if (!project(view, rd.pt.x, rd.pt.y, rd.pt.z, rd.pr)) ok = false;
+      else ctx.lineTo(rd.pr.x, rd.pr.y);
+    }
+    if (!ok) continue;
+    ctx.closePath();
+    ctx.globalAlpha = alpha * (0.9 - k * 0.18);
+    ctx.fillStyle = cols[k];
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  void hz;
+  void shape;
+}
+
+/** 齿根 AO：锯齿线以上 2.6u 的一条深色带，只在齿根，不铺满内腔 */
+function drawToothRoots(ctx: any, rd: PackRender, view: CameraView, m: Mat4, hz: number, alpha: number): void {
+  const n = rd.lipX.length;
+  const z = hz - rd.bevel - 1;
   ctx.beginPath();
   let ok = true;
   for (let i = 0; i < n && ok; i += 1) {
-    mat4Point(rd.mFlap, rd.lipX[i], rd.lipY[i], hz, rd.pt);
-    if (!project(view, rd.pt.x, rd.pt.y, rd.pt.z, rd.pr)) {
-      ok = false;
-      break;
-    }
-    if (i === 0) ctx.moveTo(rd.pr.x, rd.pr.y);
+    mat4Point(m, rd.lipX[i], rd.lipY[i] + 0.2, z, rd.pt);
+    if (!project(view, rd.pt.x, rd.pt.y, rd.pt.z, rd.pr)) ok = false;
+    else if (i === 0) ctx.moveTo(rd.pr.x, rd.pr.y);
     else ctx.lineTo(rd.pr.x, rd.pr.y);
   }
   for (let i = n - 1; i >= 0 && ok; i -= 1) {
-    mat4Point(rd.mFlap, rd.lipX[i], rd.lipY[i], hz - LIP, rd.pt);
-    if (!project(view, rd.pt.x, rd.pt.y, rd.pt.z, rd.pr)) {
-      ok = false;
-      break;
-    }
-    ctx.lineTo(rd.pr.x, rd.pr.y);
+    mat4Point(m, rd.lipX[i], rd.lipY[i] + 2.6, z, rd.pt);
+    if (!project(view, rd.pt.x, rd.pt.y, rd.pt.z, rd.pr)) ok = false;
+    else ctx.lineTo(rd.pr.x, rd.pr.y);
   }
-  if (!ok) {
-    ctx.globalAlpha = 1;
-    return;
-  }
+  if (!ok) return;
   ctx.closePath();
+  ctx.globalAlpha = alpha * 0.72;
+  ctx.fillStyle = '#0b0c1a';
   ctx.fill();
   ctx.globalAlpha = 1;
 }
 
-/** 一组侧壁 / 倒角：同法线族一次填充 */
-function drawBand(
-  ctx: any,
-  rd: PackRender,
-  view: CameraView,
-  li: LightRig,
-  m: Mat4,
-  ringA: number,
-  ringB: number,
-  normals: Float32Array,
-  step: number,
-  groups: number,
-  alpha: number,
-): void {
-  if (!rd.ringOk[ringA] || !rd.ringOk[ringB]) return;
-  const n = rd.segs;
-  for (let g = 0; g < groups; g += 1) {
-    const i0 = g * step;
-    if (i0 >= n) break;
-    const i1 = Math.min(n - 1, i0 + step - 1);
-    const cnt = i1 - i0 + 1;
-    let sx = 0;
-    let sy = 0;
-    let sz = 0;
-    for (let i = i0; i <= i1; i += 1) {
-      sx += normals[i * 3];
-      sy += normals[i * 3 + 1];
-      sz += normals[i * 3 + 2];
-    }
-    mat4Dir(m, sx / cnt, sy / cnt, sz / cnt, rd.nrm);
-    const nl = Math.sqrt(rd.nrm.x * rd.nrm.x + rd.nrm.y * rd.nrm.y + rd.nrm.z * rd.nrm.z) || 1;
-    const mid = (i0 + i1) >> 1;
-    const p3 = rd.pt;
-    mat4Point(m, rd.shape.outline[mid * 2], rd.shape.outline[mid * 2 + 1], 0, p3);
-    shadeFace(li, view, rd.nrm.x / nl, rd.nrm.y / nl, rd.nrm.z / nl, p3.x, p3.y, p3.z, rd.shade);
-
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.beginPath();
-    ringPath(ctx, rd, ringA, i0, i1, false);
-    ringPath(ctx, rd, ringB, i1, i0, true);
-    ctx.closePath();
-    ctx.fillStyle = paletteColor(rd.edgePal, rd.shade.lum, rd.shade.tint);
-    ctx.fill();
-    ctx.restore();
+/** 撕口下缘的投影线：封口条挡住主光，在包体上压一条深蓝带（7u） */
+function drawTearShadowLine(ctx: any, rd: PackRender, view: CameraView, m: Mat4, hz: number, alpha: number): void {
+  const n = rd.lipX.length;
+  ctx.beginPath();
+  let ok = true;
+  for (let i = 0; i < n && ok; i += 1) {
+    mat4Point(m, rd.lipX[i], rd.lipY[i] - 0.4, hz + 0.3, rd.pt);
+    if (!project(view, rd.pt.x, rd.pt.y, rd.pt.z, rd.pr)) ok = false;
+    else if (i === 0) ctx.moveTo(rd.pr.x, rd.pr.y);
+    else ctx.lineTo(rd.pr.x, rd.pr.y);
   }
+  for (let i = n - 1; i >= 0 && ok; i -= 1) {
+    mat4Point(m, rd.lipX[i], rd.lipY[i] - 4.2, hz + 0.3, rd.pt);
+    if (!project(view, rd.pt.x, rd.pt.y, rd.pt.z, rd.pr)) ok = false;
+    else ctx.lineTo(rd.pr.x, rd.pr.y);
+  }
+  if (!ok) return;
+  ctx.closePath();
+  ctx.globalAlpha = alpha * 0.42;
+  ctx.fillStyle = '#1b2a8c';
+  ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+/** 撕口截面的薄条：沿锯齿线、z 从 hz 到 hz-LIP，三层纸叠 */
+function drawLip(ctx: any, rd: PackRender, view: CameraView, hz: number, alpha: number): void {
+  const n = rd.lipX.length;
+  const layers: Array<[number, number, string, number]> = [
+    [-0.2, 1.0, '#ffffff', 0.95],
+    [1.0, 1.8, '#eef2fb', 0.9],
+    [1.8, LIP + 1.0, '#c8d2e8', 0.85],
+  ];
+  for (let k = 0; k < layers.length; k += 1) {
+    const [z0, z1, col, a] = layers[k];
+    ctx.globalAlpha = alpha * a;
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    let ok = true;
+    for (let i = 0; i < n && ok; i += 1) {
+      mat4Point(rd.mFlap, rd.lipX[i], rd.lipY[i], hz - z0, rd.pt);
+      if (!project(view, rd.pt.x, rd.pt.y, rd.pt.z, rd.pr)) ok = false;
+      else if (i === 0) ctx.moveTo(rd.pr.x, rd.pr.y);
+      else ctx.lineTo(rd.pr.x, rd.pr.y);
+    }
+    for (let i = n - 1; i >= 0 && ok; i -= 1) {
+      mat4Point(rd.mFlap, rd.lipX[i], rd.lipY[i], hz - z1, rd.pt);
+      if (!project(view, rd.pt.x, rd.pt.y, rd.pt.z, rd.pr)) ok = false;
+      else ctx.lineTo(rd.pr.x, rd.pr.y);
+    }
+    if (!ok) continue;
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
 }

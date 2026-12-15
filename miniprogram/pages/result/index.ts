@@ -4,6 +4,8 @@ import { getDraw, getProgress, saveProgress, markStudiedToday, flushAll } from '
 import { applyAnswer, MODE_POLICY, unlockedModes } from '../../services/study';
 import { createProgress } from '../../models/progress';
 import { toast, vibrate } from '../../utils/page';
+import { paintHeroFace } from '../../engine/heroFace';
+import { LAYOUT } from '../../engine/ceremony';
 
 Page({
   data: {
@@ -18,6 +20,7 @@ Page({
     streak: 0,
     statsText: '还未学习',
     showExample: false,
+    hero3d: false,
     hasAudio: false,
     cardSeed: false,
     loading: false,
@@ -120,6 +123,49 @@ Page({
     const idx = Number(e.currentTarget.dataset.idx);
     this.setData({ idx, showExample: false });
     this.refresh();
+    this.paintHero();
+  },
+
+  /**
+   * 结果页卡面：在 canvas 上用卡牌渲染器画一帧 3D 卡面（不含文字）。
+   * 任何一步失败都静默返回，页面保留 CSS 渐变卡面 —— 不阻塞任何交互。
+   */
+  paintHero(this: any) {
+    const card = this.data.card;
+    if (!card) return;
+    const q = (wx as any).createSelectorQuery && (wx as any).createSelectorQuery();
+    if (!q) return;
+    q.in(this)
+      .select('#heroFace')
+      .fields({ node: true, size: true })
+      .exec((res: any) => {
+        const info = res && res[0];
+        if (!info || !info.node || !info.width || !info.height) return;
+        try {
+          const dpr = Math.min(3, (wx as any).getWindowInfo ? (wx as any).getWindowInfo().pixelRatio || 2 : 2);
+          const canvas = info.node;
+          canvas.width = Math.round(info.width * dpr);
+          canvas.height = Math.round(info.height * dpr);
+          const ctx = canvas.getContext('2d');
+          const ok = paintHeroFace(ctx, {
+            width: info.width,
+            height: info.height,
+            dpr,
+            rarity: card.rarity,
+            cardW: LAYOUT.cardW,
+            cardH: LAYOUT.cardH,
+            createCanvas: (w: number, h: number) =>
+              (wx as any).createOffscreenCanvas ? (wx as any).createOffscreenCanvas({ type: '2d', width: w, height: h }) : null,
+          });
+          if (ok && !this.data.hero3d) this.setData({ hero3d: true });
+        } catch (e) {
+          /* 环境不支持 2d canvas：保留 CSS 卡面 */
+        }
+      });
+  },
+
+  onReady(this: any) {
+    this.paintHero();
   },
 
   onToggleExample(this: any) {

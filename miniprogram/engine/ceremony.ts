@@ -40,14 +40,14 @@ export const LAYOUT = {
   /** 卡包精灵与撕口（沿用 2D 版的量测值） */
   spriteW: 520,
   spriteH: 794,
-  tearY: 78,
+  tearY: 110,
   /** 爆开点（设计坐标） */
   openY: 762,
   /** 扇形水平间距（世界像素） */
   fanGap: 112,
-  heroScale: 1.95,
-  /** 地面世界高度（= 设计坐标 1460 处） */
-  groundY: -500,
+  heroScale: 2.0,
+  /** 地面世界高度（= 卡包静止时下缘再下 5px，接触阴影贴脚） */
+  groundY: -356,
 };
 
 export const PACK_RATIO = LAYOUT.packW / LAYOUT.packH;
@@ -310,7 +310,8 @@ export function cardPoseAt(i: number, count: number, t: number, cue: Cue): CardP
       z = lerp(z, -300 - rank * 60, p);
       roll = lerp(roll, dir * 0.22, p);
       scale = lerp(scale, 0.86, p);
-      alpha = lerp(1, 0.26, p);
+      // 非主角卡不再淡到 0.26（会读成磨砂玻璃/半透明），改为 0.58 + 卡间投影
+      alpha = lerp(1, 0.58, p);
     }
   }
 
@@ -318,6 +319,19 @@ export function cardPoseAt(i: number, count: number, t: number, cue: Cue): CardP
     const b = (t - cue.freeze) / 1000;
     scale *= 1 + 0.007 * Math.sin(b * 1.5);
     y += Math.sin(b * 1.15) * 6;
+  }
+
+  // 落位弹簧 + 次级运动：扇形铺开结束后来一次 4% 的过冲回正，
+  // 同时叠一点 roll 的阻尼摆动 —— 卡片像被「放」在桌上而不是插值停住。
+  // 只影响姿态，不碰时间轴与事件。
+  if (t > cue.fan.b) {
+    const dt = (t - cue.fan.b) / 1000;
+    if (dt < 1.5) {
+      const e = Math.exp(-dt * 4.2);
+      scale *= 1 + 0.042 * e * Math.sin(dt * 17);
+      roll += 0.05 * e * Math.sin(dt * 21 + 0.6);
+      y += 5 * e * Math.sin(dt * 15 + 1.1);
+    }
   }
 
   poseScratch.x = x;
@@ -359,12 +373,12 @@ export interface FxBudget {
 
 export function budgetFor(tier: Tier): FxBudget {
   if (tier === 'L0') {
-    return { confetti: 220, sparks: 46, ribbons: 10, motes: 26, mesh: 8, groups: 7, shadow: 3, cavity: true, camera: true, bloom: 1 };
+    return { confetti: 220, sparks: 46, ribbons: 10, motes: 26, mesh: 6, groups: 5, shadow: 3, cavity: true, camera: true, bloom: 1 };
   }
   if (tier === 'L1') {
-    return { confetti: 120, sparks: 24, ribbons: 6, motes: 12, mesh: 4, groups: 6, shadow: 2, cavity: true, camera: true, bloom: 0.7 };
+    return { confetti: 120, sparks: 24, ribbons: 6, motes: 12, mesh: 4, groups: 4, shadow: 2, cavity: true, camera: true, bloom: 0.7 };
   }
-  return { confetti: 60, sparks: 12, ribbons: 3, motes: 0, mesh: 2, groups: 4, shadow: 0, cavity: false, camera: false, bloom: 0.35 };
+  return { confetti: 60, sparks: 12, ribbons: 3, motes: 0, mesh: 2, groups: 3, shadow: 0, cavity: false, camera: false, bloom: 0.35 };
 }
 
 /**
@@ -387,7 +401,8 @@ export function cameraRigAt(t: number, cue: Cue, tier: Tier): CameraRig {
   if (tier === 'L2') return rig;
 
   const push = easeInOutCubic(progressIn({ a: cue.tear.a, b: cue.freeze }, t));
-  rig.dist = 2380 - 210 * push;
+  // 推近：静位 2380 → 定格 2060（比旧版多推 70，增强「镜头进来」的空间感）
+  rig.dist = 2380 - 320 * push;
   // 环绕：开场略偏右，落位时回正并轻微反向
   rig.yaw = (-3.4 + 6.2 * push + Math.sin(t * 0.00042) * 0.6) * DEG;
   rig.pitch = (8.4 + 2.6 * push) * DEG;
@@ -398,6 +413,10 @@ export function cameraRigAt(t: number, cue: Cue, tier: Tier): CameraRig {
     rig.shakeY = Math.cos(t * 0.071) * 22 * amp;
     rig.roll = Math.sin(t * 0.081) * 0.012 * amp;
   }
+  // 轻微手持：低频 3px 漂移，静止帧也不「焊死」（不是抖动，是呼吸）
+  rig.shakeX += Math.sin(t * 0.00115 + 1.2) * 3.4;
+  rig.shakeY += Math.cos(t * 0.00147 + 0.4) * 2.6;
+  rig.roll += Math.sin(t * 0.00093) * 0.0016;
   if (tier === 'L0' && t > cue.freeze) {
     const amp = Math.exp(-(t - cue.freeze) * 0.0055);
     rig.shakeX += Math.sin(t * 0.061) * 9 * amp;

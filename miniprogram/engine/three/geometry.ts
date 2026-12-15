@@ -56,6 +56,34 @@ export function offsetPoly(pts: Poly, dist: number): Poly {
   return out;
 }
 
+/**
+ * 右缘外扩：x' = x + k · (x + w/2) / w。
+ * 左缘不动、右缘外扩 k —— 等价于「相机略偏左看」的透视，
+ * 让 yaw=0 时右侧壁也有确定宽度（P0-3），且不会有自交。
+ */
+export function expandRightX(pts: Poly, w: number, k: number): Poly {
+  const out: Poly = new Array(pts.length);
+  for (let i = 0; i < pts.length; i += 2) {
+    out[i] = pts[i] + (k * (pts[i] + w / 2)) / w;
+    out[i + 1] = pts[i + 1];
+  }
+  return out;
+}
+
+/**
+ * 以中心为原点等比缩放多边形（inx/iny 分别按米尺缩放）。
+ * 卡包是圆角矩形，倒角环用「缩放」比 offsetPoly 的逐顶点斜接稳：
+ * 圆角弧上相邻点夹角大，斜接法线会把某些顶点推到轮廓外或只内缩 2u。
+ */
+export function scalePoly(pts: Poly, kx: number, ky: number): Poly {
+  const out: Poly = new Array(pts.length);
+  for (let i = 0; i < pts.length; i += 2) {
+    out[i] = pts[i] * kx;
+    out[i + 1] = pts[i + 1] * ky;
+  }
+  return out;
+}
+
 export function polyBounds(pts: Poly): { x0: number; y0: number; x1: number; y1: number } {
   let x0 = Infinity;
   let y0 = Infinity;
@@ -90,8 +118,10 @@ export function buildPackShape(segments: number, bevel: number): PackShape {
     outline[i] = raw[i] - PACK_W / 2;
     outline[i + 1] = PACK_H / 2 - raw[i + 1];
   }
-  const inset = offsetPoly(outline, bevel);
-  const tearY = PACK_H / 2 - 78;
+  // 倒角环：按宽高比例内缩（不用 offsetPoly，见 scalePoly 注释）
+  const inset = scalePoly(outline, (PACK_W - 2 * bevel) / PACK_W, (PACK_H - 2 * bevel) / PACK_H);
+  // 撕口线：参考帧实测距顶 110u（旧版 78u 太浅，撕口带读不出层次，P1-5）
+  const tearY = PACK_H / 2 - 110;
   const shape: PackShape = {
     outline,
     inset,

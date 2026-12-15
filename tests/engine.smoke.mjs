@@ -224,7 +224,10 @@ ok('3D 光栅：三个档位都能渲染，且都走透视贴图（transform/cli
 ok('3D 几何：卡包厚度 / 卡牌厚度 / 地面高度在合理区间', () => {
   assert.ok(LAYOUT.packDepth > 20 && LAYOUT.packDepth < LAYOUT.packW, '卡包应有可见厚度');
   assert.ok(LAYOUT.cardDepth >= 4, '卡牌应是有厚度的薄板');
-  assert.ok(LAYOUT.groundY < worldY(LAYOUT.packY) - LAYOUT.packH / 2, '地面应在卡包下方');
+  // 第 3 批：地面 = 卡包静止位下缘再下 5u（接触阴影贴脚），
+  // 引擎里卡包绘制的世界中心是 0（dy 叠加），所以以「卡包下缘」为基准判定。
+  assert.ok(LAYOUT.groundY < -LAYOUT.packH / 2, '地面应在卡包下缘下方');
+  assert.ok(-LAYOUT.packH / 2 - LAYOUT.groundY < 40, '地面应贴近卡包下缘（接触阴影，不是远处地板）');
 });
 
 console.log(`engine.smoke PASS (${checks} checks)`);

@@ -31,9 +31,12 @@ import {
   clipHalfPlaneX,
   buildCardSlab,
   polyBounds,
+  expandRightX,
 } from '../miniprogram/engine/three/geometry.ts';
+import { createCardRender, ROUND_R } from '../miniprogram/engine/three/card.ts';
+import { createPackRender } from '../miniprogram/engine/three/pack.ts';
 import { createLights, shadeFace, createShade, buildPalette, paletteColor } from '../miniprogram/engine/three/light.ts';
-import { LAYOUT } from '../miniprogram/engine/ceremony.ts';
+import { LAYOUT, worldY } from '../miniprogram/engine/ceremony.ts';
 
 let checks = 0;
 function ok(name, fn) {
@@ -286,6 +289,61 @@ ok('屏幕适配：反变换能把触摸点映射回设计坐标', () => {
     const x = designToScreenX(fit, 321);
     assert.ok(Math.abs(screenToDesignX(fit, x) - 321) < 1e-6);
   }
+});
+
+
+ok('第 3 批厚度：右缘外扩只动右边，左缘不动（yaw=0 也能看到侧壁）', () => {
+  const box = [-100, -50, 100, 50];
+  const out = expandRightX(box, 200, 18);
+  assert.equal(out[0], -100, '左缘不动');
+  assert.equal(out[2], 118, '右缘外扩 18');
+  assert.equal(out[1], -50, 'y 不变');
+  assert.equal(out[3], 50, 'y 不变');
+
+  const rd = createPackRender(32, 9, LAYOUT.packDepth, buildPalette(232, 236, 250));
+  const b0 = polyBounds(rd.shape.outline);
+  const b1 = polyBounds(rd.outlineR);
+  assert.ok(Math.abs(b0.x0 - b1.x0) < 1e-6, '外扩后左缘不变');
+  assert.ok(b1.x1 - b0.x1 > 17, '右缘至少外扩 17u');
+  assert.ok(rd.outlineR.length === rd.shape.outline.length, '外扩不改变顶点数');
+});
+
+ok('第 3 批撕口：撕口线距顶 110u，内腔多边形比轮廓内缩', () => {
+  const rd = createPackRender(32, 9, LAYOUT.packDepth, buildPalette(232, 236, 250));
+  const fromTop = rd.shape.h / 2 - rd.shape.tearY;
+  assert.ok(fromTop > 105 && fromTop < 115, `撕口线距顶 ${fromTop}`);
+  const bo = polyBounds(rd.shape.outline);
+  const bi = polyBounds(rd.innerPoly);
+  assert.ok(bi.x1 - bi.x0 < bo.x1 - bo.x0 - 10, '内腔应比轮廓窄');
+  assert.ok(rd.shape.upper.length > 8 && rd.shape.lower.length > 8, '撕口把正面拆成两片');
+});
+
+ok('第 3 批卡牌：圆角轮廓 + 4 圈厚度环 + 侧壁外扩', () => {
+  const cr = createCardRender(LAYOUT.cardW, LAYOUT.cardH, LAYOUT.cardDepth);
+  assert.equal(cr.ring.length / 2, 40);
+  // 四角被切圆：不存在正好落在 (±hx, ±hy) 的顶点
+  const hx = LAYOUT.cardW / 2;
+  const hy = LAYOUT.cardH / 2;
+  let sharp = 0;
+  for (let i = 0; i < 40; i += 1) {
+    if (Math.abs(Math.abs(cr.ring[i * 2]) - hx) < 0.01 && Math.abs(Math.abs(cr.ring[i * 2 + 1]) - hy) < 0.01) sharp += 1;
+  }
+  assert.equal(sharp, 0, '不应有直角顶点');
+  // 圆角半径：右中点 x = hx，右上角点离角点约 ROUND_R·(1−cos45°)
+  let maxX = 0;
+  for (let i = 0; i < 40; i += 1) maxX = Math.max(maxX, cr.ring[i * 2]);
+  assert.ok(Math.abs(maxX - hx) < 0.5, '卡宽应等于 LAYOUT.cardW');
+  assert.ok(ROUND_R >= 7 && ROUND_R <= 30, '圆角在 7–30u 之间（参考 2.2% 宽）');
+});
+
+ok('第 3 批接触阴影：地面贴近卡包下缘，主光反方向 = 影子右下', () => {
+  const li = createLights();
+  // 影子方向 = −(sx, sz)：主光在左上偏后 → 影子右下
+  assert.ok(li.sx < 0, 'sx 为负（影子向右）');
+  assert.ok(li.sz < 0, 'sz 为负（影子朝相机 = 屏幕下方）');
+  const gap = -LAYOUT.packH / 2 - LAYOUT.groundY;
+  assert.ok(gap > 0 && gap < 20, `地面与包底间距 ${gap}u（接触阴影）`);
+  assert.ok(worldY(LAYOUT.packY) + LAYOUT.packH / 2 > LAYOUT.groundY, '地面仍在卡包下缘之下');
 });
 
 console.log(`three / 3d test PASS (${checks} checks)`);

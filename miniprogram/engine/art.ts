@@ -14,7 +14,7 @@
 import { mulberry32, hashStr } from './rng';
 import { LAYOUT } from './ceremony';
 import { FONT_STACK, IPA_FONT_STACK, star4, roundRect, spacedText, measureSpaced } from './draw';
-import { bakePackSprites, PACK_SCHEME } from './packMaterial';
+import { bakePackSprites, bakeCavity, PACK_SCHEME } from './packMaterial';
 import type { PackScheme } from './packMaterial';
 import type { Tier } from './ceremony';
 
@@ -41,6 +41,10 @@ export interface Art {
   lip: any;
   tearShade: any;
   packSheen: any;
+  /** 撕口内腔后壁（上亮下暗 + 纸叠层） */
+  cavity: any;
+  /** 接触阴影的柔边核（径向，颜色与 shadow.ts 的投影同源） */
+  shadowBlob: any;
   back: any;
   faces: any[];
   glowWhite: any;
@@ -693,7 +697,9 @@ export function buildArt(
   if (!factory) return null;
   try {
     const hiRes = tier !== 'L2';
-    const faces = specs.map((spec, i) => buildFace(factory, spec, i === heroIndex && hiRes ? 2 : 1));
+    // 主角卡烘焙 3×（900×1032）：3:4 平板下主角卡渲染宽约 1080px，
+    // 2× 会被放大 1.8× 出现插值糊（P1-8）。
+    const faces = specs.map((spec, i) => buildFace(factory, spec, i === heroIndex && hiRes ? 3 : 1));
     if (faces.some((f) => !f)) return null;
     const packs = bakePackSprites(factory, scheme || PACK_SCHEME, packScaleFor(tier), packLabel);
     return {
@@ -704,6 +710,14 @@ export function buildArt(
       lip: packs ? packs.lip : null,
       tearShade: packs ? packs.shade : null,
       packSheen: packs ? packs.sheen : null,
+      cavity: bakeCavity(factory),
+      shadowBlob: radialSprite(factory, 128, [
+        [0, 'rgba(176,176,230,1)'],
+        [0.34, 'rgba(176,176,230,.86)'],
+        [0.58, 'rgba(176,176,230,.42)'],
+        [0.8, 'rgba(176,176,230,.12)'],
+        [1, 'rgba(176,176,230,0)'],
+      ]),
       back: buildBack(factory, hiRes ? 2 : 1),
       faces,
       glowWhite: radialSprite(factory, 256, [

@@ -40,7 +40,7 @@ import { createView, defaultRig, updateView, project, depthOf, sizeAt } from '..
 import type { CameraView } from '../three/camera';
 import { createLights } from '../three/light';
 import type { LightRig, Palette } from '../three/light';
-import { buildPalette } from '../three/light';
+import { buildPalette, sheenAt } from '../three/light';
 import { createPackRender, drawPack3D } from '../three/pack';
 import type { PackRender } from '../three/pack';
 import { createCardRender, drawCardSlab } from '../three/card';
@@ -52,7 +52,7 @@ import { projectShadowQuad, fillShadowQuad, addShadowBounds } from '../three/sha
 import type { BBox } from '../three/shadow';
 import { fitFor, screenToDesignX, screenToDesignY } from '../three/screen';
 import type { Fit } from '../three/screen';
-import { mat4, mat4FromEuler } from '../three/math3d';
+import { mat4, mat4FromEuler, mat4Dir } from '../three/math3d';
 import type { Mat4 } from '../three/math3d';
 import { FONT_STACK, hexToRgba, roundRect, spacedText, star4 } from '../draw';
 import { mulberry32 } from '../rng';
@@ -126,7 +126,13 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
   const fit: Fit = fitFor(W, H);
   const texPal: Palette = buildPalette(40, 52, 132);
   const edgePal: Palette = buildPalette(232, 236, 250);
+  /** 卡包侧壁：深一档的蓝（参考右缘剖面 #0E1A74），和亮倒角形成三段 */
+  const sidePal: Palette = buildPalette(150, 168, 235);
   const cardEdgePal: Palette = buildPalette(245, 247, 255);
+  const packSheen = { u: 0, v: 0, a: 0 };
+  const sheenNrm = { x: 0, y: 0, z: 0 };
+  const sheenU = { x: 0, y: 0, z: 0 };
+  const sheenV = { x: 0, y: 0, z: 0 };
 
   let packR: PackRender | null = null;
   let geomTier: Tier | null = null;
@@ -200,7 +206,7 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
       geomTier = tier;
       const segs = tier === 'L0' ? 44 : tier === 'L1' ? 32 : 20;
       const bevel = tier === 'L2' ? 5 : 9;
-      packR = createPackRender(segs, bevel, LAYOUT.packDepth, texPal);
+      packR = createPackRender(segs, bevel, LAYOUT.packDepth, edgePal, sidePal);
       for (let i = 0; i < slots.length; i += 1) {
         slots[i].face = art ? art.faces[slotToCard[i]] : null;
       }
@@ -363,6 +369,28 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     const tearP = packState.tearP;
     const peelP = packState.peelP;
 
+    // 视角相关高光：主光在包面上的镜面反射位置（随倾角/相机一起动）
+    mat4Dir(packState.m, 0, 0, 1, sheenNrm);
+    mat4Dir(packState.m, 1, 0, 0, sheenU);
+    mat4Dir(packState.m, 0, 1, 0, sheenV);
+    sheenAt(
+      lights,
+      view,
+      sheenNrm.x,
+      sheenNrm.y,
+      sheenNrm.z,
+      packState.dx,
+      packState.dy,
+      packState.dz,
+      sheenU.x,
+      sheenU.y,
+      sheenU.z,
+      sheenV.x,
+      sheenV.y,
+      sheenV.z,
+      packSheen,
+    );
+
     list.push(packState.depth, (c: any) => {
       drawPack3D(c, view, lights, packR as PackRender, {
         tex: art ? art.pack : null,
@@ -377,6 +405,10 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
         dx: packState.dx,
         dy: packState.dy,
         dz: packState.dz,
+        cavityTex: art ? art.cavity : null,
+        sheenTex: art ? art.packSheen : null,
+        sheenA: budget.bloom > 0.2 ? packSheen.a : 0,
+        sheenU: packSheen.u,
       });
     });
 
@@ -425,6 +457,9 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
           edgePal: cardEdgePal,
           maxN: budget.mesh,
           alpha: slot.alpha,
+          edges: budget.cavity,
+          cast: budget.shadow > 0 ? 1 : 0,
+          sheenTex: null,
         });
       });
     }
@@ -835,19 +870,29 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     let any = false;
     if (packState.visible) {
       const layers = budget.shadow > 1 ? 2 : 1;
-      if (projectShadowQuad(view, lights, packState.m, LAYOUT.packW, LAYOUT.packH, LAYOUT.groundY)) {
-        fillShadowQuad(g, 0.2 * packState.alpha, layers);
+      // 只投底部 22%：整片轮廓投到地面会拉成一条「托板」，见 shadow.ts 注释
+      const bh = LAYOUT.packH * 0.60;
+      if (
+        projectShadowQuad(
+          view,
+          lights,
+          packState.m,
+          LAYOUT.packW,
+          LAYOUT.packH,
+          LAYOUT.groundY,
+          -LAYOUT.packH / 2 + bh / 2,
+          bh,
+        )
+      ) {
+        fillShadowQuad(g, 0.40 * packState.alpha, layers, art ? art.shadowBlob : null);
         addShadowBounds(shadowBB, layers, 8);
+        // 柔边核是纵向拉长的椭圆，比几何四边形高很多，回贴区域要一起放大
+        if (art && art.shadowBlob) {
+          shadowBB.y1 += 74;
+          shadowBB.y0 -= 40;
+        }
         any = true;
       }
-    }
-    for (let s = 0; s < count; s += 1) {
-      const slot = slots[s];
-      if (slot.alpha <= 0.02 || slot.depth < view.near) continue;
-      if (!projectShadowQuad(view, lights, slot.m, LAYOUT.cardW, LAYOUT.cardH, LAYOUT.groundY)) continue;
-      fillShadowQuad(g, 0.06 * slot.alpha, 1);
-      addShadowBounds(shadowBB, 1, 8);
-      any = true;
     }
     if (soft && any) {
       // 只回贴阴影所在的横向条带，别做整屏合成
@@ -878,7 +923,7 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
       baseGrad = ctx.createLinearGradient(0, 0, 0, H);
       baseGrad.addColorStop(0, '#cde8fb');
       baseGrad.addColorStop(0.55, '#f8f0ea');
-      baseGrad.addColorStop(1, '#f9d0e0');
+      baseGrad.addColorStop(1, '#fbe7ee');
     }
 
     const r = cameraRigAt(t, cue, tier);
@@ -925,7 +970,7 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
           const rad = sizeAt(view, budget.bloom > 0.5 ? 620 : 460, p.z);
           ctx.save();
           ctx.globalCompositeOperation = 'lighter';
-          ctx.globalAlpha = 0.13;
+          ctx.globalAlpha = 0.06;
           if (art && art.glowGold) ctx.drawImage(art.glowGold, p.x - rad, p.y - rad * 0.42, rad * 2, rad * 0.84);
           ctx.restore();
         }

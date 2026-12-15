@@ -31,11 +31,45 @@
 }
 
 .hero-card {
+  position: relative;
   border-radius: 44rpx;
   padding: 40rpx;
   color: #ffffff;
   background: linear-gradient(135deg, #475569, #94a3b8);
   box-shadow: 0 10px 0 rgba(30, 27, 75, 0.08), 0 16px 32px rgba(30, 27, 75, 0.12);
+}
+
+/* 3D 卡面层：由 engine/heroFace.ts 用卡牌渲染器画一帧，只做卡面与卡缘。
+   文字/按钮全部在它上面（z-index 1），布局与可点击区域不变。 */
+.hero-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-card.is-3d {
+  background: transparent;
+  box-shadow: none;
+}
+
+.hero-card.is-3d > .row,
+.hero-card.is-3d > .hero-word,
+.hero-card.is-3d > .hero-phonetic,
+.hero-card.is-3d > .hero-zh,
+.hero-card.is-3d > .hero-ex,
+.hero-card.is-3d > .hero-meta,
+.hero-card > .row,
+.hero-card > .hero-word,
+.hero-card > .hero-phonetic,
+.hero-card > .hero-zh,
+.hero-card > .hero-ex,
+.hero-card > .hero-meta {
+  position: relative;
+  z-index: 1;
 }
 
 .rarity-R {

@@ -49,35 +49,42 @@ export interface LightRig {
 
 export function createLights(): LightRig {
   return {
+    // 主光：左上偏前，与参考帧反推的 azimuth −35° / elev 40° 一致。
+    // 强度 1.05 / 环境 0.22 / 高光指数 60 取自参考报告的 P0-5 调参表：
+    // 之前 key 0.92 + amb 0.34 的比例太平，前脸横跨只有 ΔL12。
     kx: -0.44,
     ky: 0.78,
     kz: 0.5,
-    kr: 1.06,
+    kr: 1.07,
     kg: 1.0,
-    kb: 0.94,
-    ki: 0.92,
+    kb: 0.93,
+    ki: 1.05,
+    // 补光：冷蓝，右前偏下，压低到 0.24 让明暗比拉开
     fx: 0.66,
     fy: 0.12,
     fz: 0.42,
     fr: 0.78,
     fg: 0.86,
     fb: 1.0,
-    fi: 0.34,
+    fi: 0.24,
+    // 轮廓光：后方偏上，只在边缘起亮
     rx: 0.36,
     ry: 0.52,
     rz: -0.78,
     rr: 1.0,
     rg: 0.95,
     rb: 1.0,
-    ri: 0.42,
-    ambR: 0.34,
-    ambG: 0.33,
-    ambB: 0.36,
-    power: 26,
-    specK: 0.85,
-    sx: 0.15,
-    sy: 0.975,
-    sz: 0.15,
+    ri: 0.38,
+    ambR: 0.23,
+    ambG: 0.22,
+    ambB: 0.25,
+    power: 60,
+    specK: 0.75,
+    // 地面投影光向：光源在左上偏后 → 影子落到右下。
+    // 旧值 sx=+0.15 把影子投到了左边，和左上主光直接矛盾（P0-1）。
+    sx: -0.06,
+    sy: 0.94,
+    sz: -0.035,
   };
 }
 
@@ -174,6 +181,69 @@ function blinn(
   const d = nx * hx + ny * hy + nz * hz;
   if (d <= 0 || inten <= 0) return 0;
   return inten * Math.pow(d, power);
+}
+
+/**
+ * 视角相关高光（各向异性箔面用）：
+ * 把主光的镜面反射向量投到「面内切线基 (u = 面右, v = 面上)」上，
+ * 得到高光相对面中心的偏移与强度。调用方拿这个偏移去平移预烘的扫光条，
+ * 于是高光会随相机/卡牌转动而滑动，而不是焊死在贴图上。
+ */
+export interface SheenOut {
+  /** 面内右向偏移（-1..1，相对半宽） */
+  u: number;
+  /** 面内上向偏移（-1..1，相对半高） */
+  v: number;
+  /** 强度 0..1 */
+  a: number;
+}
+
+export function createSheenOut(): SheenOut {
+  return { u: 0, v: 0, a: 0 };
+}
+
+export function sheenAt(
+  li: LightRig,
+  view: CameraView,
+  nx: number,
+  ny: number,
+  nz: number,
+  cx: number,
+  cy: number,
+  cz: number,
+  ux: number,
+  uy: number,
+  uz: number,
+  vx0: number,
+  vy0: number,
+  vz0: number,
+  out: SheenOut,
+): SheenOut {
+  let vx = view.ex - cx;
+  let vy = view.ey - cy;
+  let vz = view.ez - cz;
+  const vl = Math.sqrt(vx * vx + vy * vy + vz * vz) || 1;
+  vx /= vl;
+  vy /= vl;
+  vz /= vl;
+
+  const nl = nx * li.kx + ny * li.ky + nz * li.kz;
+  if (nl <= 0) {
+    out.u = 0;
+    out.v = 0;
+    out.a = 0;
+    return out;
+  }
+  // 反射向量 r = 2(N·L)N − L
+  const rx = 2 * nl * nx - li.kx;
+  const ry = 2 * nl * ny - li.ky;
+  const rz = 2 * nl * nz - li.kz;
+  out.u = rx * ux + ry * uy + rz * uz;
+  out.v = rx * vx0 + ry * vy0 + rz * vz0;
+
+  const rv = rx * vx + ry * vy + rz * vz;
+  out.a = rv > 0 ? Math.pow(rv, 22) : 0;
+  return out;
 }
 
 /* ------------------------------------------------------------------ *

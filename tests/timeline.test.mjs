@@ -88,9 +88,11 @@ ok('卡位状态（3D 世界坐标）：出包前为 null，定格时主角回�
   assert.deepEqual({ ...b }, a, '必须是 t 的纯函数');
   assert.ok(Math.abs(a.x) < 2, `主角应回到中轴 x=${a.x}`);
   assert.ok(Math.abs(a.y - worldY(LAYOUT.heroY)) < 12, `主角 y=${a.y}`);
-  assert.ok(a.scale > 1.9 && a.scale < 2.0, `主角放大 ${a.scale}`);
+  // 第 3 批把主角放大从 1.95 提到 2.0（留出卡缘厚度与落位弹簧的余量）
+  assert.ok(a.scale > 1.95 && a.scale < 2.2, `主角放大 ${a.scale}`);
   const side = { ...cardPoseAt(0, 5, cue.hero.b, cue) };
-  assert.ok(side.alpha < 0.4, '两侧卡片应被压暗退后');
+  // 两侧卡不再淡到 0.26（会读成磨砂玻璃），改成 0.58 + 卡间投影
+  assert.ok(side.alpha > 0.4 && side.alpha < 0.65, '两侧卡片应被压暗退后');
   assert.ok(side.z < a.z, '两侧卡片应退到主角后面（z 更小）');
 });
 
@@ -123,12 +125,14 @@ ok('镜头：T2 有推近与爆开震动，T3 关掉镜头运动但仍是 3D', (
   assert.ok(t3.mesh >= 2, 'T3 仍要保留正面网格（3D 几何），不能退化成平面贴图');
 });
 
-ok('画质预算：T1 网格 8 / 阴影 3 层 / 220 纸屑，T3 网格 2 / 关阴影 / 60 纸屑', () => {
+ok('画质预算：T1 网格 6 / 阴影 3 层 / 220 纸屑，T3 网格 2 / 关阴影 / 60 纸屑', () => {
   const t1 = budgetFor('L0');
-  assert.equal(t1.mesh, 8);
+  // 第 3 批：T1 网格 8→6、侧壁分组 7→5（几何与材质全部保留，只降细分）
+  assert.equal(t1.mesh, 6);
   assert.equal(t1.shadow, 3);
   assert.equal(t1.confetti, 220);
   assert.equal(t1.ribbons, 10);
+  assert.equal(t1.groups, 5);
   const t2 = budgetFor('L1');
   assert.equal(t2.mesh, 4);
   assert.ok(t2.confetti < t1.confetti);
