@@ -4,7 +4,7 @@ export interface RarityStyle {
   main: string;
   alt: string;
   spark: string;
-  /** 三层光透明度（方案 6.5） */
+  /** 三层光透明度 */
   bloom: number;
   rim: number;
   halo: number;

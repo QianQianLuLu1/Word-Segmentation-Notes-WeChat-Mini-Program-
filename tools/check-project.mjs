@@ -708,7 +708,7 @@ for (const [pkg, stat] of audioPkgs) {
   if (!audioLoaders.has(pkg)) fail('音频', `音频分包 ${pkg} 在 services/audio.ts 中没有 require.async 预热入口`);
   if (!pkgRoots.includes(pkg)) fail('音频', `音频分包 ${pkg} 未在 app.json 声明`);
   if (stat.bytes > 1.85 * MB) {
-    fail('音频', `${pkg} 音频合计 ${(stat.bytes / MB).toFixed(3)}MB 超过方案上限 1.85MB`);
+    fail('音频', `${pkg} 音频合计 ${(stat.bytes / MB).toFixed(3)}MB 超过音频分包上限 1.85MB`);
   }
 }
 for (const pkg of audioLoaders.keys()) {

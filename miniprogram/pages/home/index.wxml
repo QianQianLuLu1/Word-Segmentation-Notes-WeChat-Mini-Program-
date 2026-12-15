@@ -52,7 +52,7 @@
   <view class="card">
     <view class="row">
       <text class="section-title">已锁定的规则</text>
-      <text class="muted">方案 A1-A11</text>
+      <text class="muted">抽卡与学习</text>
     </view>
     <view class="row">
       <text class="muted">稀有度概率</text>

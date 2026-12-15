@@ -1,5 +1,5 @@
 /**
- * 划封口手势：轨迹采样 + 进度 + 提交判定（方案 6.3，参数与 pack-opener interaction 同名）。
+ * 划封口手势：轨迹采样 + 进度 + 提交判定（事件名与 pack-opener interaction 同名）。
  * 纯逻辑，可 Node 测试。
  */
 export interface GesturePoint {

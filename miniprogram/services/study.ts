@@ -1,6 +1,6 @@
 /**
  * 三档学习模式：纯 TS、无运行时依赖，可在 Node 中直接测试。
- * 对应方案 10.1 / 10.2 / A1 / A2 / A7 / A10（已锁定）。
+ * 三档模式（入门 / 进阶 / 精通）的功能矩阵、SRS、解锁与判定；数值已锁定。
  */
 import type { WordProgress, Mastery } from '../models/progress';
 
@@ -46,7 +46,7 @@ export const FOLLOW_READ: Record<StudyMode, 'off' | 'self' | 'score'> = {
   master: 'score',
 };
 
-/** A1：功能矩阵（页面据此渲染，占位页据此说明缺什么） */
+/** 功能矩阵（页面据此渲染，未开放项据此说明缺什么） */
 export interface ModePolicy {
   label: string;
   showPhonetic: boolean;
@@ -386,8 +386,8 @@ export function spellingHint(word: string): string {
   return word.charAt(0) + ' ' + new Array(Math.max(word.length - 1, 0)).fill('_').join(' ');
 }
 
-/** A7 软上限：到达上限后提示但允许继续（待产品确认） */
+/** 软上限：到达每日上限后提示，但允许继续 */
 export const SOFT_LIMIT = {
   allowContinue: true,
-  note: '已达今日上限，可继续练习（A7 未定义超限行为，按软上限处理，待产品确认）',
+  note: '已达今日上限，可继续练习（软上限：达到后提示，可继续）',
 };

@@ -3,7 +3,7 @@
   "compileType": "miniprogram",
   "miniprogramRoot": "miniprogram/",
   "projectname": "chaiciji-miniprogram",
-  "description": "拆词记 · 微信小程序版脚手架（离线 / Canvas 2D）",
+  "description": "拆词记 · 微信小程序（离线 / Canvas 2D）",
   "setting": {
     "useCompilerPlugins": ["typescript"],
     "es6": true,

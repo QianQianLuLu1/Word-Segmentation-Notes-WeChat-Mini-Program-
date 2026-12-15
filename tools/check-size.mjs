@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 体积门禁：主包 / 单个分包 / 全部分包 三段校验（方案 3.3 / 13.2）。
+ * 体积门禁：主包 / 单个分包 / 全部分包 三段校验。
  * 用法：node tools/check-size.mjs
  */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -81,7 +81,7 @@ if (bigMain.length) {
 
 const budgetMain = 1.15 * MB;
 if (sum(buckets.main) > budgetMain) {
-  console.log(`[warn] 主包 ${fmt(sum(buckets.main))} 超过方案预算 1.00 MB 警戒线 1.15 MB`);
+  console.log(`[warn] 主包 ${fmt(sum(buckets.main))} 超过预算警戒线 1.15 MB`);
 }
 
 const forbidden = files.filter(

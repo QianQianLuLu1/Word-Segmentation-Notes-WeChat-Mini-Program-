@@ -246,7 +246,7 @@ npm run verify                         # 一键：build:data → typecheck → c
 - `practice`：14/14（50 题造句字段与引用、1,200 对辨析引用、拼写判定、5 次窗口裁剪、三项达标才精通、降级保留、软上限、队列与洗牌）。
 - `dictation`：8/8（近 5 次窗口、80% 门槛、不足 5 次不达标、SRS 5 档升降、A2 阻塞项）。
 - `audio`：8/8（1,200 条一一对应、各 600 条/包且 ≤1.85MB、MP3 头、时长/字节、40 条抽样 ffprobe）。
-- `seed`：8/8（300 张唯一、必填字段、id/稀有度/难度与全量索引一致、按 rank 取词、33.1KB ≤120KB）。
+- `seed`：8/8（300 张唯一、必填字段、id/稀有度/难度与全量索引一致、按 rank 取词、33.0KB ≤120KB）。
 - `resources`：10/10（三态、同 id 合并去重、资源四态与进度、汇总、帧率统计与 3 秒计时、诊断报告无 undefined）。
 - `engine.smoke`：5/5（mock canvas 实跑单抽/跳过/五连/快速，事件顺序正确）。
 - 全量 `ffprobe`：1,200 条全部 `mp3 / 22050Hz / 1ch`，失败 0；全量 `volumedetect` 的 mean_volume 为 -22.8 ~ -8.8 dB（中位 -15.9 dB，非静音）。
@@ -255,7 +255,7 @@ npm run verify                         # 一键：build:data → typecheck → c
 
 | 包 | 体积 |
 | --- | --- |
-| 主包 | 0.479 MB（501,759 B，含 68KB 索引 + 33KB 种子卡 + 106KB 音频 manifest + 资源自检页 + 拆卡演出引擎） |
+| 主包 | 0.478 MB（501,627 B，含 68KB 索引 + 33KB 种子卡 + 106KB 音频 manifest + 资源自检页 + 拆卡演出引擎） |
 | pkg-data-cet4-a-c | 0.128 MB（133,884 B） |
 | pkg-data-cet4-d-l | 0.176 MB（184,924 B） |
 | pkg-data-cet4-m-r | 0.129 MB（135,122 B） |
@@ -268,7 +268,7 @@ npm run verify                         # 一键：build:data → typecheck → c
 | pkg-study-pro | 0.016 MB（16,598 B） |
 | pkg-study-master | 0.151 MB（158,004 B，含 50 题造句 + 1,200 对辨析） |
 | pkg-cards | 0.001 MB（996 B） |
-| **合计** | **3.888 MB（4,077,158 B）** |
+| **合计** | **3.888 MB（4,076,995 B）** |
 
 主包 2MB 上限内仍有约 1.52MB 余量；单分包最大 1.281MB；总计 3.888MB，距离 20MB 上限很远。`docs/visual-prototype/` 位于 `miniprogram/` 之外，不计入任何包体（`check-size` 与 `check-project` 均有提示/校验）。导入开发者工具后请用「详情 → 代码依赖分析」复核编译后体积。
 
@@ -416,7 +416,7 @@ node scripts/build-data.mjs
 
 - 生成：`scripts/build-data.mjs` 按 `data-source/build-report.json` 的 `rank` 升序取前 300 词（并列按单词排序），输出 `miniprogram/data/seed.ts`。
 - 结构：与分包相同的 `CompactShard`（字段 `w/p/ps/zh/ex/diff/r/lv`），因此 **id、稀有度、难度分与完整分片完全一致**，不需要额外映射。
-- 体积：**33.1KB**（33,880 B），主包 501,759 B，距 2MB 上限约 1.52MB。
+- 体积：**33.0KB**（33,843 B），主包 501,627 B，距 2MB 上限约 1.52MB。
 - 稀有度分布：N 271 / R 20 / SR 9 / SSR 0。高频词天然集中在 N 档；种子池没有 SSR 时，若 A3 掷出 SSR，`drawCards` 会退化为种子池内加权抽取（这是种子模式的已知偏差，完整分片就绪后不再发生）。
 - 三态：`services/data.ts` 的 `cardSourceOf(id)` 返回 `full` / `seed` / `missing`；`resolveCards()` 与 `cardById()` 在分片失败时回退种子卡，`pendingSeedCards()` 会随分片加载自动减少，`mergeCards()` 按 id 去重且完整分片覆盖种子卡。
 - 超时：自动加载最多等 3 秒，超时即回退种子卡；资源自检页的显式下载给 15 秒，避免慢网被误判失败。

@@ -161,10 +161,9 @@ ok('降级：已精通后窗口回落，mastery 仍保持 2', () => {
   assert.equal(mp.reasons.length, 3);
 });
 
-ok('软上限：允许继续，文案明确标注待确认', () => {
+ok('软上限：允许继续，文案标注软上限', () => {
   assert.equal(SOFT_LIMIT.allowContinue, true);
   assert.ok(SOFT_LIMIT.note.includes('软上限'));
-  assert.ok(SOFT_LIMIT.note.includes('待产品确认'));
 });
 
 ok('队列：到期优先，未学过其次，可排除、可复现', () => {

@@ -1,6 +1,6 @@
 /**
  * 对外门面：playPackOpening({ cards, mode }) —— 对应 pack-opener 的 createPackOpener。
- * 差异见方案 8.2：target 由 HTMLElement 换成 { canvas, ctx }，其余命令语义保持一致。
+ * target 由 HTMLElement 换成 { canvas, ctx }，其余命令语义与 pack-opener 保持一致。
  */
 import { Stage } from './stage';
 import { createSingleScene } from './scenes/single';

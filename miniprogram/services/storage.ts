@@ -1,7 +1,7 @@
 /**
  * Storage 封装：内存优先 + 节流落盘，避免每次答题都同步写盘阻塞 JS 线程。
  * 约 500ms 合并一次；页面 onHide 时调用 flushAll()。
- * 容量约定：单 key <= 1MB，总量 <= 10MB（方案 7.5）。
+ * 容量约定：单 key <= 1MB，总量 <= 10MB。
  */
 import type { GachaState } from './gacha';
 import { createGachaState } from './gacha';

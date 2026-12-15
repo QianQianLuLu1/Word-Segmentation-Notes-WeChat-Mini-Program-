@@ -1,4 +1,4 @@
-/** 画质分级与帧看门狗（方案 6.6）：纯逻辑，可 Node 测试 */
+/** 画质分级与帧看门狗：纯逻辑，可 Node 测试 */
 export type QualityTier = 'L0' | 'L1' | 'L2';
 
 /** 与 docs/visual-prototype 的三级降级命名对齐：T1 = 高画质，T2 = 中，T3 = 低 */

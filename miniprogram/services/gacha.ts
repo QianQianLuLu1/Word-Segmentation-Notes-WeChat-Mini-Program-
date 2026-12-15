@@ -1,6 +1,6 @@
 /**
  * 抽卡服务：纯 TypeScript，无任何运行时依赖、无 wx API，可在 Node 中直接测试。
- * 所有常量对应方案文档 A3/A4/A6/A11（已锁定）。
+ * 抽卡常量：稀有度概率、保底、快速重抽与五连张数；数值已锁定。
  */
 import type { WordCard, Rarity } from '../models/word';
 

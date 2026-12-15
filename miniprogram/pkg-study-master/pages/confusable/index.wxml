@@ -30,7 +30,7 @@
         <view class="btn btn-ghost" bindtap="onBack">退出</view>
       </view>
     </view>
-    <view class="muted">辨析近 5 次正确率需 ≥70%（A2）；释义与音标只引用词库，不生成新内容。</view>
+    <view class="muted">辨析近 5 次正确率需 ≥70%；释义与音标只引用词库，不生成新内容。</view>
   </block>
 
   <view class="card" wx:if="{{done && !noPair}}">

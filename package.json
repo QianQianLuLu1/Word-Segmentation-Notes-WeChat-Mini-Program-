@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "拆词记 · 微信小程序版脚手架（完全离线，Canvas 2D 演出）",
+  "description": "拆词记 · 微信小程序（完全离线，Canvas 2D 演出）",
   "scripts": {
     "build:data": "node scripts/build-data.mjs",
     "typecheck": "tsc -p tsconfig.typecheck.json",

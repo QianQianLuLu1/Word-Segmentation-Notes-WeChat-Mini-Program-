@@ -39,7 +39,7 @@
   <view class="card">
     <view class="row">
       <text class="setting-name">学习规则</text>
-      <text class="muted">A1 / A2 / A7</text>
+      <text class="muted">已锁定</text>
     </view>
     <view class="row" wx:for="{{limitRows}}" wx:key="label">
       <text class="muted">{{item.label}}每日上限</text>

@@ -2,7 +2,7 @@
  * 数据访问层：主包只带索引 + 300 张种子卡，完整词条按分片懒加载。
  *
  * - indexPool() 返回「轻量卡」（只有 id / word / level / rarity），供抽卡服务使用；
- * - seedPool() 返回主包内置的 300 张完整卡（A12），分片未就绪时兜底；
+ * - seedPool() 返回主包内置的 300 张完整卡，分片未就绪时兜底；
  * - loadCardsByIds() 严格按分片加载，失败抛错；cardById() 会回退种子卡；
  * - 三态：full（完整分片）/ seed（主包种子）/ missing（当前不可用）。
  *
@@ -15,7 +15,7 @@ import type { Level, Rarity, WordCard } from '../models/word';
 
 const CODE_MAP: Record<string, Rarity> = { n: 'N', r: 'R', s: 'SR', x: 'SSR' };
 
-/** A12：主包种子卡（方案默认，待产品确认） */
+/** 主包种子卡：按词频前 300 词生成，分片未就绪时兜底 */
 export const SEED_CARDS: WordCard[] = decodeShard(SEED_SHARD);
 export const SEED_COUNT = SEED_CARDS.length;
 const seedById = new Map<string, WordCard>();

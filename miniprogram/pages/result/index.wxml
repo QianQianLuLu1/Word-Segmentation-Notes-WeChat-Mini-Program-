@@ -57,7 +57,7 @@
         <view class="btn btn-ghost" bindtap="onAnswer" data-ok="0">不认识</view>
       </view>
       <view class="notice">
-        入门只展示单词与中文释义；连续答对 2 次且两次间隔 ≥ 4 小时解锁进阶（方案 A2）。
+        入门只展示单词与中文释义；连续答对 2 次且两次间隔 ≥ 4 小时解锁进阶。
       </view>
     </view>
 

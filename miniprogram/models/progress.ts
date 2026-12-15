@@ -1,6 +1,6 @@
 export type Mastery = 0 | 1 | 2 | 3;
 
-/** 单词级学习进度；mastery 语义见方案 10.3 */
+/** 单词级学习进度；mastery 语义见 services/study.ts 的 MASTERY 与 maybePromoteMastery */
 export interface WordProgress {
   id: string;
   /** 抽到次数 */
@@ -20,7 +20,7 @@ export interface WordProgress {
   lastCorrectAt: number;
   /** 进阶：是否至少有过一次拼写正确 */
   spellingCorrect: boolean;
-  /** 听写最近 5 次窗口，1=正确 0=错误（A2） */
+  /** 听写最近 5 次窗口，1=正确 0=错误 */
   dictation: number[];
   /** 听写 SRS 档位 0-4（5 档） */
   dictationStep: number;
@@ -32,7 +32,7 @@ export interface WordProgress {
   sentence: number[];
   /** 精通辨析最近 5 次窗口 */
   confusable: number[];
-  /** 跟读自评最近 5 次（仅展示，不参与 A2 判定） */
+  /** 跟读自评最近 5 次（仅展示，不参与精通判定） */
   follow: number[];
 }
 

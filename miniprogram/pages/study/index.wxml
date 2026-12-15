@@ -42,9 +42,9 @@
         <view class="btn btn-ghost {{hasAudio ? '' : 'disabled'}}" bindtap="onDictation">听写</view>
       </view>
       <view class="notice" wx:if="{{lastResult}}">{{lastResult}}</view>
-      <view class="notice" wx:if="{{soft}}">已达今日上限 {{todayLimit}} 张，按软上限继续（待产品确认）。</view>
+      <view class="notice" wx:if="{{soft}}">已达今日上限 {{todayLimit}} 张，软上限：达到后提示，可继续。</view>
       <view class="notice" wx:else>
-        入门只展示单词与中文释义；连续答对 2 次且两次间隔 ≥ 4 小时才解锁进阶（A2）。
+        入门只展示单词与中文释义；连续答对 2 次且两次间隔 ≥ 4 小时才解锁进阶。
       </view>
     </block>
     <view class="notice" wx:if="{{loadError}}">{{loadError}}</view>
@@ -62,7 +62,7 @@
     </view>
     <view class="notice" wx:if="{{masteryView.reasons.length}}">未达标：{{masteryView.reasonText}}</view>
     <view class="notice" wx:else>听写 / 辨析 / 造句三项均达标，已标记精通。</view>
-    <view class="muted">A2：听写 ≥80%、辨析 ≥70%、造句 ≥70%，各自近 5 次窗口；降级不清除精通。</view>
+    <view class="muted">听写 ≥80%、辨析 ≥70%、造句 ≥70%，各自近 5 次窗口；降级不清除精通。</view>
   </view>
 
   <view class="card">

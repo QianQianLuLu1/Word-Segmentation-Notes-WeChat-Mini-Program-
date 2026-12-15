@@ -32,7 +32,7 @@
         <view class="btn btn-primary" bindtap="onNext">下一题</view>
       </view>
     </view>
-    <view class="muted">进阶每日上限 40 张（软上限）；跟读不参与 A2 精通判定。</view>
+    <view class="muted">进阶每日上限 40 张（软上限）；跟读不参与精通判定。</view>
   </block>
 
   <view class="card" wx:if="{{done}}">

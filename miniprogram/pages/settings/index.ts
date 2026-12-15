@@ -78,7 +78,7 @@ Page({
     wx.showModal({
       title: '关于拆词记',
       content:
-        '离线单词卡小程序脚手架。动画由自研 Canvas 2D 引擎绘制，未使用 pack-opener 运行时；词库与音频需按 README 接入。',
+        '离线单词卡小程序。动画由自研 Canvas 2D 引擎绘制，未使用 pack-opener 运行时；词库按分包懒加载，发音为 1,200 词离线音频。',
       showCancel: false,
     });
   },

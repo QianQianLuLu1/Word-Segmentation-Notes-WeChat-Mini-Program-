@@ -1,4 +1,4 @@
-/** 伪 3D 翻转：scaleX 挤压 + 明暗 + 中点换面（方案 6.4 L1）
+/** 伪 3D 翻转：scaleX 挤压 + 明暗 + 中点换面（L1 档）
  *  自包含，无 import，便于 node 直接测试。 */
 
 function clamp01(v: number): number {

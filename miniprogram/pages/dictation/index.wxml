@@ -63,7 +63,7 @@
         <view class="dot dot-empty" wx:if="{{!window.length}}"></view>
       </view>
       <view class="muted">下次复习：{{dueText}}</view>
-      <view class="notice">A2：听写近 5 次 ≥80% 才算听写达标；精通还需辨析/造句（占位页未实现）。</view>
+      <view class="notice">听写近 5 次 ≥80% 才算听写达标；精通还需辨析、造句各 ≥70%。</view>
       <view class="notice">{{masteryNote}}</view>
     </view>
 

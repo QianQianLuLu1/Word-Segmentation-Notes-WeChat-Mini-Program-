@@ -37,13 +37,13 @@ export const RARITY_LABEL = {
   SSR: 'SSR',
 };
 
-/** A9：发音只覆盖高频 1,200 词（脚手架未接音频） */
+/** 发音覆盖高频 1,200 词 */
 export const WORD_AUDIO_COVERAGE = 1200;
 
 /** A10：跟读为纯自评，不做 ASR */
 export const FOLLOW_READ_LABEL = '自评（录音回放 + 自己打分）';
 
-/** 与方案 6.2 对齐的演出时长（毫秒），引擎与页面共用 */
+/** 演出阶段时长（毫秒），引擎与页面共用 */
 export const TIMELINE_MS = {
   intro: 150,
   finish: 280,

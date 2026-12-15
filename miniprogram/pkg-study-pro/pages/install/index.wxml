@@ -6,7 +6,7 @@
     <view class="row"><text class="muted">通过线</text><text>{{passLine}}</text></view>
     <view class="row"><text class="muted">SRS</text><text>{{srs}}</text></view>
     <view class="row"><text class="muted">每日上限</text><text>{{daily}} 张</text></view>
-    <view class="notice">进阶解锁条件：入门连续答对 2 次且间隔 ≥ 4 小时（A2）。</view>
+    <view class="notice">进阶解锁条件：入门连续答对 2 次且间隔 ≥ 4 小时。</view>
   </view>
 
   <view class="card" wx:for="{{items}}" wx:key="name" bindtap="onOpen" data-url="{{item.url}}">

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T14:10:28.172Z",
+ "generatedAt": "2026-12-15T03:13:54.607Z",
  "sources": {
   "wordlists": "KyleBing/english-vocabulary@731240a848dca14e2cf17510f384312b788863c1",
   "ecdict": "skywind3000/ECDICT@39cfb9672c0906b63569e0453c2e6abfb9ab182a"
@@ -131,7 +131,7 @@
  ],
  "seed": {
   "count": 300,
-  "bytes": 33880,
+  "bytes": 33843,
   "rarity": {
    "N": 271,
    "R": 20,
