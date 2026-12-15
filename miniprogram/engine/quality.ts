@@ -16,6 +16,11 @@ const TIERS: QualityTier[] = ['L0', 'L1', 'L2'];
 
 export interface DeviceHint {
   platform?: string;
+  /**
+   * 取自 getDeviceInfo().benchmarkLevel：官方标注自基础库 3.4.5 起停止维护，
+   * 新机型可能返回 -1 或缺失。缺失时按 L1 起步，再由 QualityGuard 按帧耗时动态降级。
+   * 换成异步的 wx.getDeviceBenchmarkInfo 会推迟首帧，暂不引入。
+   */
   benchmarkLevel?: number;
 }
 

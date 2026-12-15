@@ -38,7 +38,7 @@ Page({
     rateText: '0 / 0',
     step: 0,
     dueText: '',
-    window: [] as number[],
+    dots: [] as { k: number; ok: number }[],
     masteryNote: '',
     coverage: 0,
     soft: false,
@@ -84,7 +84,7 @@ Page({
       rateText: `${stat.correct} / ${stat.attempts}（${Math.round(stat.rate * 100)}%）`,
       step: stat.step + 1,
       dueText: stat.dueAt ? this.fmtDue(stat.dueAt) : '未开始',
-      window: p.dictation || [],
+      dots: (p.dictation || []).map((ok, k) => ({ k, ok })),
       masteryNote: mp.allPassed
         ? '听写 / 辨析 / 造句三项达标，已标记精通（不回退）'
         : '未达标：' + mp.reasons.map((r) => r.text).join('；'),

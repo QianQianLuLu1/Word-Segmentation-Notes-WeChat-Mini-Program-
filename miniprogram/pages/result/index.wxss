@@ -1,9 +1,12 @@
 .thumbs {
   display: flex;
-  gap: 8px;
   overflow-x: auto;
   padding-bottom: 6px;
   margin-bottom: 12px;
+}
+
+.thumb + .thumb {
+  margin-left: 8px;
 }
 
 .thumb {
@@ -14,9 +17,12 @@
   padding: 8px 10px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
   font-size: 12px;
   align-items: flex-start;
+}
+
+.thumb text + text {
+  margin-top: 4px;
 }
 
 .thumb.active {
@@ -94,6 +100,9 @@
   padding: 40px 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
   align-items: center;
+}
+
+.empty view + view {
+  margin-top: 16px;
 }

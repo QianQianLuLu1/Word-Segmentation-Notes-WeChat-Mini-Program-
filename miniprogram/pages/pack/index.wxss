@@ -19,6 +19,7 @@
   left: 0;
   right: 0;
   top: 0;
+  /* padding-top 由页面按 statusBarHeight 动态注入（自定义导航），这里只管左右与默认回退值 */
   padding: 56px 18px 0;
   display: flex;
   align-items: center;
@@ -111,9 +112,10 @@
   left: 0;
   right: 0;
   bottom: 42px;
+  bottom: calc(42px + constant(safe-area-inset-bottom));
+  bottom: calc(42px + env(safe-area-inset-bottom));
   padding: 0 18px;
   display: flex;
-  gap: 10px;
   justify-content: center;
   flex-wrap: wrap;
 }
@@ -121,6 +123,7 @@
 .action {
   min-width: 96px;
   min-height: 44px;
+  margin: 0 5px 10px;
   padding: 0 18px;
   border-radius: 999px;
   font-size: 14px;
@@ -151,6 +154,8 @@
   right: 0;
   top: 92px;
   bottom: 120px;
+  bottom: calc(120px + constant(safe-area-inset-bottom));
+  bottom: calc(120px + env(safe-area-inset-bottom));
   padding: 0 18px;
   box-sizing: border-box;
 }

@@ -6,7 +6,8 @@
  * 1) app.json：页面 / 分包路径与五类文件、重复注册、tabBar、usingComponents、preloadRule、sitemap；
  * 2) WXML：标签闭合、{{ }} 表达式基本语法、事件名与处理函数、import/include 路径；
  * 3) WXSS：花括号、@import、url() 本地资源与远程链接；
- * 4) 离线：运行时代码不得出现 wx.request / uploadFile / downloadFile / connectSocket / http(s) 外链；
+ * 4) 离线：运行时代码不得出现 wx.request / uploadFile / downloadFile / connectSocket / wx.cloud.* / http(s) 外链
+ *    （扫描前先抹掉注释，避免文档或注释里提到的接口名被误判）；
  * 5) 分包异步化：require.async 必须是字面量、目标存在且位于分包内，并与词库索引 / 音频 manifest 对齐；
  * 6) 页面样式引用：WXML 中静态 class 是否在 app.wxss 或页面 wxss 中有定义（缺失仅告警）。
  *
@@ -86,6 +87,30 @@ function lineOf(text, index) {
 
 function stripWxssComments(src) {
   return src.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
+}
+
+/** 屏蔽单行注释，保留长度与行号；`http://`、`https://` 里的 `//` 不算注释起点 */
+function maskLineComment(line) {
+  for (let i = 0; i < line.length - 1; i += 1) {
+    if (line[i] !== '/' || line[i + 1] !== '/') continue;
+    if (i > 0 && line[i - 1] === ':') {
+      i += 1;
+      continue;
+    }
+    return line.slice(0, i) + ' '.repeat(line.length - i);
+  }
+  return line;
+}
+
+/**
+ * 离线门禁专用：把注释内容抹成空格（保留行号），避免注释 / 文档里提到的 API 名被误判成真实调用。
+ * 同时处理块注释、WXML 注释与单行注释。
+ */
+function stripComments(src) {
+  const masked = src
+    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
+    .replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ' '));
+  return masked.split('\n').map(maskLineComment).join('\n');
 }
 
 function parseJson(file, section) {
@@ -539,23 +564,42 @@ for (const file of wxssFiles) {
  * 4. 离线门禁
  * ------------------------------------------------------------------ */
 const runtimeFiles = walk(MP).filter((f) => /\.(ts|js|json|wxml|wxss)$/i.test(f));
+// 网络类 API
 const networkApis = [
   { name: 'wx.request', re: /wx\.request\s*\(/g },
   { name: 'wx.uploadFile', re: /wx\.uploadFile\s*\(/g },
   { name: 'wx.downloadFile', re: /wx\.downloadFile\s*\(/g },
   { name: 'wx.connectSocket', re: /wx\.connectSocket\s*\(/g },
 ];
+// 云托管 / 云开发：本项目是纯离线小程序，这些调用一律视为违规。
+// 逐条列出常用的云接口，便于报错时直接指出具体 API；最后一条兜底覆盖 wx.cloud 的其它成员。
+const cloudApis = [
+  { name: 'wx.cloud.init', re: /\bwx\.cloud\.init\s*\(/g },
+  { name: 'wx.cloud.callContainer', re: /\bwx\.cloud\.callContainer\s*\(/g },
+  { name: 'wx.cloud.callFunction', re: /\bwx\.cloud\.callFunction\s*\(/g },
+  { name: 'wx.cloud.database', re: /\bwx\.cloud\.database\b/g },
+  { name: 'wx.cloud.uploadFile', re: /\bwx\.cloud\.uploadFile\s*\(/g },
+  { name: 'wx.cloud.downloadFile', re: /\bwx\.cloud\.downloadFile\s*\(/g },
+  { name: 'wx.cloud.deleteFile', re: /\bwx\.cloud\.deleteFile\s*\(/g },
+  { name: 'wx.cloud.getTempFileURL', re: /\bwx\.cloud\.getTempFileURL\s*\(/g },
+  { name: 'wx.cloud', re: /\bwx\.cloud\b/g },
+];
 let offlineViolations = 0;
 
 for (const file of runtimeFiles) {
   const relFile = rel(file);
-  const src = read(file);
-  for (const api of networkApis) {
+  // 先抹掉注释，注释里写 wx.cloud.init / 官方链接不算违规
+  const src = stripComments(read(file));
+  // 同一处命中只报一次（上面逐条规则与兜底规则会命中同一个下标）
+  const reported = new Set();
+  for (const api of networkApis.concat(cloudApis)) {
     api.re.lastIndex = 0;
     let m;
     while ((m = api.re.exec(src))) {
+      if (reported.has(m.index)) continue;
+      reported.add(m.index);
       offlineViolations += 1;
-      fail('离线', `${relFile} 第 ${lineOf(src, m.index)} 行出现 ${api.name}`);
+      fail('离线', `${relFile} 第 ${lineOf(src, m.index)} 行出现 ${api.name}（小程序为纯离线形态，禁止网络与云调用）`);
     }
   }
   const linkRe = /https?:\/\/[^\s"'`)<>\]]+/g;

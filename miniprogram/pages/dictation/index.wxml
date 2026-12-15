@@ -59,8 +59,8 @@
       </view>
       <view class="muted">近 5 次：{{rateText}}</view>
       <view class="dots">
-        <view class="dot {{item === 1 ? 'dot-ok' : 'dot-bad'}}" wx:for="{{window}}" wx:key="*this"></view>
-        <view class="dot dot-empty" wx:if="{{!window.length}}"></view>
+        <view class="dot {{item.ok === 1 ? 'dot-ok' : 'dot-bad'}}" wx:for="{{dots}}" wx:key="k"></view>
+        <view class="dot dot-empty" wx:if="{{!dots.length}}"></view>
       </view>
       <view class="muted">下次复习：{{dueText}}</view>
       <view class="notice">听写近 5 次 ≥80% 才算听写达标；精通还需辨析、造句各 ≥70%。</view>

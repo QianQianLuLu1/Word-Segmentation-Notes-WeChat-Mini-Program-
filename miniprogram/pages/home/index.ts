@@ -53,14 +53,4 @@ Page({
   onResources(this: any) {
     wx.navigateTo({ url: '/pages/resources/index' });
   },
-
-  onTapCard(this: any, e: any) {
-    const id = e.currentTarget.dataset.id;
-    const progress = getProgressMap()[id];
-    wx.showModal({
-      title: '样例卡片',
-      content: `词库共 ${DATA_STATUS.wordCount} 词（CET-4 ${DATA_STATUS.cet4} / CET-6 ${DATA_STATUS.cet6}），分 ${DATA_STATUS.shards} 个分片懒加载；当前卡片进度 mastery=${progress ? progress.mastery : 0}。`,
-      showCancel: false,
-    });
-  },
 });

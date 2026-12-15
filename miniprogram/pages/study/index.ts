@@ -1,5 +1,5 @@
 import { cardById, cardSourceOf, indexPool, seedPool } from '../../services/data';
-import { autoPlay, hasAudio, playWord } from '../../services/audio';
+import { autoPlay, hasAudio, playWord, stopWord } from '../../services/audio';
 import {
   DAILY_LIMIT,
   MODE_POLICY,
@@ -81,6 +81,11 @@ Page({
 
   onShow(this: any) {
     this.refresh();
+  },
+
+  onHide() {
+    // tabBar 切换时页面不卸载：显式停止发音，避免离开后仍继续播放
+    stopWord();
   },
 
   async refresh(this: any) {
@@ -306,6 +311,7 @@ Page({
   },
 
   onUnload() {
+    stopWord();
     flushAll();
   },
 });

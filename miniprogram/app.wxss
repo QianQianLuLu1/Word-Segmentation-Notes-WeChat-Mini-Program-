@@ -94,14 +94,14 @@ page {
   border: 2px solid var(--color-border);
 }
 
-.btn[disabled] {
-  opacity: 0.45;
-}
-
 .btn-row {
   display: flex;
-  gap: 12px;
   margin-top: 16px;
+}
+
+/* flex 容器的 gap 在旧版 WebView 不生效，统一用相邻兄弟外边距表达间距 */
+.btn-row .btn + .btn {
+  margin-left: 12px;
 }
 
 .btn-row .btn {
@@ -135,11 +135,12 @@ page {
 .grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  justify-content: space-between;
 }
 
 .grid-item {
   width: calc(50% - 5px);
+  margin-bottom: 10px;
   box-sizing: border-box;
   background: #ffffff;
   border-radius: 14px;
@@ -203,8 +204,8 @@ page {
 .section-title { font-size: 16px; font-weight: 700; }
 .mono { font-family: "SF Mono", Menlo, Consolas, monospace; letter-spacing: 1px; }
 .empty { padding: 40rpx 0; text-align: center; color: #64748b; font-size: 26rpx; }
-.bar-row { display: flex; align-items: center; gap: 8rpx; margin: 8rpx 0; }
-.bar { flex: 1; height: 12rpx; background: #E2E8F0; border-radius: 6rpx; overflow: hidden; }
+.bar-row { display: flex; align-items: center; margin: 8rpx 0; }
+.bar { flex: 1; height: 12rpx; margin: 0 8rpx; background: #E2E8F0; border-radius: 6rpx; overflow: hidden; }
 .bar-fill { height: 100%; background: #4F46E5; border-radius: 6rpx; }
 .bar-ok { background: #16A34A; }
 .opt { padding: 20rpx 24rpx; margin: 10rpx 0; border: 2rpx solid #E2E8F0; border-radius: 16rpx; background: #FFFFFF; }

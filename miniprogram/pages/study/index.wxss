@@ -14,11 +14,14 @@
 
 .mode-meta {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
   font-size: 11px;
   color: var(--color-muted);
   margin-top: 6px;
+}
+
+.mode-meta text {
+  margin-right: 12px;
 }
 
 .practice-word {

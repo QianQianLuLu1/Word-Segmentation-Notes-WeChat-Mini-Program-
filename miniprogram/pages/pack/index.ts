@@ -11,7 +11,7 @@ import {
 import { playPackOpening } from '../../engine/packOpening';
 import type { PackOpeningController } from '../../engine/packOpening';
 import { Stage } from '../../engine/stage';
-import { queryCanvas, toast, vibrate } from '../../utils/page';
+import { queryCanvas, readRuntimeEnv, toast, vibrate } from '../../utils/page';
 import type { StageEvent } from '../../engine/events';
 import type { WordCard } from '../../models/word';
 
@@ -32,12 +32,14 @@ Page({
     showNext: false,
     finished: false,
     seedMode: false,
+    navTop: 56,
   },
 
   controller: null as PackOpeningController | null,
   cards: [] as WordCard[],
   cardsPromise: null as Promise<WordCard[]> | null,
   fallbackTimer: 0,
+  unloaded: false,
 
   onLoad(this: any, query: any) {
     const mode = query && query.mode === 'five' ? 'five' : 'single';
@@ -67,6 +69,9 @@ Page({
       count,
       drawId,
       title: mode === 'five' ? (fast ? '五连抽 · 快速' : '五连抽') : '单抽',
+      // 自定义导航（navigationStyle: custom）：按状态栏高度留出顶部安全区，
+      // 避免刘海屏 / 胶囊按钮压住返回键与标题；取不到时沿用原来的 56px。
+      navTop: (readRuntimeEnv().statusBarHeight || 44) + 12,
     });
 
     // 先出抽卡结果（索引层），再按 id 异步加载对应分片；
@@ -74,7 +79,7 @@ Page({
     this.cardsPromise = loadCardsByIds(lite.map((c) => c.id))
       .then((cards: WordCard[]) => {
         this.cards = cards;
-        this.setData({ cards });
+        if (!this.unloaded) this.setData({ cards });
         return cards;
       })
       .catch(() => {
@@ -89,8 +94,10 @@ Page({
         saveDraw({ drawId, at: Date.now(), mode: mode as any, ids: seedCards.map((c) => c.id), fast });
         saveMeta({ lastDrawId: drawId });
         this.cards = seedCards;
-        this.setData({ cards: seedCards, seedMode: true });
-        toast('词库分包未就绪，已使用离线种子卡');
+        if (!this.unloaded) {
+          this.setData({ cards: seedCards, seedMode: true });
+          toast('词库分包未就绪，已使用离线种子卡');
+        }
         return seedCards;
       });
     this.cardsPromise.catch(() => {});
@@ -112,6 +119,7 @@ Page({
         return; // fallback 已在 onLoad 中设置，避免重复提示
       }
     }
+    if (this.unloaded) return;
     if (!cards || !cards.length) {
       this.fallback('词条为空');
       return;
@@ -119,6 +127,8 @@ Page({
     if (this.data.fallback) return;
     try {
       const handle = await queryCanvas(this, '#stage');
+      // 选择器查询期间页面可能已被卸载：此时不能再创建演出控制器（会留下不会被 destroy 的 RAF 循环）。
+      if (this.unloaded) return;
       const tier = Stage.pickTier({
         platform: handle.platform,
         benchmarkLevel: handle.benchmarkLevel,
@@ -135,7 +145,7 @@ Page({
         tier,
         onEvent: (e: StageEvent) => this.onStageEvent(e),
       });
-      if (this.data.fallback) {
+      if (this.unloaded || this.data.fallback) {
         this.controller.destroy();
         this.controller = null;
         return;
@@ -151,7 +161,7 @@ Page({
   },
 
   fallback(this: any, reason: string) {
-    if (this.data.fallback) return;
+    if (this.unloaded || this.data.fallback) return;
     if (this.controller) {
       this.controller.destroy();
       this.controller = null;
@@ -260,6 +270,7 @@ Page({
   },
 
   onUnload(this: any) {
+    this.unloaded = true;
     if (this.fallbackTimer) clearTimeout(this.fallbackTimer);
     if (this.controller) {
       this.controller.destroy();

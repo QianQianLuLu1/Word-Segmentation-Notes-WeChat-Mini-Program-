@@ -22,6 +22,21 @@ const PKG_LOADERS: Record<string, () => Promise<any>> = {
 const pkgReady = new Set<string>();
 let ctx: any = null;
 let currentId = '';
+/** 当前这次播放的错误回调；播放结束/停止后清空，避免回调落到已卸载的页面 */
+let errorHandler: ((reason: string) => void) | null = null;
+let audioOptionApplied = false;
+
+/** obeyMuteSwitch 自 2.3.0 起在 InnerAudioContext 上不再生效，需用 wx.setInnerAudioOption 统一设置 */
+function applyAudioOption(api: any): void {
+  if (audioOptionApplied) return;
+  audioOptionApplied = true;
+  if (typeof api.setInnerAudioOption !== 'function') return;
+  try {
+    api.setInnerAudioOption({ obeyMuteSwitch: false });
+  } catch (err) {
+    // 低版本或不支持时保持系统默认
+  }
+}
 
 export function hasAudio(id: string): boolean {
   return !!AUDIO_MANIFEST[id];
@@ -111,13 +126,21 @@ async function ensurePkg(pkg: string, timeoutMs = 3000): Promise<boolean> {
   }
 }
 
-function ensureCtx(onError: () => void): any {
+function ensureCtx(): any {
   if (ctx) return ctx;
-  ctx = (wx as any).createInnerAudioContext({ useWebAudioImplement: false });
-  ctx.obeyMuteSwitch = false;
+  const api: any = wx as any;
+  ctx = api.createInnerAudioContext({ useWebAudioImplement: false });
+  applyAudioOption(api);
+  // 监听只注册一次：错误/结束事件分发给当前播放的回调
   ctx.onError(() => {
+    const handler = errorHandler;
     currentId = '';
-    onError();
+    errorHandler = null;
+    if (handler) handler('音频解码失败');
+  });
+  ctx.onEnded(() => {
+    currentId = '';
+    errorHandler = null;
   });
   return ctx;
 }
@@ -132,15 +155,15 @@ export async function playWord(id: string, onError?: (reason: string) => void): 
     return 'pkg-failed';
   }
   try {
-    const player = ensureCtx(() => {
-      if (onError) onError('音频解码失败');
-    });
+    const player = ensureCtx();
     stopWord();
+    errorHandler = onError || null;
     player.src = `/${entry.pkg}/${entry.path}`;
     player.play();
     currentId = id;
     return 'ok';
   } catch (err) {
+    errorHandler = null;
     if (onError) onError('音频播放失败');
     return 'play-failed';
   }
@@ -154,6 +177,7 @@ export function autoPlay(id: string, onError?: (reason: string) => void): void {
 
 export function stopWord(): void {
   currentId = '';
+  errorHandler = null;
   if (ctx) {
     try {
       ctx.stop();
@@ -169,6 +193,7 @@ export function currentAudioId(): string {
 
 export function destroyAudio(): void {
   stopWord();
+  errorHandler = null;
   if (ctx) {
     try {
       ctx.destroy();

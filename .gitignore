@@ -1,9 +1,13 @@
 # 依赖与构建产物
 node_modules/
+miniprogram_npm/
 .build/
 .tts-voice/
 .venv/
 *.log
+
+# 开发者工具个人配置（含 appid / 基础库等本机设置，官方建议不入库）
+project.private.config.json
 
 # 打包产物（zip / bundle 不入库）
 *.zip

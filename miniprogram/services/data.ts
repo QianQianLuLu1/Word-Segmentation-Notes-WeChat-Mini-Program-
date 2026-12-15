@@ -36,6 +36,8 @@ const LOADERS: Record<string, () => Promise<any>> = {
 
 const shardCache = new Map<string, WordCard[]>();
 const cardCache = new Map<string, WordCard>();
+/** 同一分片的 require.async 只跑一次：多页面同时取词时复用同一个在途任务 */
+const inflight = new Map<string, Promise<WordCard[]>>();
 let litePool: WordCard[] | null = null;
 
 /** 分包加载超时：离线且 require.async 不返回时，尽快回退种子卡 */
@@ -180,26 +182,46 @@ function moduleShard(mod: any): any {
   return (mod && (mod.SHARD || (mod.default && mod.default.SHARD) || mod.default)) || null;
 }
 
-/** 加载单个分片（带缓存）。失败抛错，由调用方兜底。 */
-export function loadShard(name: string, timeoutMs = LOAD_TIMEOUT): Promise<WordCard[]> {
+/** 真正执行一次分包加载并写缓存（不做超时，由调用方按需加超时） */
+function loadShardModule(name: string): Promise<WordCard[]> {
   const cached = shardCache.get(name);
   if (cached) return Promise.resolve(cached);
+  const running = inflight.get(name);
+  if (running) return running;
   const loader = LOADERS[name];
   if (!loader) return Promise.reject(new Error('未登记的分片: ' + name));
-  return withTimeout(
-    loader().then((mod) => {
+  const job = loader()
+    .then((mod) => {
       const raw = moduleShard(mod);
       if (!raw || !raw.words) throw new Error('分片数据为空: ' + name);
       const cards = decodeShard(raw);
       shardCache.set(name, cards);
       for (const card of cards) cardCache.set(card.id, card);
       return cards;
-    }),
-    timeoutMs,
-  ).catch((err) => {
-    shardCache.delete(name);
-    throw err instanceof Error ? err : new Error('分片加载失败: ' + name);
-  });
+    })
+    .catch((err) => {
+      shardCache.delete(name);
+      throw err instanceof Error ? err : new Error('分片加载失败: ' + name);
+    });
+  inflight.set(name, job);
+  job.then(
+    () => inflight.delete(name),
+    () => inflight.delete(name),
+  );
+  return job;
+}
+
+/** 加载单个分片（带缓存）。失败抛错，由调用方兜底。超时按调用方给的时长单独计。 */
+export function loadShard(name: string, timeoutMs = LOAD_TIMEOUT): Promise<WordCard[]> {
+  let job: Promise<WordCard[]>;
+  try {
+    job = loadShardModule(name);
+  } catch (err) {
+    // 低版本基础库没有 require.async 时会同步抛错，这里转成 rejected Promise，
+    // 保证调用方的 .catch / try-await 一定能兜住
+    job = Promise.reject(err instanceof Error ? err : new Error('分片加载失败: ' + name));
+  }
+  return withTimeout(job, timeoutMs);
 }
 
 /** 按 id 批量加载，自动按分片分组并发；任一失败则整体失败 */

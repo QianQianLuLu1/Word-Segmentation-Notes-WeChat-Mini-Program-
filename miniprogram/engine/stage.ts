@@ -19,6 +19,9 @@ function now(): number {
   }
 }
 
+/** 官方限制：Canvas 2D 画布单边最大 1365px，超出会渲染异常甚至白屏。 */
+const MAX_CANVAS_EDGE = 1365;
+
 export class Stage {
   canvas: any;
   ctx: any;
@@ -39,7 +42,7 @@ export class Stage {
     this.ctx = init.ctx;
     this.width = init.width;
     this.height = init.height;
-    this.dpr = Math.min(init.dpr || 1, 2);
+    this.dpr = this.fitDpr(Math.min(init.dpr || 1, 2));
     this.guard = new QualityGuard(init.tier || 'L1');
     this.guard.onChange = (tier) => {
       if (this.scene) this.scene.onQualityChange(tier);
@@ -53,6 +56,19 @@ export class Stage {
 
   static pickTier(info: { platform?: string; benchmarkLevel?: number }): QualityTier {
     return pickInitialTier(info);
+  }
+
+  /**
+   * 按 Canvas 单边 1365px 上限反算有效 dpr。
+   * 逻辑尺寸（this.width / this.height，1080×1920 设计坐标）保持不变，只降低后备缓冲区分辨率，
+   * 绘制代码仍按逻辑坐标书写，视觉上等比缩放、布局与命中区域不变。
+   * 例：平板横屏 1024 宽 × dpr 2 = 2048 超限，会被压到 1365/1024 ≈ 1.33。
+   */
+  private fitDpr(dpr: number): number {
+    const w = Math.max(1, this.width);
+    const h = Math.max(1, this.height);
+    const fit = Math.min(MAX_CANVAS_EDGE / w, MAX_CANVAS_EDGE / h);
+    return Math.max(0.5, Math.min(dpr, fit));
   }
 
   applySize(): void {

@@ -127,4 +127,7 @@ Page({
   onClose(this: any) {
     this.setData({ selected: null });
   },
+
+  // 详情浮层打开时吞掉遮罩上的滑动，避免列表跟着滚动（事件捕获层写法）
+  onSheetTouchMove() {},
 });

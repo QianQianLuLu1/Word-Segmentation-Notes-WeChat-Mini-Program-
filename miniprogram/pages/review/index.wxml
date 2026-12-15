@@ -5,7 +5,7 @@
   </view>
   <view class="muted">拼写 / 造句 / 辨析 / 听写的错题，最多保留最近 100 条，全部存本机。</view>
 
-  <view class="card" wx:for="{{list}}" wx:key="at">
+  <view class="card" wx:for="{{list}}" wx:key="key">
     <view class="row">
       <text class="word">{{item.word}}</text>
       <text class="badge badge-N">{{item.kind}}</text>

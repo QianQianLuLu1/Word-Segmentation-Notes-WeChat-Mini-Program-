@@ -9,7 +9,7 @@
     bindtouchcancel="onCanvasTouchEnd"
   ></canvas>
 
-  <view class="topbar">
+  <view class="topbar" style="padding-top: {{navTop}}px">
     <view class="back" bindtap="onBack">‹</view>
     <view class="topbar-title">{{title}}</view>
     <view class="topbar-count" wx:if="{{mode === 'five'}}">{{revealed}} / {{count}}</view>

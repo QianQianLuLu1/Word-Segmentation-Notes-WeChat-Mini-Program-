@@ -62,7 +62,7 @@
   <view class="notice" wx:if="{{error}}">{{error}}</view>
 
   <view class="sheet" wx:if="{{selected}}">
-    <view class="sheet-mask" bindtap="onClose"></view>
+    <view class="sheet-mask" bindtap="onClose" catchtouchmove="onSheetTouchMove"></view>
     <view class="sheet-body">
       <view class="row">
         <text class="word">{{selected.word}}</text>

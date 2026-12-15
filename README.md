@@ -17,7 +17,7 @@
 5. 打开后：首页 → 单抽 / 五连抽（会按词 id 懒加载对应词库分包）→ 结果页 → 图鉴（按分片展开）→ 学习中心。
 6. 首次未联网也能抽卡/学习：命中主包 300 张种子卡；联网后到「设置 / 首页 → 资源自检与诊断」逐项下载 7 个数据分片与 2 个音频分包，之后完全离线可用。
 
-`require.async`（分包异步化）需要基础库 **2.17.3+**，请在开发者工具「详情 → 本地设置」里选择较新的基础库。
+`require.async`（分包异步化）需要基础库 **2.11.2+**。`project.config.json` 已把 `libVersion` 固定为 **3.18.2**，覆盖项目实际用到的全部能力（`lazyCodeLoading` 2.11.1、`onUnhandledRejection` 2.10.0、`getWindowInfo/getDeviceInfo/getAppBaseInfo` 2.20.1、隐私接口拦截 2.32.3）。若本机开发者工具尚未缓存该基础库，可在「详情 → 本地设置」临时改选同代稳定版，并同步回该字段。
 
 ---
 
@@ -25,7 +25,7 @@
 
 ```
 chaiciji-miniprogram/
-├── project.config.json            appid=touristappid, miniprogramRoot=miniprogram/
+├── project.config.json            appid=touristappid, miniprogramRoot=miniprogram/, libVersion=3.18.2, urlCheck=true
 ├── tsconfig.json                  DevTools 编译用配置（types: []）
 ├── tsconfig.typecheck.json        tsc --noEmit 类型检查配置（加载 miniprogram-api-typings）
 ├── package.json / package-lock.json  开发期脚本 + 2 个固定版本 devDependencies
@@ -142,7 +142,7 @@ chaiciji-miniprogram/
 | 听写 | 仅对 1,200 词开放；播放 → 输入 → 判定 → 近 5 次窗口 ≥80% 达标；SRS 5 档推进；无音频词禁用并说明原因 |
 | 资源自检 | 主包页面：7 个数据分片 + 2 个音频分包四态（未下载/下载中/已就绪/失败），逐项或全部触发 `require.async`，按耗时估算进度并展示错误；不调用任何网络 API |
 | 诊断 | 基础库、系统、机型、屏幕、存储占用、种子/分片/音频覆盖数；Canvas 3 秒帧率自测（页面不可见自动停止）；一键复制报告 |
-| 离线 | 无网络 API、无 CDN、无远程字体/图片；卡面、特效与发音全部本地；首次联网下载分包后完全离线可用 |
+| 离线 | 无网络 API、无 CDN、无远程字体/图片；卡面、特效与发音全部本地；首次联网下载分包后完全离线可用。`project.config.json` 的 `setting.urlCheck` 已置 `true`（项目无任何网络请求，不影响运行），与 `check:project` 的离线门禁（`wx.request`/`uploadFile`/`downloadFile`/`connectSocket`/`wx.cloud.*`/外链）形成双重拦截 |
 
 ### 4.1 拆卡演出（从视觉原型移植）
 
@@ -216,7 +216,7 @@ chaiciji-miniprogram/
 npm install                            # 仅类型检查需要；2 个 devDependencies 已钉版本
 npm run typecheck                      # tsc -p tsconfig.typecheck.json（noEmit）：0 错误
 node tools/check-syntax.mjs            # 73 个 .ts：语法 0 错、引用 0 错
-node tools/check-project.mjs           # 项目静态门禁：app.json / WXML / WXSS / 离线 / 分包异步
+node tools/check-project.mjs           # 项目静态门禁：app.json / WXML / WXSS / 离线（含 wx.cloud.*）/ 分包异步
 node scripts/build-data.mjs            # 生成 7 分片 + 索引 + 构建报告（分片/索引/种子卡字节可复现；报告含 generatedAt 时间戳）
 node tests/gacha.test.mjs              # 10 项
 node tests/timeline.test.mjs           # 16 项
@@ -237,7 +237,7 @@ npm run verify                         # 一键：build:data → typecheck → c
 
 - `typecheck`：`tsc -p tsconfig.typecheck.json` **0 错误**。使用官方 `miniprogram-api-typings 4.0.7`；`types/runtime.d.ts` 只补官方未覆盖的 `performance` 全局声明。运行期 `.ts` 共 351 处 `any`（手写 302 + 自动生成分片 49），集中在页面 `this: any`、Canvas 句柄与分片解码。
 - `check-syntax`：73 个 `.ts`，语法错误 0，相对引用错误 0。
-- `check-project`：25 个注册页面（主包 9 / 分包 16）、25 个 WXML（653 个标签、106 处事件绑定）、26 个 WXSS、151 个运行期文件、9 个 `require.async` 入口、7 个词库分片、1,200 条音频 manifest；**离线违规 0 项**，事件处理函数 0 处缺失，`preloadRule` 2 条均在单页 2MB 限制内。
+- `check-project`：25 个注册页面（主包 9 / 分包 16）、25 个 WXML（653 个标签、107 处事件绑定）、26 个 WXSS、151 个运行期文件、9 个 `require.async` 入口、7 个词库分片、1,200 条音频 manifest；**离线违规 0 项**（含 `wx.request`/`uploadFile`/`downloadFile`/`connectSocket`/`wx.cloud.init`/`callContainer`/`callFunction`/`database`/`uploadFile`/`downloadFile`/`deleteFile`/`getTempFileURL` 与外链，扫描前先抹掉注释），事件处理函数 0 处缺失，`preloadRule` 2 条均在单页 2MB 限制内。
 - `tabBar` 当前未配置图标（纯文字，微信允许）；门禁已支持校验图标存在性、png/jpg 与 ≤40KB、81×81 建议尺寸，后续补图标即可被覆盖。
 - `gacha`：10/10（10 万次基础概率偏差 <1pp、5/25/80 保底、五连不重复、重抽不推进保底）。
 - `timeline`：16/16（卡包/卡牌比例、五阶段时间码、翻转错峰、镜头与 T1/T2/T3 预算、倍速、skipToEnd、看门狗、62% 手势提交）。
@@ -255,7 +255,7 @@ npm run verify                         # 一键：build:data → typecheck → c
 
 | 包 | 体积 |
 | --- | --- |
-| 主包 | 0.478 MB（501,627 B，含 68KB 索引 + 33KB 种子卡 + 106KB 音频 manifest + 资源自检页 + 拆卡演出引擎） |
+| 主包 | 0.489 MB（512,759 B，含 68KB 索引 + 33KB 种子卡 + 106KB 音频 manifest + 资源自检页 + 拆卡演出引擎） |
 | pkg-data-cet4-a-c | 0.128 MB（133,884 B） |
 | pkg-data-cet4-d-l | 0.176 MB（184,924 B） |
 | pkg-data-cet4-m-r | 0.129 MB（135,122 B） |
@@ -265,12 +265,12 @@ npm run verify                         # 一键：build:data → typecheck → c
 | pkg-data-cet6-q-z | 0.079 MB（83,058 B） |
 | pkg-audio-a（600 条） | 1.196 MB（1,253,793 B） |
 | pkg-audio-b（600 条） | 1.281 MB（1,343,295 B） |
-| pkg-study-pro | 0.016 MB（16,598 B） |
-| pkg-study-master | 0.151 MB（158,004 B，含 50 题造句 + 1,200 对辨析） |
-| pkg-cards | 0.001 MB（996 B） |
-| **合计** | **3.888 MB（4,076,995 B）** |
+| pkg-study-pro | 0.018 MB（18,787 B） |
+| pkg-study-master | 0.151 MB（158,662 B，含 50 题造句 + 1,200 对辨析） |
+| pkg-cards | 0.001 MB（993 B） |
+| **合计** | **3.901 MB（4,091,002 B）** |
 
-主包 2MB 上限内仍有约 1.52MB 余量；单分包最大 1.281MB；总计 3.888MB，距离 20MB 上限很远。`docs/visual-prototype/` 位于 `miniprogram/` 之外，不计入任何包体（`check-size` 与 `check-project` 均有提示/校验）。导入开发者工具后请用「详情 → 代码依赖分析」复核编译后体积。
+主包 2MB 上限内仍有约 1.51MB 余量；单分包最大 1.281MB；总计 3.901MB，距离 20MB 上限很远。`docs/visual-prototype/` 位于 `miniprogram/` 之外，不计入任何包体（`check-size` 与 `check-project` 均有提示/校验）。导入开发者工具后请用「详情 → 代码依赖分析」复核编译后体积。
 
 ---
 
@@ -385,7 +385,7 @@ node scripts/build-data.mjs
 ## 11. 已知限制与待验证
 
 1. **未在开发者工具/真机验证**：当前仅有 Node 侧语法、引用、逻辑、体积校验。
-2. **`require.async` 需基础库 2.17.3+**，且分包首次使用前需要下载：完全离线设备首启只能玩已下载的分片。`app.json` 已为首页预下载 `pkg-data-cet4-a-c`、图鉴预下载 `pkg-data-cet4-d-l`；「资源自检与诊断」页可逐项或一次性下载全部数据分包与音频分包，作为离线安装入口。
+2. **`require.async` 需基础库 2.11.2+**（官方分包异步化页面口径；`project.config.json` 的 `libVersion` 已固定为 3.18.2），且分包首次使用前需要下载：完全离线设备首启只能玩已下载的分片。`app.json` 已为首页预下载 `pkg-data-cet4-a-c`、图鉴预下载 `pkg-data-cet4-d-l`；「资源自检与诊断」页可逐项或一次性下载全部数据分包与音频分包，作为离线安装入口。
 3. **分包异步化的 TS 编译**：分片源文件是 `.ts`，`require.async` 指向编译后的 `.js`；若开发者工具对分包内 TS 编译路径处理不同，需在真机复核（加载失败会走兜底提示）。
 4. **Canvas API 兼容性**：`setTransform`、`roundRect` 路径、`globalCompositeOperation='lighter'`、`drawImage(offscreenCanvas)`、`canvas.requestAnimationFrame` 等需真机验证；引擎已避免 `Path2D`、`filter`、`createPattern`，`createConicGradient` 仅在有该 API 时才绘制，噪点改为点阵。
 5. **画布触摸坐标**使用 `e.touches[0].x/y`，个别基础库返回 `clientX` 时需换算。

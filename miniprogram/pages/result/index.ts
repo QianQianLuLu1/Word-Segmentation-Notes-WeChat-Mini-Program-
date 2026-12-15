@@ -1,5 +1,5 @@
 import { resolveCards, cardSourceOf } from '../../services/data';
-import { autoPlay, hasAudio, playWord } from '../../services/audio';
+import { autoPlay, hasAudio, playWord, stopWord } from '../../services/audio';
 import { getDraw, getProgress, saveProgress, markStudiedToday, flushAll } from '../../services/storage';
 import { applyAnswer, MODE_POLICY, unlockedModes } from '../../services/study';
 import { createProgress } from '../../models/progress';
@@ -55,6 +55,11 @@ Page({
 
   onShow(this: any) {
     this.refresh();
+  },
+
+  onHide() {
+    // 跳转听写等页面时停止当前发音，避免两个页面同时出声
+    stopWord();
   },
 
   current(this: any) {
@@ -155,6 +160,7 @@ Page({
   },
 
   onUnload() {
+    stopWord();
     flushAll();
   },
 });

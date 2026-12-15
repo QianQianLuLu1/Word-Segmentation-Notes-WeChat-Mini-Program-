@@ -3,7 +3,7 @@
 
   <view class="card">
     <view class="row">
-      <view>
+      <view class="col">
         <view class="setting-name">自动发音</view>
         <view class="muted">切换卡片时自动播放离线发音（需先下载音频分包）</view>
       </view>
@@ -11,7 +11,7 @@
     </view>
     <view class="divider"></view>
     <view class="row">
-      <view>
+      <view class="col">
         <view class="setting-name">低动态模式</view>
         <view class="muted">关闭粒子与透视，仅保留淡入淡出（L2）</view>
       </view>

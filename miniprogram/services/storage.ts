@@ -10,7 +10,13 @@ import { normalizeProgress } from '../models/progress';
 
 const KEY_META = 'dc:meta';
 const KEY_GACHA = 'dc:gacha';
+/** 旧版单 key：全量 6,661 词约 2.2MB，超过单 key 1MB 上限，已按首字母拆分 */
 const KEY_PROGRESS = 'dc:progress';
+/** 新版：dc:progress:<首字母>，把写入体积摊到 26 个桶里 */
+const KEY_PROGRESS_PREFIX = 'dc:progress:';
+/** 分桶迁移标记：写入 2 表示已完成，旧数据不会再被读回 */
+const KEY_PROGRESS_VERSION = 'dc:progress-v2';
+const PROGRESS_BUCKETS = 'abcdefghijklmnopqrstuvwxyz_'.split('');
 const KEY_DRAW_INDEX = 'dc:draws';
 const KEY_DRAW_PREFIX = 'dc:draw:';
 const KEY_STATS = 'dc:stats';
@@ -19,6 +25,9 @@ const KEY_WRONG = 'dc:wrong';
 
 const memory: Record<string, any> = {};
 const dirty: Record<string, any> = {};
+/** 写失败的 key：本次运行内不再重试，避免每次答题都触发一次失败的同步写而卡住动画 */
+const blocked = new Set<string>();
+let warnedStorage = false;
 let flushTimer: any = null;
 
 function read(key: string, fallback: any): any {
@@ -46,12 +55,20 @@ function write(key: string, value: any) {
 export function flush(): void {
   const keys = Object.keys(dirty);
   for (const key of keys) {
-    try {
-      (wx as any).setStorageSync(key, dirty[key]);
-    } catch (e) {
-      // 容量异常时丢弃本条，不阻塞动画
-    }
+    const value = dirty[key];
     delete dirty[key];
+    if (blocked.has(key)) continue;
+    try {
+      (wx as any).setStorageSync(key, value);
+    } catch (err) {
+      // 单 key 上限 1MB、总量上限 10MB，超出时 setStorageSync 抛错；
+      // 标记跳过后续重试（内存态仍在，本会话可继续用），并显式告警而不是静默丢弃。
+      blocked.add(key);
+      if (!warnedStorage) {
+        warnedStorage = true;
+        console.warn('[storage] 写入失败（可能超出 1MB / 10MB 配额），已跳过该 key：' + key);
+      }
+    }
   }
 }
 
@@ -96,21 +113,78 @@ export function saveGachaState(state: GachaState): void {
   write(KEY_GACHA, state);
 }
 
+/** 进度分桶键：按词首字母（id 形如 cet4:abruptly，取冒号后首字母） */
+function progressBucketKey(id: string): string {
+  const text = String(id || '');
+  const at = text.indexOf(':');
+  const tail = at >= 0 ? text.slice(at + 1) : text;
+  const head = tail.charAt(0).toLowerCase();
+  return KEY_PROGRESS_PREFIX + (/[a-z]/.test(head) ? head : '_');
+}
+
+/**
+ * 旧版单 key 迁移到分桶。只做一次；失败时保留旧 key，下次启动重试。
+ * 已有分桶数据优先（视为更新），旧 key 的数据只补齐缺口。
+ */
+function migrateProgress(): void {
+  if (read(KEY_PROGRESS_VERSION, 0) === 2) return;
+  let legacy: any = null;
+  try {
+    legacy = (wx as any).getStorageSync(KEY_PROGRESS);
+  } catch (e) {
+    legacy = null;
+  }
+  const groups: Record<string, Record<string, WordProgress>> = {};
+  if (legacy && typeof legacy === 'object') {
+    for (const id of Object.keys(legacy)) {
+      const key = progressBucketKey(id);
+      if (!groups[key]) groups[key] = {};
+      groups[key][id] = legacy[id];
+    }
+  }
+  try {
+    for (const key of Object.keys(groups)) {
+      const existing = read(key, null) || {};
+      // 旧数据只补齐，不覆盖已有分桶里的同 id 记录
+      const merged: Record<string, WordProgress> = { ...groups[key], ...existing };
+      (wx as any).setStorageSync(key, merged);
+      memory[key] = merged;
+      delete dirty[key];
+    }
+    if (legacy && typeof legacy === 'object') (wx as any).removeStorageSync(KEY_PROGRESS);
+    delete memory[KEY_PROGRESS];
+    delete dirty[KEY_PROGRESS];
+    (wx as any).setStorageSync(KEY_PROGRESS_VERSION, 2);
+    memory[KEY_PROGRESS_VERSION] = 2;
+  } catch (e) {
+    // 迁移写到一半失败：旧 key 仍在，下次启动会重试
+  }
+}
+
 export function getProgressMap(): Record<string, WordProgress> {
-  const map = read(KEY_PROGRESS, {});
-  for (const id of Object.keys(map)) map[id] = normalizeProgress(map[id]);
+  migrateProgress();
+  const map: Record<string, WordProgress> = {};
+  for (const bucket of PROGRESS_BUCKETS) {
+    const part = read(KEY_PROGRESS_PREFIX + bucket, null);
+    if (!part) continue;
+    for (const id of Object.keys(part)) map[id] = normalizeProgress(part[id]);
+  }
   return map;
 }
 
 export function getProgress(id: string): WordProgress | null {
-  const map = getProgressMap();
-  return map[id] || null;
+  migrateProgress();
+  const part = read(progressBucketKey(id), null);
+  const raw = part ? part[id] : null;
+  return raw ? normalizeProgress(raw) : null;
 }
 
 export function saveProgress(progress: WordProgress): void {
-  const map = getProgressMap();
-  map[progress.id] = progress;
-  write(KEY_PROGRESS, map);
+  migrateProgress();
+  const key = progressBucketKey(progress.id);
+  const part = read(key, null) || {};
+  part[progress.id] = progress;
+  write(key, part);
 }
 
 export function getMastery(id: string): number {
@@ -238,11 +312,23 @@ export function clearWrong(): void {
 }
 
 export function clearAll(): void {
-  const keys = Object.keys(memory).concat([KEY_META, KEY_GACHA, KEY_PROGRESS, KEY_DRAW_INDEX, KEY_STATS, KEY_DAILY, KEY_WRONG]);
+  const keys = Object.keys(memory).concat([
+    KEY_META,
+    KEY_GACHA,
+    KEY_PROGRESS,
+    KEY_PROGRESS_VERSION,
+    ...PROGRESS_BUCKETS.map((b) => KEY_PROGRESS_PREFIX + b),
+    KEY_DRAW_INDEX,
+    KEY_STATS,
+    KEY_DAILY,
+    KEY_WRONG,
+  ]);
   for (const key of keys) {
     delete memory[key];
     delete dirty[key];
   }
+  blocked.clear();
+  warnedStorage = false;
   try {
     (wx as any).clearStorageSync();
   } catch (e) {

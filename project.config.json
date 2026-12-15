@@ -4,16 +4,24 @@
   "miniprogramRoot": "miniprogram/",
   "projectname": "chaiciji-miniprogram",
   "description": "拆词记 · 微信小程序（离线 / Canvas 2D）",
+  "libVersion": "3.18.2",
   "setting": {
     "useCompilerPlugins": ["typescript"],
     "es6": true,
     "enhance": true,
-    "minified": false,
+    "minified": true,
     "postcss": true,
-    "urlCheck": false,
+    "urlCheck": true,
     "checkInvalidKey": true,
     "ignoreDevUnusedFiles": false,
     "ignoreUploadUnusedFiles": true
+  },
+  "watchOptions": {
+    "ignore": [
+      "node_modules/**",
+      "docs/visual-prototype/**",
+      "data-source/**"
+    ]
   },
   "condition": {}
 }

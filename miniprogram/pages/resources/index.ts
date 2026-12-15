@@ -22,7 +22,7 @@ import { formatReport } from '../../services/diagnostics';
 import { getGachaState } from '../../services/storage';
 import { FpsMeter } from '../../engine/fps';
 import type { FpsStats } from '../../engine/fps';
-import { queryCanvas, toast } from '../../utils/page';
+import { queryCanvas, readRuntimeEnv, toast } from '../../utils/page';
 
 function errorText(err: any): string {
   const text = err && err.message ? String(err.message) : String(err || '未知错误');
@@ -47,6 +47,8 @@ Page({
   fpsMeter: null as FpsMeter | null,
   fpsStats: null as FpsStats | null,
   ticker: 0 as any,
+  fpsRaf: 0 as any,
+  fpsHandle: null as any,
   visible: false,
 
   onLoad(this: any) {
@@ -164,12 +166,7 @@ Page({
   },
 
   refreshDiagnostics(this: any) {
-    let info: any = {};
-    try {
-      info = wx.getSystemInfoSync();
-    } catch (err) {
-      info = {};
-    }
+    const info = readRuntimeEnv();
     let storage: any = {};
     try {
       storage = wx.getStorageInfoSync();
@@ -184,7 +181,7 @@ Page({
     const coverage = audioCoverage();
     this.setData({
       deviceRows: [
-        { label: '基础库', value: info.SDKVersion || '未知' },
+        { label: '基础库', value: info.sdkVersion || '未知' },
         { label: '系统', value: info.system || '未知' },
         { label: '机型', value: info.model || '未知' },
         { label: '平台', value: info.platform || '未知' },
@@ -203,12 +200,7 @@ Page({
   },
 
   buildReportText(this: any): string {
-    let info: any = {};
-    try {
-      info = wx.getSystemInfoSync();
-    } catch (err) {
-      info = {};
-    }
+    const info = readRuntimeEnv();
     let storage: any = {};
     try {
       storage = wx.getStorageInfoSync();
@@ -221,14 +213,14 @@ Page({
     const report = formatReport({
       time: new Date().toISOString(),
       device: {
-        sdkVersion: info.SDKVersion || '',
-        system: info.system || '',
-        model: info.model || '',
-        platform: info.platform || '',
-        benchmarkLevel: Number(info.benchmarkLevel) || 0,
-        windowWidth: Number(info.windowWidth) || 0,
-        windowHeight: Number(info.windowHeight) || 0,
-        pixelRatio: Number(info.pixelRatio) || 1,
+        sdkVersion: info.sdkVersion,
+        system: info.system,
+        model: info.model,
+        platform: info.platform,
+        benchmarkLevel: info.benchmarkLevel,
+        windowWidth: info.windowWidth,
+        windowHeight: info.windowHeight,
+        pixelRatio: info.pixelRatio || 1,
         appVersion: '0.1.0',
       },
       storage: {
@@ -262,7 +254,16 @@ Page({
     wx.setClipboardData({
       data: report,
       success: () => toast('诊断报告已复制'),
-      fail: () => toast('复制失败，请重试'),
+      fail: (err: any) => {
+        // 隐私未声明（errno 112）时剪贴板会被平台拦截，提示要能指向真实原因
+        const code = String((err && (err.errno || err.errCode)) || '');
+        const msg = String((err && err.errMsg) || '');
+        if (code === '112' || /privacy|not declared/i.test(msg)) {
+          toast('复制被拦截：后台需声明剪贴板隐私用途');
+          return;
+        }
+        toast('复制失败，请长按报告文本手动选择');
+      },
     });
   },
 
@@ -281,26 +282,30 @@ Page({
     }
     const meter = new FpsMeter(3000);
     this.fpsMeter = meter;
+    this.fpsHandle = handle;
     const ctx = handle.ctx;
     const width = Math.max(1, handle.width);
     const height = Math.max(1, handle.height);
+    // 保存 RAF 句柄，停止/卸载时取消，避免回调在页面不可见后继续执行并 setData
     const raf = (cb: () => void) => {
       try {
         if (handle.canvas && typeof handle.canvas.requestAnimationFrame === 'function') {
-          handle.canvas.requestAnimationFrame(cb);
+          this.fpsRaf = handle.canvas.requestAnimationFrame(cb);
           return;
         }
       } catch (err) {
         // 落到 setTimeout
       }
-      setTimeout(cb, 16);
+      this.fpsRaf = setTimeout(cb, 16);
     };
     meter.start(Date.now());
     this.setData({ fpsRunning: true, fpsText: '测量中…（约 3 秒）' });
     const step = () => {
+      this.fpsRaf = 0;
       if (!this.visible || this.fpsMeter !== meter) {
         meter.stop();
         this.fpsMeter = null;
+        this.fpsHandle = null;
         this.setData({ fpsRunning: false, fpsText: '已停止（页面不可见）' });
         return;
       }
@@ -319,6 +324,7 @@ Page({
         const stats = meter.finish(now);
         this.fpsStats = stats;
         this.fpsMeter = null;
+        this.fpsHandle = null;
         this.setData({
           fpsRunning: false,
           fpsText: `${stats.fps} fps · 平均 ${stats.avgFrameMs}ms · 最差 ${stats.worstFrameMs}ms`,
@@ -331,7 +337,25 @@ Page({
     raf(step);
   },
 
+  /** 取消已排队的下一帧（canvas.cancelAnimationFrame / clearTimeout 双通道） */
+  cancelFpsFrame(this: any) {
+    const id = this.fpsRaf;
+    if (!id) return;
+    this.fpsRaf = 0;
+    const handle = this.fpsHandle;
+    try {
+      if (handle && handle.canvas && typeof handle.canvas.cancelAnimationFrame === 'function') {
+        handle.canvas.cancelAnimationFrame(id);
+        return;
+      }
+    } catch (err) {
+      // 落到 clearTimeout
+    }
+    clearTimeout(id);
+  },
+
   stopFps(this: any) {
+    this.cancelFpsFrame();
     if (this.fpsMeter) {
       this.fpsMeter.stop();
       this.fpsMeter = null;

@@ -9,6 +9,43 @@ import type { WordCard } from '../../../models/word';
 
 const NEED = 8;
 
+/**
+ * RecorderManager 是全局唯一实例，且官方未提供 offStop / offError，
+ * 每个页面实例都注册一次回调会不断叠加（并向已卸载页面 setData），
+ * 因此只在模块级注册一次，再分发给当前页面。
+ */
+let recorderBound = false;
+let stopHandler: ((res: any) => void) | null = null;
+let errorHandler: ((err: any) => void) | null = null;
+
+function bindRecorder(recorder: any): void {
+  if (recorderBound) return;
+  recorderBound = true;
+  recorder.onStop((res: any) => {
+    if (stopHandler) stopHandler(res);
+  });
+  recorder.onError((err: any) => {
+    if (errorHandler) errorHandler(err);
+  });
+}
+
+/**
+ * 录音错误分流：官方隐私接口未声明时报 errno 112（api scope is not declared in the privacy
+ * agreement），授权被拒时报 103 / 104；这两类与「设备/参数错误」的处理方式完全不同，
+ * 不能都提示「请检查麦克风」。
+ */
+function recordErrorText(err: any): string {
+  const msg = String((err && (err.errMsg || err.message)) || '');
+  const code = String((err && (err.errno || err.errCode)) || '');
+  if (code === '112' || /privacy api banned|not declared in the privacy/i.test(msg)) {
+    return '录音不可用：后台未声明麦克风隐私用途';
+  }
+  if (code === '103' || code === '104' || /privacy|auth|permission|deny|denied/i.test(msg)) {
+    return '录音失败：需先同意隐私协议并授权麦克风';
+  }
+  return '录音失败，请检查麦克风';
+}
+
 Page({
   data: {
     card: null as WordCard | null,
@@ -34,18 +71,26 @@ Page({
 
   recorder: null as any,
   player: null as any,
+  alive: true,
 
   onLoad(this: any) {
     this.player = wx.createInnerAudioContext();
     this.player.onEnded(() => this.setData({ playing: false }));
+    // RecorderManager 是全局单例且官方未提供 offStop / offError，无法移除监听：
+    // 监听在模块级只注册一次，本页只登记自己的派发目标，卸载时摘除，避免对已销毁页面 setData。
     this.recorder = wx.getRecorderManager();
-    this.recorder.onStop((res: any) => {
+    bindRecorder(this.recorder);
+    this.onRecStop = (res: any) => {
+      if (!this.alive) return;
       this.setData({ recording: false, recPath: res.tempFilePath, judged: false });
-    });
-    this.recorder.onError(() => {
+    };
+    this.onRecError = (err: any) => {
+      if (!this.alive) return;
       this.setData({ recording: false });
-      wx.showToast({ title: '录音失败，请检查麦克风', icon: 'none' });
-    });
+      wx.showToast({ title: recordErrorText(err), icon: 'none' });
+    };
+    stopHandler = this.onRecStop;
+    errorHandler = this.onRecError;
     const queue = pickQueue('pro', NEED, Date.now(), getProgressMap(), indexPool());
     const today = dailyCount('pro');
     this.setData({ queue, today });
@@ -199,12 +244,18 @@ Page({
   },
 
   onUnload(this: any) {
+    this.alive = false;
+    // RecorderManager 无法 offStop/offError：先摘掉分发目标再 stop，避免回调打到已卸载页面
+    if (stopHandler === this.onRecStop) stopHandler = null;
+    if (errorHandler === this.onRecError) errorHandler = null;
     try {
       if (this.data.recording) this.recorder.stop();
       if (this.player) this.player.destroy();
     } catch (e) {
       // ignore
     }
+    this.player = null;
+    this.recorder = null;
     flushAll();
   },
 });

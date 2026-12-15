@@ -1,7 +1,10 @@
 .dots {
   display: flex;
-  gap: 8px;
   margin: 10px 0;
+}
+
+.dot + .dot {
+  margin-left: 8px;
 }
 
 .dot {

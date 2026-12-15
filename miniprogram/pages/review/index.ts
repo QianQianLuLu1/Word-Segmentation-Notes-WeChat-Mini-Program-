@@ -6,7 +6,10 @@ Page({
   },
 
   onShow(this: any) {
-    this.setData({ list: getWrong() });
+    // wx:key 必须唯一且稳定：at 是毫秒时间戳，同毫秒写入会撞 key。
+    // pushWrong 已保证 (kind, id) 不重复，这里用二者拼出的 key 代替 at。
+    const list = getWrong().map((w: any) => ({ ...w, key: `${w.kind}:${w.id}` }));
+    this.setData({ list });
   },
 
   onClear() {
