@@ -7,9 +7,10 @@ import {
   PACK_RATIO,
   SINGLE,
   budgetFor,
-  cameraAt,
-  cardStateAt,
+  cameraRigAt,
+  cardPoseAt,
   cueFor,
+  worldY,
   fiveFlipStart,
   fiveTotal,
   flipSeqOf,
@@ -78,41 +79,64 @@ ok('五阶段：时间码随 cue 推导且严格递增', () => {
   assert.equal(stages[4].t0, cue.freeze);
 });
 
-ok('卡位状态：出包前为 null，落定后与定格位一致，且是 t 的纯函数', () => {
+ok('卡位状态（3D 世界坐标）：出包前为 null，定格时主角回中轴并放大', () => {
   const cue = cueFor('five', false);
-  assert.equal(cardStateAt(0, 5, 0, cue), null);
-  const a = cardStateAt(2, 5, cue.hero.b, cue);
-  const b = cardStateAt(2, 5, cue.hero.b, cue);
-  assert.deepEqual(a, b);
-  assert.ok(Math.abs(a.x - 540) < 1, '主角应回到中轴');
+  assert.equal(cardPoseAt(0, 5, 0, cue), null);
+  // cardPoseAt 复用同一个对象，测试里必须立刻拷贝
+  const a = { ...cardPoseAt(2, 5, cue.hero.b, cue) };
+  const b = cardPoseAt(2, 5, cue.hero.b, cue);
+  assert.deepEqual({ ...b }, a, '必须是 t 的纯函数');
+  assert.ok(Math.abs(a.x) < 2, `主角应回到中轴 x=${a.x}`);
+  assert.ok(Math.abs(a.y - worldY(LAYOUT.heroY)) < 12, `主角 y=${a.y}`);
   assert.ok(a.scale > 1.9 && a.scale < 2.0, `主角放大 ${a.scale}`);
-  const side = cardStateAt(0, 5, cue.hero.b, cue);
+  const side = { ...cardPoseAt(0, 5, cue.hero.b, cue) };
   assert.ok(side.alpha < 0.4, '两侧卡片应被压暗退后');
+  assert.ok(side.z < a.z, '两侧卡片应退到主角后面（z 更小）');
 });
 
-ok('镜头：T2 有推近与爆开震动，T3 完全关闭镜头', () => {
+ok('扇面是 3D 排布：五张卡 x 递增、z 由中间向两侧递减、yaw 反向内收', () => {
   const cue = cueFor('five', false);
-  const hi = cameraAt(cue.freeze + 200, cue, 'L0');
-  assert.ok(hi.zoom > 1.04 && hi.zoom < 1.06, `zoom ${hi.zoom}`);
-  const sh = cameraAt(cue.burst + 20, cue, 'L0');
+  const t = cue.fan.b - 10;
+  const poses = [0, 1, 2, 3, 4].map((i) => ({ ...cardPoseAt(i, 5, t, cue) }));
+  for (let i = 1; i < poses.length; i += 1) {
+    assert.ok(poses[i].x > poses[i - 1].x, 'x 应单调递增');
+  }
+  assert.ok(poses[2].z > poses[1].z && poses[2].z > poses[3].z, '中间那张最靠前');
+  assert.ok(poses[0].yaw > poses[4].yaw, '左侧卡 yaw 更大（向内收）');
+  assert.ok(poses[2].scale >= poses[0].scale, '中间那张不应更小');
+});
+
+ok('镜头：T2 有推近与爆开震动，T3 关掉镜头运动但仍是 3D', () => {
+  const cue = cueFor('five', false);
+  const hi = cameraRigAt(cue.freeze + 200, cue, 'L0');
+  assert.ok(hi.dist < 2300 && hi.dist > 2050, `落位推近 dist=${hi.dist}`);
+  assert.ok(Math.abs(hi.yaw) > 0.02, '应有环绕角');
+  assert.ok(hi.fovY > 34 * Math.PI / 180 && hi.fovY < 40 * Math.PI / 180, 'FOV 应在 35–40°');
+  const sh = cameraRigAt(cue.burst + 20, cue, 'L0');
   assert.ok(Math.abs(sh.shakeX) + Math.abs(sh.shakeY) > 2, '爆开瞬间应有震动');
-  const lo = cameraAt(cue.freeze + 200, cue, 'L2');
-  assert.equal(lo.zoom, 1);
+  const lo = cameraRigAt(cue.freeze + 200, cue, 'L2');
   assert.equal(lo.shakeX, 0);
   assert.equal(lo.shakeY, 0);
+  assert.equal(lo.yaw, 0);
+  const t3 = budgetFor('L2');
+  assert.equal(t3.camera, false);
+  assert.ok(t3.mesh >= 2, 'T3 仍要保留正面网格（3D 几何），不能退化成平面贴图');
 });
 
-ok('画质预算：T1 26 切片 / 220 纸屑，T3 退化为 0 切片 / 60 纸屑', () => {
+ok('画质预算：T1 网格 8 / 阴影 3 层 / 220 纸屑，T3 网格 2 / 关阴影 / 60 纸屑', () => {
   const t1 = budgetFor('L0');
-  assert.equal(t1.slices, 26);
+  assert.equal(t1.mesh, 8);
+  assert.equal(t1.shadow, 3);
   assert.equal(t1.confetti, 220);
   assert.equal(t1.ribbons, 10);
-  assert.equal(t1.dust, 34);
+  const t2 = budgetFor('L1');
+  assert.equal(t2.mesh, 4);
+  assert.ok(t2.confetti < t1.confetti);
   const t3 = budgetFor('L2');
-  assert.equal(t3.slices, 0);
+  assert.equal(t3.mesh, 2);
+  assert.equal(t3.shadow, 0);
   assert.equal(t3.confetti, 60);
-  assert.equal(t3.dust, 0);
-  assert.equal(t3.camera, false);
+  assert.equal(t3.cavity, false);
   assert.equal(tierName('L0'), 'T1');
   assert.equal(tierName('L1'), 'T2');
   assert.equal(tierName('L2'), 'T3');

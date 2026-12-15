@@ -8,6 +8,7 @@
 import assert from 'node:assert/strict';
 import { createSingleScene } from '../miniprogram/engine/scenes/single.ts';
 import { createFiveScene } from '../miniprogram/engine/scenes/five.ts';
+import { LAYOUT, worldY } from '../miniprogram/engine/ceremony.ts';
 
 let checks = 0;
 function ok(name, fn) {
@@ -15,6 +16,9 @@ function ok(name, fn) {
   checks += 1;
   console.log(`  ok ${checks} - ${name}`);
 }
+
+/** 统计关键绘制调用，用来证明「走了 3D 光栅路径」而不是退回平面贴图 */
+const stats = { transform: 0, clip: 0, drawImage: 0, fill: 0, stroke: 0 };
 
 function makeCtx() {
   const gradient = { addColorStop() {} };
@@ -35,14 +39,25 @@ function makeCtx() {
     lineTo() {},
     arc() {},
     arcTo() {},
-    fill() {},
-    stroke() {},
+    transform() {
+      stats.transform += 1;
+    },
+    fill() {
+      stats.fill += 1;
+    },
+    stroke() {
+      stats.stroke += 1;
+    },
     fillRect() {},
     strokeRect() {},
     clearRect() {},
-    clip() {},
+    clip() {
+      stats.clip += 1;
+    },
     fillText() {},
-    drawImage() {},
+    drawImage() {
+      stats.drawImage += 1;
+    },
   };
   return new Proxy(base, {
     get(target, prop) {
@@ -181,6 +196,35 @@ ok('五连快速模式：0.56 压缩后在 7s 内完成', () => {
   scene.autoSlice();
   run(scene, 460);
   assert.equal(events[events.length - 1].type, 'done');
+});
+
+ok('3D 光栅：三个档位都能渲染，且都走透视贴图（transform/clip/drawImage 非 0）', () => {
+  for (const tier of ['L0', 'L1', 'L2']) {
+    for (const k of Object.keys(stats)) stats[k] = 0;
+    const scene = createFiveScene({
+      ...baseOpts,
+      cards,
+      mode: 'five',
+      fast: false,
+      tier,
+      onEvent: () => {},
+    });
+    scene.autoSlice();
+    scene.update(2400); // 爆开 + 纸屑 + 卡牌出包
+    scene.draw(ctx, tier);
+    scene.update(4200); // 扇面 + 翻转
+    scene.draw(ctx, tier);
+    assert.ok(stats.transform > 0, tier + ' 应有纹理四边形的仿射变换');
+    assert.ok(stats.clip > 0, tier + ' 应有逐格裁剪');
+    assert.ok(stats.drawImage > 0, tier + ' 应有纹理绘制');
+    assert.ok(stats.fill > 0, tier + ' 应有面填充');
+  }
+});
+
+ok('3D 几何：卡包厚度 / 卡牌厚度 / 地面高度在合理区间', () => {
+  assert.ok(LAYOUT.packDepth > 20 && LAYOUT.packDepth < LAYOUT.packW, '卡包应有可见厚度');
+  assert.ok(LAYOUT.cardDepth >= 4, '卡牌应是有厚度的薄板');
+  assert.ok(LAYOUT.groundY < worldY(LAYOUT.packY) - LAYOUT.packH / 2, '地面应在卡包下方');
 });
 
 console.log(`engine.smoke PASS (${checks} checks)`);

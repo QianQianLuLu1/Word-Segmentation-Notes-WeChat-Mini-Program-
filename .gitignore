@@ -17,6 +17,9 @@ project.private.config.json
 .DS_Store
 Thumbs.db
 
+# 逐帧渲染中间产物（217MB，由 tools/render3d.mjs video 生成，只入库编码后的 mp4/gif）
+docs/visual-3d/frames-video/
+
 # 完整词库源与生成的分片不入库（体积大、含第三方释义版权）
 data/cet4.source.json
 data/cet6.source.json

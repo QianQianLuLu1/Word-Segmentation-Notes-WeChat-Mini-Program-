@@ -1,0 +1,15 @@
+{
+  "name": "chaiciji-visual-3d-tools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "拆词记 · 3D 拆卡演出的离屏渲染与性能基准工具（仅开发期使用，不进小程序包）",
+  "type": "module",
+  "scripts": {
+    "shots": "node render3d.mjs shots",
+    "bench": "node render3d.mjs bench",
+    "video": "node render3d.mjs video"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.80"
+  }
+}

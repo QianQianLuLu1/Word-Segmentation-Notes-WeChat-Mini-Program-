@@ -7,7 +7,7 @@
   "scripts": {
     "build:data": "node scripts/build-data.mjs",
     "typecheck": "tsc -p tsconfig.typecheck.json",
-    "test": "node tests/gacha.test.mjs && node tests/timeline.test.mjs && node tests/study.test.mjs && node tests/data.test.mjs && node tests/practice.test.mjs && node tests/dictation.test.mjs && node tests/audio.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/seed.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/resources.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/storage.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/engine.smoke.mjs",
+    "test": "node tests/gacha.test.mjs && node tests/timeline.test.mjs && node tests/study.test.mjs && node tests/data.test.mjs && node tests/practice.test.mjs && node tests/dictation.test.mjs && node tests/audio.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/seed.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/resources.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/storage.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/three3d.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/engine.smoke.mjs",
     "check:size": "node tools/check-size.mjs",
     "check:syntax": "node tools/check-syntax.mjs",
     "check:project": "node tools/check-project.mjs",

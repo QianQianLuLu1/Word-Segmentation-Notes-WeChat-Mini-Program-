@@ -1,13 +1,16 @@
 /**
- * 拆卡演出的几何、时间轴、镜头曲线与画质预算。
+ * 拆卡演出的几何、时间轴、相机曲线与画质预算。
  *
- * 设计稿坐标系固定为 1080×1920（与 docs/visual-prototype 完全一致），
- * 运行时按画布宽度等比缩放，因此原型里量到的比例可以直接搬过来：
- *   - 卡包 460×702 → 0.655（参考视频实测中位 0.654）
- *   - 卡牌 292×335 → 0.872（参考 0.875）
+ * 设计稿坐标系固定为 1080×1920；3D 世界坐标以设计稿中心为原点，
+ * y 向上（worldY = 960 - designY），z 朝向相机。
+ *   - 卡包 460×702×56 → 0.655 比例，厚度约 1/12.5 包高（参考视频实测中位 0.654）
+ *   - 卡牌 292×335×5 → 0.872 比例
  *
  * 本文件只含常量与纯函数，不 import canvas / wx，可被 Node 直接加载测试。
  */
+import type { CameraRig } from './three/camera';
+
+const DEG = Math.PI / 180;
 
 export type Tier = 'L0' | 'L1' | 'L2';
 export type SceneMode = 'single' | 'five';
@@ -18,32 +21,42 @@ export const TIER_LABEL: Record<Tier, string> = { L0: 'T1', L1: 'T2', L2: 'T3' }
 export const DESIGN = { w: 1080, h: 1920 };
 
 export const LAYOUT = {
-  /** 舞台中轴 */
+  /** 舞台中轴（设计坐标） */
   cx: 540,
-  /** 卡包中心 y */
+  /** 卡包中心 y（设计坐标） */
   packY: 1035,
   packW: 460,
   packH: 702,
+  /** 卡包厚度 / 卡牌厚度（世界像素） */
+  packDepth: 56,
+  cardDepth: 8,
   /** 卡牌设计尺寸 */
   cardW: 292,
   cardH: 335,
-  /** 扇形位中心 y */
+  /** 扇形位中心 y（设计坐标） */
   fanY: 1050,
-  /** 主角卡定格中心 y */
-  heroY: 1055,
-  /** 卡包精灵（含出血）与撕口 */
+  /** 主角卡定格中心 y（设计坐标） */
+  heroY: 1105,
+  /** 卡包精灵与撕口（沿用 2D 版的量测值） */
   spriteW: 520,
   spriteH: 794,
   tearY: 78,
-  /** 爆开点 */
+  /** 爆开点（设计坐标） */
   openY: 762,
-  /** 扇形水平间距 / 主角放大倍数 */
-  fanGap: 160,
+  /** 扇形水平间距（世界像素） */
+  fanGap: 112,
   heroScale: 1.95,
+  /** 地面世界高度（= 设计坐标 1460 处） */
+  groundY: -500,
 };
 
 export const PACK_RATIO = LAYOUT.packW / LAYOUT.packH;
 export const CARD_RATIO = LAYOUT.cardW / LAYOUT.cardH;
+
+/** 设计坐标 y → 世界 y */
+export function worldY(designY: number): number {
+  return DESIGN.h * 0.5 - designY;
+}
 
 export interface Span {
   a: number;
@@ -168,7 +181,6 @@ export function flipOrderOf(slot: number, count: number): number {
   return idx < 0 ? 0 : idx;
 }
 
-/** 单张卡的翻转起始时间（含错峰） */
 export function fiveFlipStart(slot: number, fast: boolean): number {
   const cue = cueFor('five', fast);
   return cue.flip0 + flipOrderOf(slot, FIVE.count) * cue.flipStagger;
@@ -181,29 +193,6 @@ export function flipStartAt(slot: number, count: number, cue: Cue): number {
 /** 绘制顺序：两侧先、主角最后 */
 export function paintOrderOf(count: number): number[] {
   return flipSeqOf(count);
-}
-
-export interface FanSlot {
-  x: number;
-  y: number;
-  rot: number;
-}
-
-export function fanSlot(i: number, count: number, tSec: number): FanSlot {
-  const half = (count - 1) / 2;
-  const dx = (i - half) * LAYOUT.fanGap;
-  const dy = Math.abs(i - half) * 18;
-  const rot = (i - half) * 0.088;
-  const float = Math.sin(tSec * 1.6 + i * 1.1) * 5;
-  return { x: LAYOUT.cx + dx, y: LAYOUT.fanY + dy + float, rot };
-}
-
-export interface CardPose {
-  x: number;
-  y: number;
-  rot: number;
-  scale: number;
-  alpha: number;
 }
 
 function lerp(a: number, b: number, p: number): number {
@@ -225,28 +214,50 @@ export function progressIn(span: Span, t: number): number {
   return p < 0 ? 0 : p > 1 ? 1 : p;
 }
 
-/**
- * 第 i 个视觉槽位在 t 时刻的位置。t 为毫秒。
- * 返回 null 表示这张卡还没从包里出来。
- */
-export function cardStateAt(i: number, count: number, t: number, cue: Cue): CardPose | null {
+/** 第 i 张卡在世界空间的位姿（t 为毫秒；返回 null 表示还没从包里出来） */
+export interface CardPose {
+  x: number;
+  y: number;
+  z: number;
+  roll: number;
+  yaw: number;
+  pitch: number;
+  scale: number;
+  alpha: number;
+}
+
+const poseScratch: CardPose = { x: 0, y: 0, z: 0, roll: 0, yaw: 0, pitch: 0, scale: 1, alpha: 1 };
+
+/** 复用同一个对象，避免每帧每卡各建一个（调用方用完即弃） */
+export function cardPoseAt(i: number, count: number, t: number, cue: Cue): CardPose | null {
   const half = (count - 1) / 2;
   const launch = cue.apex.a + i * 55;
   if (t < launch) return null;
 
   const tSec = t / 1000;
-  const fan = fanSlot(i, count, tSec);
+  // 出包口：卡包撕口线位置（世界坐标）
+  const mouthY = worldY(LAYOUT.packY) + LAYOUT.packH / 2 - LAYOUT.tearY;
+  const start = { x: (i - half) * 20, y: mouthY - 40, z: -40, scale: 0.3, roll: (i - half) * 0.05 };
   const apex = {
-    x: LAYOUT.cx + (i - half) * 178,
-    y: 505 - Math.abs(i - half) * 26,
-    rot: (i - half) * 0.24,
+    x: (i - half) * 176,
+    y: worldY(575) - Math.abs(i - half) * 26,
+    z: -Math.abs(i - half) * 30,
     scale: 0.84,
+    roll: (i - half) * 0.2,
   };
-  const start = { x: LAYOUT.cx + (i - half) * 24, y: 782, rot: (i - half) * 0.05, scale: 0.28 };
+  // 扇形：沿一段圆弧铺开，中间那张最近（z 最大），两侧向后收
+  const fan = {
+    x: (i - half) * LAYOUT.fanGap,
+    y: worldY(LAYOUT.fanY) + Math.abs(i - half) * 14 + Math.sin(tSec * 1.6 + i * 1.1) * 6,
+    z: -Math.abs(i - half) * 62,
+    scale: 1,
+    roll: (i - half) * 0.085,
+  };
 
   let x: number;
   let y: number;
-  let rot: number;
+  let z: number;
+  let roll: number;
   let scale: number;
   let alpha = 1;
 
@@ -254,28 +265,32 @@ export function cardStateAt(i: number, count: number, t: number, cue: Cue): Card
     const p = easeOutCubic((t - launch) / (cue.apex.b - launch || 1));
     x = lerp(start.x, apex.x, p);
     y = lerp(start.y, apex.y, p);
-    rot = lerp(start.rot, apex.rot, p);
+    z = lerp(start.z, apex.z, p);
+    roll = lerp(start.roll, apex.roll, p);
     scale = lerp(start.scale, apex.scale, p);
   } else if (t < cue.fan.b) {
     const p = easeInOutCubic(progressIn(cue.fan, t));
     x = lerp(apex.x, fan.x, p);
     y = lerp(apex.y, fan.y, p);
-    rot = lerp(apex.rot, fan.rot, p);
-    scale = lerp(apex.scale, 1, p);
+    z = lerp(apex.z, fan.z, p);
+    roll = lerp(apex.roll, fan.roll, p);
+    scale = lerp(apex.scale, fan.scale, p);
   } else {
     x = fan.x;
     y = fan.y;
-    rot = fan.rot;
-    scale = 1;
+    z = fan.z;
+    roll = fan.roll;
+    scale = fan.scale;
   }
 
   if (t > cue.tighten.a) {
     const p = easeInOutCubic(progressIn(cue.tighten, t));
-    const tx = LAYOUT.cx + (i - half) * 146;
-    const ty = LAYOUT.fanY + Math.abs(i - half) * 10 + 20;
+    const tx = (i - half) * 140;
+    const ty = worldY(LAYOUT.fanY) + Math.abs(i - half) * 10 - 20;
     x = lerp(x, tx, p);
     y = lerp(y, ty, p);
-    rot = lerp(rot, (i - half) * 0.05, p);
+    z = lerp(z, -Math.abs(i - half) * 44, p);
+    roll = lerp(roll, (i - half) * 0.05, p);
   }
 
   const hero = heroSlotOf(count);
@@ -283,15 +298,17 @@ export function cardStateAt(i: number, count: number, t: number, cue: Cue): Card
     const p = easeInOutCubic(progressIn(cue.hero, t));
     if (i === hero) {
       scale = lerp(scale, LAYOUT.heroScale, p);
-      x = lerp(x, LAYOUT.cx, p);
-      y = lerp(y, LAYOUT.heroY, p);
-      rot = lerp(rot, 0, p);
+      x = lerp(x, 0, p);
+      y = lerp(y, worldY(LAYOUT.heroY), p);
+      roll = lerp(roll, 0, p);
+      z = lerp(z, 0, p);
     } else {
       const dir = i < hero ? -1 : 1;
       const rank = Math.abs(i - hero);
-      x = lerp(x, LAYOUT.cx + dir * (420 + rank * 60), p);
-      y = lerp(y, LAYOUT.fanY + 120 + rank * 40, p);
-      rot = lerp(rot, dir * 0.22, p);
+      x = lerp(x, dir * (352 + rank * 54), p);
+      y = lerp(y, worldY(LAYOUT.fanY + 120 + rank * 40), p);
+      z = lerp(z, -300 - rank * 60, p);
+      roll = lerp(roll, dir * 0.22, p);
       scale = lerp(scale, 0.86, p);
       alpha = lerp(1, 0.26, p);
     }
@@ -300,53 +317,109 @@ export function cardStateAt(i: number, count: number, t: number, cue: Cue): Card
   if (i === hero && t > cue.freeze) {
     const b = (t - cue.freeze) / 1000;
     scale *= 1 + 0.007 * Math.sin(b * 1.5);
-    y += Math.sin(b * 1.15) * 5;
+    y += Math.sin(b * 1.15) * 6;
   }
 
-  return { x, y, rot, scale, alpha };
+  poseScratch.x = x;
+  poseScratch.y = y;
+  poseScratch.z = z;
+  poseScratch.roll = roll;
+  // 扇面里两侧的卡向内转，形成「手握一把牌」的弧
+  poseScratch.yaw = -(i - half) * 0.165;
+  poseScratch.pitch = -0.04 - Math.abs(i - half) * 0.012;
+  poseScratch.scale = scale;
+  poseScratch.alpha = alpha;
+  return poseScratch;
 }
 
-export interface Camera {
-  zoom: number;
-  shakeX: number;
-  shakeY: number;
-  /** 背景层相对镜头运动的滞后系数，形成景深视差 */
-  lag: number;
-}
-
-export function cameraAt(t: number, cue: Cue, tier: Tier): Camera {
-  if (tier === 'L2') return { zoom: 1, shakeX: 0, shakeY: 0, lag: 1 };
-  const ramp = easeInOutCubic(progressIn({ a: cue.apex.b, b: cue.freeze }, t));
-  let zoom = 1 + 0.045 * ramp;
-  if (t > cue.freeze) zoom = 1.045 + 0.01 * progressIn({ a: cue.freeze, b: cue.freeze + 1150 }, t);
-
-  const burstAmp = t > cue.burst ? Math.exp(-(t - cue.burst) * 0.007) : 0;
-  const freezeAmp = tier === 'L1' ? 0 : t > cue.freeze ? Math.exp(-(t - cue.freeze) * 0.006) : 0;
-  const shakeX = Math.sin(t * 0.093) * 7 * burstAmp + Math.sin(t * 0.061) * 2.4 * freezeAmp;
-  const shakeY = Math.cos(t * 0.071) * 6 * burstAmp + Math.cos(t * 0.083) * 2.0 * freezeAmp;
-  return { zoom, shakeX, shakeY, lag: 0.62 };
+/**
+ * 翻转角：0 → 2π 的整圈 3D 自转（与 2D 基线「飞出来时正面朝上、翻转阶段转一整圈」一致）。
+ * 中途 90° / 270° 会真正侧掠成一条边，180° 翻到背面 —— 这是靠几何画出来的，不是 scaleX 压扁。
+ */
+export function flipYawAt(fraw: number): number {
+  return Math.PI * 2 * easeInOutCubic(fraw);
 }
 
 export interface FxBudget {
   confetti: number;
   sparks: number;
   ribbons: number;
-  dust: number;
   motes: number;
-  /** 0 表示不用竖切片，改用 scaleX 翻转 */
-  slices: number;
+  /** 正面纹理网格上限（8 / 4 / 2） */
+  mesh: number;
+  /** 卡包侧壁法线分组数 */
+  groups: number;
+  /** 地面阴影层数（0 = 关） */
+  shadow: number;
+  /** 卡包内腔与撕裂截面（T3 关） */
+  cavity: boolean;
   camera: boolean;
   bloom: number;
 }
 
 export function budgetFor(tier: Tier): FxBudget {
   if (tier === 'L0') {
-    return { confetti: 220, sparks: 46, ribbons: 10, dust: 34, motes: 26, slices: 26, camera: true, bloom: 1 };
+    return { confetti: 220, sparks: 46, ribbons: 10, motes: 26, mesh: 8, groups: 7, shadow: 3, cavity: true, camera: true, bloom: 1 };
   }
   if (tier === 'L1') {
-    return { confetti: 120, sparks: 24, ribbons: 6, dust: 16, motes: 12, slices: 0, camera: true, bloom: 0.7 };
+    return { confetti: 120, sparks: 24, ribbons: 6, motes: 12, mesh: 4, groups: 6, shadow: 2, cavity: true, camera: true, bloom: 0.7 };
   }
-  return { confetti: 60, sparks: 12, ribbons: 3, dust: 0, motes: 0, slices: 0, camera: false, bloom: 0.35 };
+  return { confetti: 60, sparks: 12, ribbons: 3, motes: 0, mesh: 2, groups: 4, shadow: 0, cavity: false, camera: false, bloom: 0.35 };
+}
+
+/**
+ * 相机机位：推近 + 轻微环绕 + 俯仰 + 落位震动。
+ * T3 不关 3D，只关「镜头运动」（保持固定机位，运动在目标物体上）。
+ */
+export function cameraRigAt(t: number, cue: Cue, tier: Tier): CameraRig {
+  const rig: CameraRig = {
+    dist: 2380,
+    yaw: 0,
+    pitch: 8 * DEG,
+    roll: 0,
+    fovY: 38 * DEG,
+    targetX: 0,
+    targetY: worldY(1000),
+    targetZ: 0,
+    shakeX: 0,
+    shakeY: 0,
+  };
+  if (tier === 'L2') return rig;
+
+  const push = easeInOutCubic(progressIn({ a: cue.tear.a, b: cue.freeze }, t));
+  rig.dist = 2380 - 210 * push;
+  // 环绕：开场略偏右，落位时回正并轻微反向
+  rig.yaw = (-3.4 + 6.2 * push + Math.sin(t * 0.00042) * 0.6) * DEG;
+  rig.pitch = (8.4 + 2.6 * push) * DEG;
+
+  if (t > cue.burst) {
+    const amp = Math.exp(-(t - cue.burst) * 0.0065);
+    rig.shakeX = Math.sin(t * 0.093) * 26 * amp;
+    rig.shakeY = Math.cos(t * 0.071) * 22 * amp;
+    rig.roll = Math.sin(t * 0.081) * 0.012 * amp;
+  }
+  if (tier === 'L0' && t > cue.freeze) {
+    const amp = Math.exp(-(t - cue.freeze) * 0.0055);
+    rig.shakeX += Math.sin(t * 0.061) * 9 * amp;
+    rig.shakeY += Math.cos(t * 0.083) * 8 * amp;
+  }
+  return rig;
+}
+
+/** 卡包倾角：出场时略微侧身，撕开时回正，爆开后翻倒 */
+export function packTiltAt(t: number, cue: Cue): { yaw: number; pitch: number; dx: number; dy: number; dz: number } {
+  const inP = progressIn(cue.packIn, t);
+  const yaw = (-5.5 + 4.5 * inP) * DEG + Math.sin(t * 0.0007) * 1.2 * DEG;
+  const pitch = (-1.6 + 1.0 * inP) * DEG;
+  let dy = (1 - easeOutCubic(inP)) * -180;
+  let dz = 0;
+  let dx = 0;
+  if (t > cue.burst) {
+    const p = easeInOutCubic(progressIn({ a: cue.burst, b: cue.burst + 900 }, t));
+    dy -= p * 120;
+    dz -= p * 260;
+  }
+  return { yaw, pitch, dx, dy, dz };
 }
 
 export interface StageDef {

@@ -1,54 +1,86 @@
 /**
- * 拆卡演出渲染器：把 docs/visual-prototype 的五阶段演出落到小程序 Canvas 2D。
+ * 拆卡演出渲染器（真 3D）：软件光栅的透视相机 + 有厚度的卡包 / 卡牌 + 逐面光照 + 地面投影。
  *
- * 设计要点：
- * 1) 所有几何都在 1080×1920 设计坐标系里算，再按画布宽度整体缩放；
- * 2) 卡包 / 卡面 / 卡背 / 光晕全部是启动时烘好的离屏精灵（art.ts），每帧只做 drawImage；
- * 3) 时间轴与镜头是 t 的纯函数（ceremony.ts），因此拖动、跳过、逐帧都可复现；
- * 4) T1/T2/T3 三级降级只改「画多少」：竖切片数、粒子条数、镜头/尘埃是否启用。
+ * 结构：
+ *   - 相机：camera.ts（FOV 38°，推近 + 环绕 + 俯仰 + 震动）
+ *   - 几何：geometry.ts（轮廓 / 倒角 / 撕口拆分）、pack.ts（卡包实体）、card.ts（卡牌薄板）
+ *   - 光照：light.ts（主光 + 补光 + 轮廓光，Lambert + Blinn-Phong，预烘色板）
+ *   - 纹理：texture.ts（透视误差自适应的纹理四边形，Canvas 2D 仿射近似）
+ *   - 粒子：particles3d.ts（3D 速度 + 深度排序 + 尺寸随距离衰减）
+ *   - 阴影：shadow.ts（沿主光投到地面的几何投影 + 接触 AO）
+ *   - 排序：drawlist.ts（远到近，零分配）
+ *
+ * 时间轴、事件、命令与 2D 版完全一致：本文件只替换「怎么画」。
  */
 import { Timeline } from '../timeline';
 import { clamp01, inv, outBack, outExpo } from '../easing';
 import { buildArt } from '../art';
-import { TEAR_JAG } from '../packMaterial';
 import type { Art, FaceSpec } from '../art';
 import { RARITY_PALETTE } from '../art';
 import {
   DESIGN,
   LAYOUT,
   budgetFor,
-  cameraAt,
-  cardStateAt,
+  cameraRigAt,
+  cardPoseAt,
   cueFor,
   easeInOutCubic,
   flipStartAt,
+  flipYawAt,
   heroSlotOf,
   paintOrderOf,
+  packTiltAt,
   progressIn,
   stagesFor,
+  worldY,
 } from '../ceremony';
 import type { Cue, FxBudget, SceneMode, Tier } from '../ceremony';
-import { createFx, drawConfetti, drawDust, drawMotes, drawRibbons, drawSparks } from '../particles';
-import type { FxSets } from '../particles';
-import {
-  FONT_STACK,
-  drawCardBackFallback,
-  drawCardFaceFallback,
-  drawPackFallback,
-  drawSprite,
-  hexToRgba,
-  roundRect,
-  spacedText,
-  star4,
-} from '../draw';
-import { flipState } from '../flip';
+import { clamp } from '../easing';
+import { createView, defaultRig, updateView, project, depthOf, sizeAt } from '../three/camera';
+import type { CameraView } from '../three/camera';
+import { createLights } from '../three/light';
+import type { LightRig, Palette } from '../three/light';
+import { buildPalette } from '../three/light';
+import { createPackRender, drawPack3D } from '../three/pack';
+import type { PackRender } from '../three/pack';
+import { createCardRender, drawCardSlab } from '../three/card';
+import type { CardRender } from '../three/card';
+import { createFx3D, emitFx3D } from '../three/particles3d';
+import type { Fx3D } from '../three/particles3d';
+import { DrawList } from '../three/drawlist';
+import { projectShadowQuad, fillShadowQuad, addShadowBounds, drawContactAO } from '../three/shadow';
+import type { BBox } from '../three/shadow';
+import { fitFor, screenToDesignX, screenToDesignY } from '../three/screen';
+import type { Fit } from '../three/screen';
+import { mat4, mat4FromEuler, mat4Multiply, mat4Point } from '../three/math3d';
+import type { Mat4 } from '../three/math3d';
+import { FONT_STACK, drawSprite, hexToRgba, roundRect, spacedText, star4 } from '../draw';
 import { mulberry32 } from '../rng';
 import { CutGesture } from '../gesture';
 import type { Scene, SceneOptions, StageEventType } from '../events';
-import type { WordCard } from '../../models/word';
-import type { Rarity } from '../../models/word';
+import type { WordCard, Rarity } from '../../models/word';
 
 const RANK: Record<Rarity, number> = { N: 0, R: 1, SR: 2, SSR: 3 };
+
+/** 稀有度光效强度：N 只留一点微光，SSR 是全场最强 */
+const HALO: Record<Rarity, { scale: number; alpha: number; rings: number; color: string }> = {
+  N: { scale: 0.9, alpha: 0.1, rings: 0, color: '#c9ccb4' },
+  R: { scale: 1.0, alpha: 0.2, rings: 1, color: '#6fb4ff' },
+  SR: { scale: 1.06, alpha: 0.24, rings: 2, color: '#b985ff' },
+  SSR: { scale: 1.12, alpha: 0.3, rings: 3, color: '#ffb03a' },
+};
+
+interface CardSlot {
+  m: Mat4;
+  x: number;
+  y: number;
+  z: number;
+  alpha: number;
+  face: any;
+  scale: number;
+  depth: number;
+  cr: CardRender;
+}
 
 export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene {
   const { ctx, width: W, height: H, onEvent } = opts;
@@ -57,7 +89,6 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
   const cards: WordCard[] = (opts.cards || []).slice(0, mode === 'five' ? 5 : 1);
   const count = Math.max(1, cards.length);
   const hero = heroSlotOf(count);
-  // 主角 = 稀有度最高的那张；放进视觉中心槽位
   let heroIndex = 0;
   for (let i = 1; i < cards.length; i += 1) {
     if (RANK[cards[i].rarity] > RANK[cards[heroIndex].rarity]) heroIndex = i;
@@ -86,17 +117,59 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
   const heroPal = RARITY_PALETTE[heroRarity];
   const packLabel = count === 1 ? (cards[0] ? cards[0].level : 'CET') : 'CET4 / CET6';
 
-  const fx: FxSets = createFx();
+  /* ---------------- 3D 运行时 ---------------- */
+  const view: CameraView = createView();
+  const rig = defaultRig();
+  const lights: LightRig = createLights();
+  const list = new DrawList(1500);
+  const fx: Fx3D = createFx3D();
+  const fit: Fit = fitFor(W, H);
+  const texPal: Palette = buildPalette(40, 52, 132);
+  const edgePal: Palette = buildPalette(232, 236, 250);
+  const cardEdgePal: Palette = buildPalette(245, 247, 255);
+
+  let packR: PackRender | null = null;
+  let geomTier: Tier | null = null;
+  const slots: CardSlot[] = [];
+  for (let i = 0; i < count; i += 1) {
+    slots.push({
+      m: mat4(),
+      x: 0,
+      y: 0,
+      z: 0,
+      alpha: 1,
+      face: null,
+      scale: 1,
+      depth: 0,
+      cr: createCardRender(LAYOUT.cardW, LAYOUT.cardH, LAYOUT.cardDepth),
+    });
+  }
+
   const order = paintOrderOf(count);
   const stages = stagesFor(cue, count);
   const gesture = new CutGesture();
   gesture.setPackRect(LAYOUT.packW, LAYOUT.packH, LAYOUT.packY - LAYOUT.packH / 2);
-  // 撕口锯齿由 packMaterial 统一导出：烘焙的撕裂截面与运行时裁剪必须同源
-  const jag: number[] = TEAR_JAG;
 
   let art: Art | null = null;
   let artTried = false;
   let baseGrad: any = null;
+  let gradH = 0;
+  let bgFull: any = null;
+  let bgTried = false;
+
+  function ensureBgFull(): void {
+    if (bgTried) return;
+    bgTried = true;
+    if (!opts.createCanvas || !art || !art.bg) return;
+    const c = opts.createCanvas(DESIGN.w, DESIGN.h);
+    if (!c) return;
+    c.width = DESIGN.w;
+    c.height = DESIGN.h;
+    const g = c.getContext('2d');
+    if (!g) return;
+    g.drawImage(art.bg, 0, 0, DESIGN.w, DESIGN.h);
+    bgFull = c;
+  }
 
   let timeline = build();
   let committed = false;
@@ -108,6 +181,10 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
   let allRevealedSent = false;
   let tier: Tier = 'L1';
 
+  // 粒子在爆开时的世界原点
+  const burstY = worldY(LAYOUT.openY);
+  const mouthY = worldY(LAYOUT.packY) + LAYOUT.packH / 2 - LAYOUT.tearY;
+
   function emit(type: StageEventType, extra?: any): void {
     onEvent({ type, ...(extra || {}) });
   }
@@ -118,11 +195,16 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     art = buildArt(opts.createCanvas, specs, heroIndex, packLabel, tier);
   }
 
-  /** 屏幕 CSS 坐标 → 1080×1920 设计坐标 */
-  function toDesign(x: number, y: number): { x: number; y: number } {
-    const s = W / DESIGN.w;
-    const oy = (H - DESIGN.h * s) / 2;
-    return { x: x / s, y: (y - oy) / s };
+  function ensureGeom(): void {
+    if (!packR || geomTier !== tier) {
+      geomTier = tier;
+      const segs = tier === 'L0' ? 44 : tier === 'L1' ? 32 : 20;
+      const bevel = tier === 'L2' ? 5 : 9;
+      packR = createPackRender(segs, bevel, LAYOUT.packDepth, texPal);
+      for (let i = 0; i < slots.length; i += 1) {
+        slots[i].face = art ? art.faces[slotToCard[i]] : null;
+      }
+    }
   }
 
   function build(): Timeline {
@@ -155,8 +237,7 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
         name: 'flip-' + s,
         start: st,
         dur: cue.flipDur,
-        onEnter: () =>
-          emit('phase', { name: 'reveal', durationMs: Math.round(cue.flipDur), index: slotToCard[s] }),
+        onEnter: () => emit('phase', { name: 'reveal', durationMs: Math.round(cue.flipDur), index: slotToCard[s] }),
       });
     }
     tl.add({
@@ -213,20 +294,162 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     }
   }
 
-  /* ---------------- 绘制工具 ---------------- */
+  /* ---------------- 光照 / 光效工具 ---------------- */
 
-  function glow(color: string, cx: number, cy: number, r: number, alpha: number): void {
-    if (alpha <= 0.005 || r <= 0) return;
-    const g = ctx.createRadialGradient(cx, cy, r * 0.05, cx, cy, r);
-    g.addColorStop(0, hexToRgba(color, alpha));
-    g.addColorStop(0.45, hexToRgba(color, alpha * 0.3));
-    g.addColorStop(1, hexToRgba(color, 0));
+  function glowBillboard(t: number, budget: FxBudget, rar: Rarity, depthBase: number): void {
+    const ir = HALO[rar];
+    const pulse = 0.82 + 0.18 * Math.sin(t / 420);
+    const depth = depthBase + 60;
+    list.push(depth, (c: any) => {
+      const sprite = rar === 'SSR' ? art && art.glowGold : rar === 'R' ? art && art.glowBlue : art && art.glowWhite;
+      if (!sprite) return;
+      const world = LAYOUT.cardW * LAYOUT.heroScale * ir.scale * 1.25;
+      const s = sizeAt(view, world, depth) * pulse;
+      if (s < 4) return;
+      const p = { x: 0, y: 0, z: 0 };
+      if (!project(view, 0, worldY(LAYOUT.heroY), 0, p)) return;
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      c.globalAlpha = ir.alpha * budget.bloom * pulse;
+      c.drawImage(sprite, p.x - s / 2, p.y - s / 2, s, s);
+      c.restore();
+    });
+  }
+
+  /** 稀有度光环：卡牌平面上的 3D 圆环，随卡牌一起朝向相机 */
+  function glowRings(t: number, budget: FxBudget, rar: Rarity, depthBase: number): void {
+    const ir = HALO[rar];
+    if (ir.rings <= 0 || budget.bloom <= 0.2) return;
+    const n = ir.rings;
+    for (let k = 0; k < n; k += 1) {
+      const ph = (((t - cue.freeze) / 2400 + k / n) % 1 + 1) % 1;
+      const r = (LAYOUT.cardW * 0.62 + ph * LAYOUT.cardW * 1.35) * LAYOUT.heroScale * 0.5;
+      const alpha = (1 - ph) * 0.55 * budget.bloom;
+      if (alpha <= 0.02) continue;
+      const cy = worldY(LAYOUT.heroY);
+      list.push(depthBase + 40, (c: any) => {
+        c.save();
+        c.globalCompositeOperation = 'lighter';
+        c.strokeStyle = hexToRgba(ir.color, alpha);
+        c.lineWidth = 2.4 * (1 - ph) + 1.2;
+        c.beginPath();
+        const seg = 44;
+        let started = false;
+        for (let i = 0; i <= seg; i += 1) {
+          const a = (i / seg) * Math.PI * 2;
+          const p = { x: 0, y: 0, z: 0 };
+          if (!project(view, Math.cos(a) * r, cy + Math.sin(a) * r, 0, p)) {
+            started = false;
+            continue;
+          }
+          if (!started) {
+            c.moveTo(p.x, p.y);
+            started = true;
+          } else {
+            c.lineTo(p.x, p.y);
+          }
+        }
+        c.stroke();
+        c.restore();
+      });
+    }
+  }
+
+  /* ---------------- 卡包 ---------------- */
+
+  function drawPack(t: number, budget: FxBudget): void {
+    if (!packState.visible || !packR) return;
+    const alpha = packState.alpha;
+    const tearP = packState.tearP;
+    const peelP = packState.peelP;
+
+    list.push(packState.depth, (c: any) => {
+      drawPack3D(c, view, lights, packR as PackRender, {
+        tex: art ? art.pack : null,
+        tearP,
+        peelP,
+        alpha,
+        maxN: budget.mesh,
+        groups: budget.groups,
+        cavity: budget.cavity,
+        tiltY: packState.tiltY,
+        tiltX: packState.tiltX,
+        dx: packState.dx,
+        dy: packState.dy,
+        dz: packState.dz,
+      });
+    });
+
+    // 撕口碎屑：沿锯齿线的 3D 点，参与深度排序
+    if (tearP > 0 && t < cue.burst + 420 && budget.confetti > 0) {
+      const n2 = tier === 'L0' ? 16 : tier === 'L1' ? 10 : 5;
+      for (let i = 0; i < n2; i += 1) {
+        const ph = i * 2.399;
+        const tau = Math.max(0, (t - (cue.tear.a + (i / n2) * 360)) / 1000);
+        if (tau <= 0) continue;
+        const a = clamp01(1 - tau / 0.55) * 0.9;
+        if (a <= 0.02) continue;
+        const wx = packState.dx + (0.5 - tearP) * LAYOUT.packW + Math.sin(ph) * 26 + Math.cos(ph * 1.7) * 40 * tau;
+        const wy = packState.dy + LAYOUT.packH / 2 - LAYOUT.tearY + Math.sin(tau * 7 + ph) * 8 + tau * 120;
+        const wz = packState.dz + Math.cos(ph) * 30 + 24;
+        const col = i % 3 === 0 ? '#ffe6a8' : i % 3 === 1 ? '#b9d4ff' : '#ffb7d6';
+        const dep = depthOf(view, wx, wy, wz);
+        list.push(dep, (c: any) => {
+          const p = { x: 0, y: 0, z: 0 };
+          if (!project(view, wx, wy, wz, p)) return;
+          const r = sizeAt(view, 7 + (i % 4), p.z);
+          c.save();
+          c.globalCompositeOperation = 'lighter';
+          c.globalAlpha = a;
+          c.fillStyle = col;
+          star4(c, p.x, p.y, r, 0.2, ph + tau * 3);
+          c.fill();
+          c.restore();
+        });
+      }
+    }
+  }
+
+  /* ---------------- 卡牌 ---------------- */
+
+  function drawCards(t: number, budget: FxBudget): void {
+    for (let k = 0; k < order.length; k += 1) {
+      const s = order[k];
+      const slot = slots[s];
+      if (slot.alpha <= 0.004 || slot.depth < view.near) continue;
+      const face = slot.face;
+      list.push(slot.depth, (c: any) => {
+        drawCardSlab(c, view, lights, slot.cr, slot.m, {
+          faceTex: face,
+          backTex: art ? art.back : null,
+          edgePal: cardEdgePal,
+          maxN: budget.mesh,
+          alpha: slot.alpha,
+        });
+      });
+    }
+
+    // 主角定格光效
+    if (t > cue.freeze) {
+      const h = slots[hero];
+      if (h) glowBillboard(t, budget, heroRarity, h.depth);
+      if (h) glowRings(t, budget, heroRarity, h.depth);
+    }
+  }
+
+  /* ---------------- 特效 ---------------- */
+
+  function drawBurstFlash(t: number): void {
+    if (t < cue.burst - 20 || t > cue.burst + 400) return;
+    const fl = Math.max(0, 1 - inv(cue.burst, cue.burst + 300, t));
+    if (fl <= 0) return;
     ctx.save();
+    ctx.globalAlpha = fl * 0.55;
     ctx.globalCompositeOperation = 'lighter';
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fill();
+    if (art && art.glowWhite) ctx.drawImage(art.glowWhite, 540 - 420, 420, 840, 840);
+    ctx.globalAlpha = fl * 0.22;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, DESIGN.w, DESIGN.h);
     ctx.restore();
   }
 
@@ -248,394 +471,7 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     ctx.restore();
   }
 
-  /* ---------------- 卡包 ---------------- */
-
-  function drawPack(t: number): void {
-    const fade0 = cue.burst + 780;
-    const fade1 = cue.burst + 1480;
-    const hide = cue.burst + 1630;
-    if (t > hide) return;
-    const inP = outBack(inv(cue.packIn.a, cue.packIn.b, t));
-    let alpha = 1;
-    let y = LAYOUT.packY + (1 - inP) * 180;
-    let sc = 0.94 + 0.06 * inP;
-    if (t > fade0) {
-      const p = inv(fade0, fade1, t);
-      alpha = 1 - p;
-      y = LAYOUT.packY + p * 90;
-      sc = 1 - p * 0.12;
-    }
-    if (t < 40) alpha = t / 40;
-    if (alpha <= 0.01) return;
-
-    const pw = LAYOUT.packW;
-    const ph = LAYOUT.packH;
-    const x = LAYOUT.cx;
-    const top = y - ph / 2;
-
-    ctx.save();
-    ctx.globalAlpha = 0.5 * alpha;
-    drawSprite(ctx, art ? art.shadow : null, x - 300, y + ph * 0.46, 600, 200);
-    ctx.restore();
-
-    let tearP = 0;
-    let peelP = 0;
-    if (t >= cue.tear.a) tearP = easeInOutCubic(progressIn(cue.tear, t));
-    if (t >= cue.peel.a) peelP = 1 - Math.pow(1 - progressIn(cue.peel, t), 3);
-
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.translate(x, y);
-    ctx.scale(sc, sc);
-    ctx.rotate(-0.012);
-
-    const left = -pw / 2;
-    const topL = -ph / 2;
-    const tearY = LAYOUT.tearY;
-
-    if (art && art.pack) {
-      // 主体：只画锯齿线以下。锯齿数组与烘焙撕裂截面共用 TEAR_JAG，两者不会错位。
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(left, topL + tearY);
-      for (let i = 0; i <= 64; i += 1) ctx.lineTo(left + (i / 64) * pw, topL + tearY + jag[i]);
-      ctx.lineTo(left + pw, topL + ph);
-      ctx.lineTo(left, topL + ph);
-      ctx.closePath();
-      ctx.clip();
-      ctx.drawImage(art.pack, left, topL, pw, ph);
-
-      // 覆膜扫光：预烘的一条亮带按时间平移，仍在包体裁剪内，逐帧只多一次 drawImage
-      if (art.packSheen && tier !== 'L2') {
-        const sweep = ((t - 260) % 2400) / 1350;
-        if (sweep > 0 && sweep < 1) {
-          const bw = pw * 1.15;
-          const bx = left - bw * 0.6 + sweep * (pw + bw * 1.2);
-          ctx.save();
-          ctx.translate(bx, topL);
-          ctx.rotate(0.42);
-          ctx.globalCompositeOperation = 'lighter';
-          ctx.globalAlpha = alpha * 0.55;
-          ctx.drawImage(art.packSheen, 0, 0, bw, ph * 1.2);
-          ctx.restore();
-        }
-      }
-      ctx.restore();
-
-      const cutX = left + pw * (1 - tearP);
-      // 封口条：撕下来之后它是「包口后面」的那片，所以先画，后面白口压住它的锯齿
-      if (tearP > 0.02 && peelP < 1 && art.seal) {
-        const fp = Math.max(peelP, tearP * 0.45);
-        const fw = pw * tearP;
-        // 撕开的封口条要「立刻翘起来」：抬升用 easeOut 起步快，
-        // 否则撕口已经开完、条子还贴在包口上，读起来像盖子而不是撕下来的条。
-        const lift = 64 * outExpo(Math.min(1, fp * 2));
-        ctx.save();
-        // 撕裂线以下属于包体正面，条子不能盖上去，否则锯齿会从白口里钻出来
-        ctx.beginPath();
-        ctx.rect(left - pw, topL - 260, pw * 3, 260 + tearY - 10);
-        ctx.clip();
-        ctx.globalAlpha = alpha * (1 - fp * 0.55);
-        ctx.translate(cutX, topL + tearY);
-        ctx.rotate(-lift * 0.0155);
-        ctx.translate(0, -lift);
-        // 取精灵右侧对应的那一段，纹理密度才不会随撕开进度被拉伸
-        const sh = art.seal.height;
-        const sw = art.seal.width * tearP;
-        ctx.drawImage(art.seal, art.seal.width - sw, 0, sw, sh, 0, -78, fw, 88);
-        ctx.restore();
-      }
-      // 撕开的截面：口腔暗部 + 白口，都只出现在已经撕开的那一段
-      if (tearP > 0.004) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(cutX, topL + tearY - 2, pw * tearP, 60);
-        ctx.clip();
-        if (art.tearShade) {
-          ctx.globalAlpha = alpha * Math.min(1, tearP * 2.2);
-          ctx.drawImage(art.tearShade, cutX, topL + tearY + 5, pw * tearP, 26);
-          ctx.globalAlpha = alpha;
-        }
-        if (art.lip) ctx.drawImage(art.lip, left, topL + tearY - 11, pw, 24);
-        ctx.restore();
-      }
-
-    } else {
-      drawPackFallback(ctx, { x: left, y: topL, w: pw, h: ph }, packLabel, tearP);
-    }
-
-    ctx.restore();
-
-    // 撕口碎屑
-    if (tearP > 0 && t < cue.burst + 380) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < 16; i += 1) {
-        const ph = i * 2.399;
-        const sp = 40 + ((i * 37) % 90);
-        const tau = Math.max(0, (t - (cue.tear.a + (i / 16) * 360)) / 1000);
-        const px = x + pw / 2 - tearP * pw + Math.sin(ph) * 20;
-        const py = y - ph / 2 + tearY + Math.sin(tau * 7 + ph) * 6 - tau * sp * 2.2;
-        const a = clamp01(1 - tau / 0.55) * 0.9;
-        if (a <= 0.01) continue;
-        ctx.globalAlpha = a;
-        ctx.fillStyle = i % 3 === 0 ? '#ffe6a8' : i % 3 === 1 ? '#b9d4ff' : '#ffb7d6';
-        star4(ctx, px, py, 3 + (i % 4), 0.2, ph + tau * 3);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-  }
-
-  /* ---------------- 卡牌 ---------------- */
-
-  function drawCard3D(slot: number, face: any, st: { x: number; y: number; rot: number; scale: number }, angle: number, alpha: number, slices: number): void {
-    const w = LAYOUT.cardW;
-    const h = LAYOUT.cardH;
-    const cos = Math.cos(angle);
-    const sin = Math.sin(angle);
-    const D = 1450;
-    const src = cos >= 0 ? face : art ? art.back : null;
-    if (!src) return;
-    const sw = src.width / slices;
-    const base = ctx.globalAlpha;
-
-    ctx.save();
-    ctx.globalAlpha = base * alpha;
-    ctx.translate(st.x, st.y);
-    ctx.rotate(st.rot);
-    ctx.scale(st.scale, st.scale);
-
-    const stripW = w / slices;
-    for (let k = 0; k < slices; k += 1) {
-      const u = (k + 0.5) / slices - 0.5;
-      const xl = u * w;
-      const Z = xl * sin;
-      const persp = D / (D + Z);
-      const X = xl * cos * persp;
-      const dw = stripW * Math.abs(cos) * persp + 0.7;
-      const dh = h * persp;
-      ctx.drawImage(src, k * sw, 0, sw, src.height, X - dw / 2, -dh / 2, dw, dh);
-    }
-
-    const shade = Math.abs(sin) * 0.34;
-    if (shade > 0.01) {
-      ctx.globalAlpha = base * alpha * shade;
-      ctx.fillStyle = '#0a0a1a';
-      const cw = w * Math.abs(cos);
-      ctx.fillRect(-cw / 2, -h / 2, cw, h);
-    }
-    if (Math.abs(cos) < 0.16) {
-      ctx.globalAlpha = base * alpha * (1 - Math.abs(cos) / 0.16) * 0.9;
-      ctx.strokeStyle = '#dfe6ff';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, -h / 2 + 2);
-      ctx.lineTo(0, h / 2 - 2);
-      ctx.stroke();
-    }
-    ctx.restore();
-    void slot;
-  }
-
-  function drawCardFlat(slot: number, t: number, fraw: number, budget: FxBudget): void {
-    const pose = cardStateAt(slot, count, t, cue);
-    if (!pose) return;
-    const ci = slotToCard[slot];
-    const face = art ? art.faces[ci] : null;
-    const spec = specs[ci];
-    const pal = RARITY_PALETTE[spec.rarity] || RARITY_PALETTE.N;
-
-    const base: { x: number; y: number; rot: number; scale: number } = {
-      x: pose.x,
-      y: pose.y - Math.sin(Math.PI * fraw) * 24,
-      rot: pose.rot,
-      scale: pose.scale * (1 + 0.03 * Math.sin(Math.PI * fraw)),
-    };
-
-    if (budget.slices > 0 && art && face) {
-      drawCard3D(slot, face, base, Math.PI * 2 * easeInOutCubic(fraw), pose.alpha, budget.slices);
-    } else {
-      const fs = flipState(fraw);
-      const sx = tier === 'L2' ? 1 : fs.scaleX;
-      const alpha = pose.alpha * (tier === 'L2' ? 0.35 + 0.65 * Math.abs(Math.cos(fraw * Math.PI)) : fs.shade);
-      if (alpha > 0.01) {
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.translate(base.x, base.y);
-        ctx.rotate(base.rot);
-        ctx.scale(base.scale * sx, base.scale);
-        const r = { x: -LAYOUT.cardW / 2, y: -LAYOUT.cardH / 2, w: LAYOUT.cardW, h: LAYOUT.cardH };
-        const backSide = fraw <= 0.001 || fs.side === 'back';
-        if (backSide) {
-          if (art && art.back) ctx.drawImage(art.back, r.x, r.y, r.w, r.h);
-          else drawCardBackFallback(ctx, r);
-        } else if (face) {
-          ctx.drawImage(face, r.x, r.y, r.w, r.h);
-        } else {
-          drawCardFaceFallback(ctx, r, spec, pal.accent, pal.head[1]);
-        }
-        ctx.restore();
-      }
-    }
-
-    // 稀有度光晕：卡后柔光，避免洗白卡面
-    if (fraw >= 1) {
-      const pulse = 0.7 + 0.3 * Math.sin(t / 380 + slot);
-      glow(pal.a, pose.x, pose.y, LAYOUT.cardW * 1.05 * pose.scale, pal.stars >= 3 ? 0.3 : 0.16 * budget.bloom * pulse);
-    }
-
-    // 扫光：翻面完成后 420ms
-    const st2 = flipStartAt(slot, count, cue) + cue.flipDur;
-    const sp = inv(st2, st2 + 420, t);
-    if (sp > 0 && sp < 1) {
-      ctx.save();
-      ctx.translate(pose.x, pose.y);
-      ctx.rotate(pose.rot);
-      ctx.scale(pose.scale, pose.scale);
-      ctx.beginPath();
-      roundRect(ctx, { x: -LAYOUT.cardW / 2, y: -LAYOUT.cardH / 2, w: LAYOUT.cardW, h: LAYOUT.cardH }, 20);
-      ctx.clip();
-      ctx.globalCompositeOperation = 'lighter';
-      const x = -LAYOUT.cardW * 1.1 + sp * LAYOUT.cardW * 2.3;
-      const g = ctx.createLinearGradient(x, 0, x + 120, LAYOUT.cardH);
-      g.addColorStop(0, 'rgba(255,255,255,0)');
-      g.addColorStop(0.5, 'rgba(255,255,255,.42)');
-      g.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(-LAYOUT.cardW, -LAYOUT.cardH, LAYOUT.cardW * 2, LAYOUT.cardH * 2);
-      ctx.restore();
-    }
-  }
-
-  /* ---------------- 特效 ---------------- */
-
-  function drawBurstFlash(t: number): void {
-    if (t < cue.burst - 20 || t > cue.burst + 400) return;
-    const fl = Math.max(0, 1 - inv(cue.burst, cue.burst + 300, t));
-    if (fl <= 0) return;
-    ctx.save();
-    ctx.globalAlpha = fl * 0.9;
-    ctx.globalCompositeOperation = 'lighter';
-    if (art && art.glowWhite) ctx.drawImage(art.glowWhite, 540 - 420, LAYOUT.openY - 420, 840, 840);
-    ctx.globalAlpha = fl * 0.35;
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, DESIGN.w, DESIGN.h);
-    ctx.restore();
-  }
-
-  function drawBurstFront(t: number, budget: FxBudget): void {
-    if (t < cue.burst - 20) return;
-    const fade = 1 - inv(cue.burst + 2180, cue.burst + 2880, t);
-    if (fade > 0.01) {
-      ctx.save();
-      ctx.globalAlpha = fade;
-      drawRibbons(ctx, fx, t, cue.burst, LAYOUT.cx, LAYOUT.openY, budget.ribbons);
-      ctx.restore();
-    }
-    drawSparks(ctx, fx, t, cue.burst + 20, LAYOUT.cx, LAYOUT.openY, budget.sparks);
-    drawConfetti(ctx, fx, t, cue.burst + 20, LAYOUT.cx, LAYOUT.openY, budget.confetti, 1150);
-  }
-
-  function drawHalo(t: number, budget: FxBudget): void {
-    if (t < cue.freeze) return;
-    const p = inv(cue.freeze, cue.freeze + 900, t);
-    if (p <= 0) return;
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = 0.45 * p * budget.bloom;
-    if (art && art.glowGold) ctx.drawImage(art.glowGold, LAYOUT.cx - 640, LAYOUT.heroY - 640, 1280, 1280);
-    ctx.restore();
-
-    for (let k = 0; k < 3; k += 1) {
-      const ph = (((t - cue.freeze) / 2200 + k / 3) % 1 + 1) % 1;
-      const r = 320 + ph * 430;
-      const al = (1 - ph) * 0.5 * p;
-      if (al <= 0.01) continue;
-      ctx.save();
-      ctx.strokeStyle = hexToRgba(heroPal.a, al);
-      ctx.lineWidth = 1.4 + (1 - ph) * 2.2;
-      ctx.beginPath();
-      ctx.arc(LAYOUT.cx, LAYOUT.heroY, r, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.strokeStyle = hexToRgba('#fff3c4', al * 0.7);
-      ctx.lineWidth = 0.9;
-      ctx.beginPath();
-      ctx.arc(LAYOUT.cx, LAYOUT.heroY, r - 2, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
-  }
-
-  function heroBannerText(): { text: string; a: string; b: string } {
-    if (heroRarity === 'SSR') return { text: '传说 · 卡池里最稀有', a: '#ffb03a', b: '#ff5e8a' };
-    if (heroRarity === 'SR') return { text: '史诗 · 本次最佳', a: '#b985ff', b: '#7b3cff' };
-    if (heroRarity === 'R') return { text: '稀有 · 本次最佳', a: '#6fb4ff', b: '#2f6bff' };
-    return { text: '常见 · 下次更欧', a: '#c9ccb4', b: '#8f947c' };
-  }
-
-  function drawBanner(t: number): void {
-    if (t < cue.freeze) return;
-    const p = outBack(inv(cue.freeze + 80, cue.freeze + 500, t));
-    if (p <= 0) return;
-    const info = heroBannerText();
-    const bw = 556;
-    const bh = 62;
-    const y = 606 - (1 - p) * 60;
-    const x = DESIGN.w / 2 - bw / 2;
-    ctx.save();
-    ctx.globalAlpha = Math.min(1, p);
-    const g = ctx.createLinearGradient(x, y, x + bw, y + bh);
-    g.addColorStop(0, info.a);
-    g.addColorStop(0.55, info.b);
-    g.addColorStop(1, info.b);
-    ctx.fillStyle = g;
-    roundRect(ctx, { x, y, w: bw, h: bh }, 31);
-    ctx.fill();
-
-    ctx.strokeStyle = 'rgba(255,255,255,.55)';
-    ctx.lineWidth = 1.2;
-    roundRect(ctx, { x: x + 1, y: y + 1, w: bw - 2, h: bh - 2 }, 30);
-    ctx.stroke();
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = `700 27px ${FONT_STACK}`;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    star4(ctx, x + 44, y + bh / 2, 13, 0.24, 0);
-    ctx.fill();
-    ctx.fillText(info.text, x + 70, y + bh / 2 + 1);
-    ctx.restore();
-  }
-
-  function drawFreezeFlourish(t: number, budget: FxBudget): void {
-    if (t < cue.freeze) return;
-    const a = inv(cue.freeze, cue.freeze + 500, t);
-    drawMotes(ctx, fx, t / 1000, a * 0.85 * budget.bloom, budget.motes);
-    drawDust(ctx, fx, t / 1000, a * 0.5 * budget.bloom, budget.dust);
-
-    // 主角卡镜面高光
-    const sp = inv(cue.freeze + 50, cue.freeze + 900, t);
-    if (sp > 0 && sp < 1) {
-      const cw = LAYOUT.cardW * LAYOUT.heroScale;
-      const ch = LAYOUT.cardH * LAYOUT.heroScale;
-      ctx.save();
-      ctx.beginPath();
-      roundRect(ctx, { x: LAYOUT.cx - cw / 2, y: LAYOUT.heroY - ch / 2, w: cw, h: ch }, 34);
-      ctx.clip();
-      ctx.globalCompositeOperation = 'lighter';
-      const x = LAYOUT.cx - cw * 0.9 + sp * cw * 2.0;
-      const g = ctx.createLinearGradient(x, LAYOUT.heroY - ch / 2, x + 160, LAYOUT.heroY + ch / 2);
-      g.addColorStop(0, 'rgba(255,255,255,0)');
-      g.addColorStop(0.5, 'rgba(255,247,220,.5)');
-      g.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(LAYOUT.cx - cw, LAYOUT.heroY - ch, cw * 2, ch * 2);
-      ctx.restore();
-    }
-  }
-
-  /* ---------------- 文案 ---------------- */
+  /* ---------------- 文案（2D 覆盖层，位置与 2D 版一致） ---------------- */
 
   function titleFor(idx: number): { parts: Array<[string, string]>; sub: string } {
     const label = heroPal.label;
@@ -746,36 +582,106 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     ctx.restore();
   }
 
+  function heroBannerText(): { text: string; a: string; b: string } {
+    if (heroRarity === 'SSR') return { text: '传说 · 卡池里最稀有', a: '#ffb03a', b: '#ff5e8a' };
+    if (heroRarity === 'SR') return { text: '史诗 · 本次最佳', a: '#b985ff', b: '#7b3cff' };
+    if (heroRarity === 'R') return { text: '稀有 · 本次最佳', a: '#6fb4ff', b: '#2f6bff' };
+    return { text: '常见 · 下次更欧', a: '#c9ccb4', b: '#8f947c' };
+  }
+
+  function drawBanner(t: number): void {
+    if (t < cue.freeze) return;
+    const p = outBack(inv(cue.freeze + 80, cue.freeze + 500, t));
+    if (p <= 0) return;
+    const info = heroBannerText();
+    const bw = 556;
+    const bh = 62;
+    const y = 606 - (1 - p) * 60;
+    const x = DESIGN.w / 2 - bw / 2;
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, p);
+    const g = ctx.createLinearGradient(x, y, x + bw, y + bh);
+    g.addColorStop(0, info.a);
+    g.addColorStop(0.55, info.b);
+    g.addColorStop(1, info.b);
+    ctx.fillStyle = g;
+    roundRect(ctx, { x, y, w: bw, h: bh }, 31);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(255,255,255,.55)';
+    ctx.lineWidth = 1.2;
+    roundRect(ctx, { x: x + 1, y: y + 1, w: bw - 2, h: bh - 2 }, 30);
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `700 27px ${FONT_STACK}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    star4(ctx, x + 44, y + bh / 2, 13, 0.24, 0);
+    ctx.fill();
+    ctx.fillText(info.text, x + 70, y + bh / 2 + 1);
+    ctx.restore();
+  }
+
+  /** 片尾底图（渐变 + 网点 + 星尘）烘一次，避免每帧画 2600 个圆点 */
+  let endBg: any = null;
+  let endBgTried = false;
+  function ensureEndBg(): void {
+    if (endBgTried) return;
+    endBgTried = true;
+    if (!opts.createCanvas) return;
+    const c = opts.createCanvas(360, 640);
+    if (!c) return;
+    c.width = 360;
+    c.height = 640;
+    const g = c.getContext('2d');
+    if (!g) return;
+    g.scale(1 / 3, 1 / 3);
+    const rg = g.createRadialGradient(DESIGN.w * 0.5, DESIGN.h * 0.36, 60, DESIGN.w * 0.5, DESIGN.h * 0.45, 1200);
+    rg.addColorStop(0, '#3049ff');
+    rg.addColorStop(0.42, '#223ee9');
+    rg.addColorStop(1, '#141d86');
+    g.fillStyle = rg;
+    g.fillRect(0, 0, DESIGN.w, DESIGN.h);
+
+    g.fillStyle = 'rgba(255,255,255,.10)';
+    g.beginPath();
+    for (let y = 14; y < DESIGN.h; y += 26) {
+      for (let x = 14; x < DESIGN.w; x += 26) {
+        g.moveTo(x + 1.2, y);
+        g.arc(x, y, 1.2, 0, Math.PI * 2);
+      }
+    }
+    g.fill();
+    const rnd = mulberry32(313);
+    for (let i = 0; i < 90; i += 1) {
+      g.fillStyle = 'rgba(255,255,255,' + (0.04 + rnd() * 0.12) + ')';
+      g.beginPath();
+      g.arc(rnd() * DESIGN.w, rnd() * DESIGN.h, 0.6 + rnd() * 1.6, 0, Math.PI * 2);
+      g.fill();
+    }
+    endBg = c;
+  }
+
   function drawEnd(t: number): void {
     if (t < cue.end.a) return;
     const p = inv(cue.end.a, cue.end.a + 220, t);
     if (p <= 0) return;
-    const g = ctx.createRadialGradient(DESIGN.w * 0.5, DESIGN.h * 0.36, 60, DESIGN.w * 0.5, DESIGN.h * 0.45, 1200);
-    g.addColorStop(0, '#3049ff');
-    g.addColorStop(0.42, '#223ee9');
-    g.addColorStop(1, '#141d86');
+    ensureEndBg();
     ctx.save();
     ctx.globalAlpha = p;
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, DESIGN.w, DESIGN.h);
-
-    ctx.fillStyle = 'rgba(255,255,255,.10)';
-    for (let y = 14; y < DESIGN.h; y += 26) {
-      for (let x = 14; x < DESIGN.w; x += 26) {
-        ctx.beginPath();
-        ctx.arc(x, y, 1.2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    const rnd = mulberry32(313);
-    for (let i = 0; i < 90; i += 1) {
-      ctx.fillStyle = 'rgba(255,255,255,' + (0.04 + rnd() * 0.12) + ')';
-      ctx.beginPath();
-      ctx.arc(rnd() * DESIGN.w, rnd() * DESIGN.h, 0.6 + rnd() * 1.6, 0, Math.PI * 2);
-      ctx.fill();
+    if (endBg) {
+      ctx.drawImage(endBg, 0, 0, DESIGN.w, DESIGN.h);
+    } else {
+      const g = ctx.createRadialGradient(DESIGN.w * 0.5, DESIGN.h * 0.36, 60, DESIGN.w * 0.5, DESIGN.h * 0.45, 1200);
+      g.addColorStop(0, '#3049ff');
+      g.addColorStop(0.42, '#223ee9');
+      g.addColorStop(1, '#141d86');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, DESIGN.w, DESIGN.h);
     }
 
-    const pf = Math.sin((t - cue.end.a) / 1000 * 1.2) * 8;
+    const pf = Math.sin(((t - cue.end.a) / 1000) * 1.2) * 8;
     const pw = 250;
     const phh = (pw * LAYOUT.spriteH) / LAYOUT.spriteW;
     if (art && art.shadow) ctx.drawImage(art.shadow, DESIGN.w / 2 - pw * 0.8, 300 + phh + pf, pw * 1.6, 90);
@@ -790,124 +696,273 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     ctx.fillText('拆一包，记住几个词', DESIGN.w / 2, 956);
     ctx.font = `400 22px ${FONT_STACK}`;
     ctx.fillStyle = 'rgba(255,255,255,.45)';
-    ctx.fillText('Canvas 2D · 离线 · 五阶段演出', DESIGN.w / 2, 1030);
+    ctx.fillText('Canvas 2D · 软件 3D · 五阶段演出', DESIGN.w / 2, 1030);
     ctx.restore();
   }
 
   /* ---------------- 主绘制 ---------------- */
 
-  function render(t: number, idle: boolean, budget: FxBudget): void {
-    const cam = cameraAt(t, cue, tier);
-    const zoom = budget.camera ? cam.zoom : 1;
+  const packState = {
+    visible: false,
+    alpha: 1,
+    tearP: 0,
+    peelP: 0,
+    dx: 0,
+    dy: 0,
+    dz: 0,
+    tiltY: 0,
+    tiltX: 0,
+    depth: 0,
+    m: mat4(),
+  };
 
-    // 画布底色（比设计稿更高或更宽时补边，避免黑边）
-    if (!baseGrad) {
+  function updatePackState(t: number): void {
+    packState.visible = false;
+    const hide = cue.burst + 1500;
+    if (t > hide) return;
+    const tilt = packTiltAt(t, cue);
+    const inP = outBack(inv(cue.packIn.a, cue.packIn.b, t));
+    let alpha = 1;
+    const dx = tilt.dx;
+    let dy = tilt.dy + (1 - inP) * -60;
+    const dz = tilt.dz;
+    if (t > cue.burst + 700) {
+      const p = inv(cue.burst + 700, hide, t);
+      alpha = 1 - p;
+      dy -= p * 60;
+    }
+    if (t < 40) alpha = t / 40;
+    if (alpha <= 0.01) return;
+
+    let tearP = 0;
+    let peelP = 0;
+    if (t >= cue.tear.a) tearP = easeInOutCubic(progressIn(cue.tear, t));
+    if (t >= cue.peel.a) peelP = 1 - Math.pow(1 - progressIn(cue.peel, t), 3);
+
+    packState.visible = true;
+    packState.alpha = alpha;
+    packState.tearP = tearP;
+    packState.peelP = peelP;
+    packState.dx = dx;
+    packState.dy = dy;
+    packState.dz = dz;
+    packState.tiltY = tilt.yaw;
+    packState.tiltX = tilt.pitch;
+    packState.depth = depthOf(view, dx, dy, dz);
+    mat4FromEuler(packState.m, dx, dy, dz, 0, tilt.yaw, tilt.pitch, 1, 1, 1);
+  }
+
+  function updateSlots(t: number): void {
+    for (let s = 0; s < count; s += 1) {
+      const slot = slots[s];
+      slot.alpha = 0;
+      const pose = cardPoseAt(s, count, t, cue);
+      if (!pose) continue;
+      const fs = flipStartAt(s, count, cue);
+      const fraw = inv(fs, fs + cue.flipDur, t);
+      const yaw = pose.yaw + flipYawAt(fraw);
+      const sc = pose.scale;
+      let yy = pose.y;
+      // 落位震动：主角定格瞬间叠加一次阻尼下沉
+      if (s === hero && t > cue.hero.b) {
+        const dt = (t - cue.hero.b) / 1000;
+        if (dt < 1.2) yy += Math.exp(-dt * 5.2) * Math.sin(dt * 26) * 7;
+      }
+      mat4FromEuler(slot.m, pose.x, yy, pose.z, pose.roll, yaw, pose.pitch, sc, sc, sc);
+      slot.x = pose.x;
+      slot.y = yy;
+      slot.z = pose.z;
+      slot.alpha = pose.alpha;
+      slot.scale = sc;
+      slot.depth = depthOf(view, pose.x, yy, pose.z);
+    }
+  }
+
+  let glowOn = false;
+
+  /** 阴影缓冲：1/3 分辨率画四边形，放大回屏时边缘自然变柔（比多层同心填充更省） */
+  const SHADOW_K = 4;
+  let shadowBuf: any = null;
+  let shadowCtx: any = null;
+  let shadowTried = false;
+  const shadowBB: BBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  function ensureShadowBuf(): boolean {
+    if (shadowTried) return !!shadowCtx;
+    shadowTried = true;
+    if (!opts.createCanvas) return false;
+    const bw = Math.max(64, Math.ceil(W / SHADOW_K));
+    const bh = Math.max(64, Math.ceil(H / SHADOW_K));
+    const c = opts.createCanvas(bw, bh);
+    if (!c) return false;
+    c.width = bw;
+    c.height = bh;
+    const g = c.getContext('2d');
+    if (!g) return false;
+    shadowBuf = c;
+    shadowCtx = g;
+    return true;
+  }
+
+  /** 地面投影统一先画，避免卡牌阴影压到卡包上 */
+  function shadowPass(budget: FxBudget): void {
+    if (budget.shadow <= 0) return;
+    // 拿不到离屏画布（极老基础库）就直接画在主画布上，只是少了放大柔边
+    const soft = ensureShadowBuf();
+    const g = soft ? shadowCtx : ctx;
+    if (soft) {
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, shadowBuf.width, shadowBuf.height);
+      g.scale(1 / SHADOW_K, 1 / SHADOW_K);
+    }
+    shadowBB.x0 = 1e9;
+    shadowBB.y0 = 1e9;
+    shadowBB.x1 = -1e9;
+    shadowBB.y1 = -1e9;
+    let any = false;
+    if (packState.visible) {
+      const layers = budget.shadow > 1 ? 2 : 1;
+      if (projectShadowQuad(view, lights, packState.m, LAYOUT.packW, LAYOUT.packH, LAYOUT.groundY)) {
+        fillShadowQuad(g, 0.2 * packState.alpha, layers);
+        addShadowBounds(shadowBB, layers, 8);
+        any = true;
+      }
+    }
+    for (let s = 0; s < count; s += 1) {
+      const slot = slots[s];
+      if (slot.alpha <= 0.02 || slot.depth < view.near) continue;
+      if (!projectShadowQuad(view, lights, slot.m, LAYOUT.cardW, LAYOUT.cardH, LAYOUT.groundY)) continue;
+      fillShadowQuad(g, 0.06 * slot.alpha, 1);
+      addShadowBounds(shadowBB, 1, 8);
+      any = true;
+    }
+    if (soft && any) {
+      // 只回贴阴影所在的横向条带，别做整屏合成
+      const bx0 = Math.max(0, Math.floor(shadowBB.x0));
+      const by0 = Math.max(0, Math.floor(shadowBB.y0));
+      const bx1 = Math.min(W, Math.ceil(shadowBB.x1));
+      const by1 = Math.min(H, Math.ceil(shadowBB.y1));
+      if (bx1 > bx0 && by1 > by0) {
+        ctx.drawImage(
+          shadowBuf,
+          bx0 / SHADOW_K,
+          by0 / SHADOW_K,
+          (bx1 - bx0) / SHADOW_K,
+          (by1 - by0) / SHADOW_K,
+          bx0,
+          by0,
+          bx1 - bx0,
+          by1 - by0,
+        );
+      }
+    }
+    if (glowOn) {
+      drawContactAO(ctx, view, art ? art.shadow : null, 0, LAYOUT.groundY + 2, 0, LAYOUT.cardW * LAYOUT.heroScale * 1.1, 0.18 * budget.bloom);
+    }
+  }
+
+  function render(t: number, idle: boolean, budget: FxBudget): void {
+    // 背景铺满整块画布（比设计稿更宽/更高时不留黑边）
+    if (!baseGrad || gradH !== H) {
+      gradH = H;
       baseGrad = ctx.createLinearGradient(0, 0, 0, H);
       baseGrad.addColorStop(0, '#cde8fb');
       baseGrad.addColorStop(0.55, '#f8f0ea');
       baseGrad.addColorStop(1, '#f9d0e0');
     }
-    ctx.fillStyle = baseGrad;
-    ctx.fillRect(0, 0, W, H);
 
-    const s = W / DESIGN.w;
-    const oy = (H - DESIGN.h * s) / 2;
-    ctx.save();
-    ctx.translate(0, oy);
-    ctx.scale(s, s);
+    const r = cameraRigAt(t, cue, tier);
+    rig.dist = r.dist;
+    rig.yaw = r.yaw;
+    rig.pitch = r.pitch;
+    rig.roll = r.roll;
+    rig.fovY = r.fovY;
+    rig.targetX = r.targetX;
+    rig.targetY = r.targetY;
+    rig.targetZ = r.targetZ;
+    rig.shakeX = r.shakeX;
+    rig.shakeY = r.shakeY;
+    updateView(view, rig, DESIGN.w, DESIGN.h);
 
-    // 背景层：比镜头慢一点，形成景深视差
-    const bgScale = 1 + (zoom - 1) * (1 - cam.lag);
+    // 背景：整屏底图 1:1 blit + 轻微视差（只平移不缩放，避免全屏重采样）
+    ensureBgFull();
+    // 背景按 cover 铺满（比设计稿更宽/更高时也铺到边，不留色带）
+    const cover = Math.max(W / DESIGN.w, H / DESIGN.h);
     ctx.save();
-    ctx.translate(LAYOUT.cx, DESIGN.h / 2);
-    ctx.scale(bgScale, bgScale);
-    ctx.translate(-LAYOUT.cx, -DESIGN.h / 2);
-    drawSprite(ctx, art ? art.bg : null, 0, 0, DESIGN.w, DESIGN.h);
-    if (!art || !art.bg) {
-      ctx.fillStyle = 'rgba(255,255,255,.2)';
-      ctx.fillRect(0, 0, DESIGN.w, DESIGN.h);
-    }
+    ctx.translate(W / 2, H / 2);
+    ctx.scale(cover, cover);
+    if (bgFull) ctx.drawImage(bgFull, -DESIGN.w / 2, -DESIGN.h / 2);
+    else drawSprite(ctx, art ? art.bg : null, -DESIGN.w / 2, -DESIGN.h / 2, DESIGN.w, DESIGN.h);
     ctx.restore();
 
-    const endMix = inv(cue.end.a, cue.end.a + 800, t);
+    // 片尾淡入过半后就不再画 3D 场景（被蓝底整屏覆盖，省一次全屏重绘）
+    const endMix = t > cue.end.a + 380 ? 1 : inv(cue.end.a, cue.end.a + 800, t);
+    ensureGeom();
+    updatePackState(t);
+    updateSlots(t);
+    glowOn = t > cue.freeze && endMix < 1;
 
     ctx.save();
-    if (budget.camera) {
-      ctx.translate(LAYOUT.cx, 1000);
-      ctx.scale(zoom, zoom);
-      ctx.translate(-LAYOUT.cx, -1000);
-      ctx.translate(cam.shakeX, cam.shakeY);
-    }
-
-    // 舞台光柱
-    const beam = ctx.createRadialGradient(540, 760, 40, 540, 760, 620);
-    beam.addColorStop(0, 'rgba(255,255,255,.30)');
-    beam.addColorStop(0.55, 'rgba(255,255,255,.10)');
-    beam.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = beam;
-    ctx.fillRect(0, 140, DESIGN.w, 1240);
+    ctx.translate(fit.ox, fit.oy);
+    ctx.scale(fit.scale, fit.scale);
 
     if (endMix < 1) {
-      ctx.save();
-      drawHalo(t, budget);
-      drawPack(t);
+      list.reset();
 
-      for (const slot of order) {
-        const pose = cardStateAt(slot, count, t, cue);
-        if (!pose) continue;
-        ctx.save();
-        ctx.globalAlpha = 0.5 * pose.alpha;
-        drawSprite(
-          ctx,
-          art ? art.shadow : null,
-          pose.x - (LAYOUT.cardW * 1.1 * pose.scale) / 2,
-          pose.y + LAYOUT.cardH * pose.scale * 0.46,
-          LAYOUT.cardW * 1.1 * pose.scale,
-          LAYOUT.cardH * 0.3 * pose.scale,
-        );
-        ctx.restore();
+      // 地面暖光：给「地面」一个落点
+      if (budget.shadow > 0) {
+        const p = { x: 0, y: 0, z: 0 };
+        if (project(view, 0, LAYOUT.groundY, -120, p)) {
+          const rad = sizeAt(view, budget.bloom > 0.5 ? 620 : 460, p.z);
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = 0.13;
+          if (art && art.glowGold) ctx.drawImage(art.glowGold, p.x - rad, p.y - rad * 0.42, rad * 2, rad * 0.84);
+          ctx.restore();
+        }
       }
+
+      shadowPass(budget);
+      drawPack(t, budget);
+
+      if (t >= cue.burst) {
+        const fade = 1 - inv(cue.burst + 2500, cue.burst + 3200, t);
+        fx.streak = clamp(fade, 0, 1);
+        emitFx3D(
+          fx,
+          list,
+          view,
+          lights,
+          t,
+          cue.burst + 20,
+          0,
+          burstY,
+          70,
+          budget.confetti,
+          budget.sparks,
+          budget.ribbons,
+          budget.motes,
+        );
+      }
+
+      drawCards(t, budget);
+      list.flush(ctx);
 
       drawBurstFlash(t);
-
-      for (const slot of order) {
-        if (slot === hero) continue;
-        const fs = flipStartAt(slot, count, cue);
-        drawCardFlat(slot, t, inv(fs, fs + cue.flipDur, t), budget);
-      }
-
-      // 主角压轴：先压暗背景卡片墙，再画主角
-      const heroMix = inv(cue.hero.a + 120, cue.hero.b, t);
-      if (heroMix > 0.001) {
-        ctx.save();
-        ctx.globalAlpha = heroMix;
-        const sg = ctx.createRadialGradient(LAYOUT.cx, LAYOUT.heroY, 120, LAYOUT.cx, LAYOUT.heroY, 940);
-        sg.addColorStop(0, 'rgba(58,48,92,0)');
-        sg.addColorStop(0.45, 'rgba(58,48,92,.10)');
-        sg.addColorStop(1, 'rgba(58,48,92,.34)');
-        ctx.fillStyle = sg;
-        ctx.fillRect(0, 0, DESIGN.w, DESIGN.h);
-        ctx.restore();
-      }
-
-      const hfs = flipStartAt(hero, count, cue);
-      drawCardFlat(hero, t, inv(hfs, hfs + cue.flipDur, t), budget);
-
-      drawBurstFront(t, budget);
-      drawFreezeFlourish(t, budget);
       drawBanner(t);
-      ctx.restore();
-
       drawHeadline(t);
       drawHint(t, idle);
       drawTrail();
     }
-
     ctx.restore();
 
-    if (endMix > 0) drawEnd(t);
-    drawSprite(ctx, art ? art.vignette : null, 0, 0, DESIGN.w, DESIGN.h);
-    ctx.restore();
+    if (endMix > 0) {
+      ctx.save();
+      ctx.translate(fit.ox, fit.oy);
+      ctx.scale(fit.scale, fit.scale);
+      drawEnd(t);
+      ctx.restore();
+    }
+
   }
 
   /* ---------------- 手势 ---------------- */
@@ -928,6 +983,8 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
       }
       tier = quality;
       ensureArt();
+      // 片尾底图在待机段就烘好，避免片尾第一帧出现一次性卡顿
+      if (!committed) ensureEndBg();
       const budget = budgetFor(tier);
       const idle = !committed;
       const t = idle ? 420 + ((hintT % 2600) / 2600) * 1160 : timeline.t;
@@ -935,15 +992,13 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     },
     touchStart(x: number, y: number) {
       if (!enabled || committed) return;
-      const p = toDesign(x, y);
-      gesture.touchStart(p.x, p.y);
+      gesture.touchStart(screenToDesignX(fit, x), screenToDesignY(fit, y));
       emit('interactionStart');
       emit('tick', { progress: 0 });
     },
     touchMove(x: number, y: number) {
       if (!enabled || committed) return;
-      const p = toDesign(x, y);
-      const done = gesture.touchMove(p.x, p.y);
+      const done = gesture.touchMove(screenToDesignX(fit, x), screenToDesignY(fit, y));
       emit('tick', { progress: gesture.progress });
       if (done) commit();
     },
@@ -976,10 +1031,10 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     skipToEnd() {
       if (!committed) commit();
       if (finished) return;
-      for (const slot of order) {
-        if (!revealed[slot]) {
-          revealed[slot] = true;
-          emit('cardRevealed', { index: slotToCard[slot], skipped: true });
+      for (const s of order) {
+        if (!revealed[s]) {
+          revealed[s] = true;
+          emit('cardRevealed', { index: slotToCard[s], skipped: true });
         }
       }
       if (!allRevealedSent) {

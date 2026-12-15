@@ -13,7 +13,7 @@
  */
 import { mulberry32, hashStr } from './rng';
 import { LAYOUT } from './ceremony';
-import { FONT_STACK, star4, roundRect, spacedText, measureSpaced } from './draw';
+import { FONT_STACK, IPA_FONT_STACK, star4, roundRect, spacedText, measureSpaced } from './draw';
 import { bakePackSprites, PACK_SCHEME } from './packMaterial';
 import type { PackScheme } from './packMaterial';
 import type { Tier } from './ceremony';
@@ -512,8 +512,17 @@ function buildFace(factory: CanvasFactory, spec: FaceSpec, s: number): any {
   g.fillText(spec.word, 24, 260);
 
   g.fillStyle = 'rgba(60,60,78,.42)';
-  g.font = `400 9px ${FONT_STACK}`;
+  g.font = `400 9px ${IPA_FONT_STACK}`;
   g.fillText(spec.phonetic, 24, 275);
+
+  // 词性：跟在音标后面，3D 卡面要求「单词 / 音标 / 词性 / 中文释义 / 稀有度」都印在正面上
+  if (spec.pos) {
+    // 宽度必须按音标字体量，否则回退字体不同会让词性压到音标上
+    const pw = g.measureText(spec.phonetic).width;
+    g.font = `600 9.5px ${FONT_STACK}`;
+    g.fillStyle = pal.ink;
+    g.fillText(spec.pos, 30 + pw, 275);
+  }
 
   g.fillStyle = 'rgba(36,36,50,.80)';
   fitFont(g, spec.zh, W - 48, 11.5, 400);

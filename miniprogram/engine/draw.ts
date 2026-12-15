@@ -11,6 +11,17 @@ export interface Rect {
 
 export const FONT_STACK = '"PingFang SC","Noto Sans CJK SC","HarmonyOS Sans SC",sans-serif';
 
+/**
+ * 音标专用字体链。
+ *
+ * IPA 的重音符（ˈ ˌ）、央元音（ə ɜ ʌ ɒ）、齿间音（θ ð）、龈后音（ʃ ʒ）在中文字体里
+ * 常常缺字，直接跟着 FONT_STACK 走会渲染成 tofu 方块。这里把带完整 IPA 覆盖的西文字体
+ * 放在最前：DejaVu Sans（Linux/离屏）→ Noto Sans（Android 系统字体）→ PingFang SC（iOS）。
+ * 浏览器/小程序 Canvas 会逐字形回退，前面的字体缺哪个字形就往后找。
+ */
+export const IPA_FONT_STACK =
+  '"DejaVu Sans","Noto Sans","Noto Sans CJK SC","PingFang SC","HarmonyOS Sans SC",sans-serif';
+
 export function hexToRgba(hex: string, alpha: number): string {
   const h = hex.replace('#', '');
   const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;

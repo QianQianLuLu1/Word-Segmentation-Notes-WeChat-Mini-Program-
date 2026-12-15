@@ -295,6 +295,37 @@ function px(x: number, y: number): number {
   return x - (x / PACK_W) * rightInset(y);
 }
 
+/**
+ * 对外暴露的轮廓采样（y 向下、左上角为原点）。
+ * 3D 实体、撕口拆分、正面裁剪都必须用同一条轮廓，否则会出现透明描边或鬼影。
+ */
+export function packSilhouette(n: number): number[] {
+  const seg = Math.max(3, Math.round(n / 4));
+  const pts: number[] = [];
+  const w = PACK_W;
+  const rt = topWave(1);
+  const rb = bottomWave(1);
+  for (let i = 0; i < seg; i += 1) {
+    const t = i / seg;
+    const y = topWave(t);
+    pts.push(px(t * w, y), y);
+  }
+  for (let i = 0; i < seg; i += 1) {
+    const y = rt + (rb - rt) * (i / seg);
+    pts.push(px(w, y), y);
+  }
+  for (let i = 0; i < seg; i += 1) {
+    const t = 1 - i / seg;
+    const y = bottomWave(t);
+    pts.push(px(t * w, y), y);
+  }
+  for (let i = 0; i < seg; i += 1) {
+    const y = rb + (rt - rb) * (i / seg);
+    pts.push(0, y);
+  }
+  return pts;
+}
+
 function packPath(g: any): void {
   const w = PACK_W;
   const h = PACK_H;
