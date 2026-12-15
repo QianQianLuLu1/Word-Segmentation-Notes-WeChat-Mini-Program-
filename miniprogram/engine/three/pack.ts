@@ -182,11 +182,14 @@ export interface PackDrawOpts {
   dx: number;
   dy: number;
   dz: number;
+  /** 统一缩放（片尾 3D 定格卡包用；主演出保持 1） */
+  scale?: number;
 }
 
 /** 画卡包，返回包心的相机深度（供深度排序） */
 export function drawPack3D(ctx: any, view: CameraView, li: LightRig, rd: PackRender, opts: PackDrawOpts): number {
-  mat4FromEuler(rd.mBase, opts.dx, opts.dy, opts.dz, 0, opts.tiltY, opts.tiltX, 1, 1, 1);
+  const sc = opts.scale === undefined ? 1 : opts.scale;
+  mat4FromEuler(rd.mBase, opts.dx, opts.dy, opts.dz, 0, opts.tiltY, opts.tiltX, sc, sc, sc);
   const m = rd.mBase;
   const hz = rd.t / 2;
   const shape = rd.shape;

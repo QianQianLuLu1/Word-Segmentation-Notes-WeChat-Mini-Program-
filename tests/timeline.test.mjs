@@ -17,8 +17,8 @@ import {
   paintOrderOf,
   singleTotal,
   stagesFor,
+  flipYawAt,
 } from '../miniprogram/engine/ceremony.ts';
-import { flipState } from '../miniprogram/engine/flip.ts';
 import { QualityGuard, pickInitialTier, tierName } from '../miniprogram/engine/quality.ts';
 import { CutGesture } from '../miniprogram/engine/gesture.ts';
 import { outCubic, clamp01 } from '../miniprogram/engine/easing.ts';
@@ -180,11 +180,10 @@ ok('skipToEnd 补齐所有阶段且只触发一次 onEnd', () => {
   assert.equal(ends, 1);
 });
 
-ok('flipState：中点最窄、亮度最低、换面', () => {
-  assert.equal(flipState(0).side, 'back');
-  assert.ok(Math.abs(flipState(0.5).scaleX - 0.04) < 1e-9);
-  assert.equal(flipState(0.6).side, 'front');
-  assert.ok(flipState(0.5).shade < 0.7);
+ok('翻转：3D yaw 整圈（0 → π → 2π），旧 scaleX 挤压模块已删除', () => {
+  assert.equal(flipYawAt(0), 0);
+  assert.ok(Math.abs(flipYawAt(0.5) - Math.PI) < 1e-9);
+  assert.ok(Math.abs(flipYawAt(1) - Math.PI * 2) < 1e-9);
 });
 
 ok('画质：iOS/未知 → L1，benchmark≥30 → L0，<15 → L2', () => {

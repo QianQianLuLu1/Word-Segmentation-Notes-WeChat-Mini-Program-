@@ -1,6 +1,9 @@
-/** Canvas 2D 绘制基元：路径、星形、精灵贴图与无精灵时的兜底画法。
- *  不依赖任何图片文件；所有材质要么是程序化离屏精灵（art.ts），要么是这里的矢量兜底。 */
-import type { FaceSpec } from './art';
+/** Canvas 2D 绘图基元：路径、星形与文字排版。
+ *
+ *  本文件只服务于「离屏材质烘焙」（art.ts / packMaterial.ts）与少量 3D 光栅基元
+ *  （particles3d 的星形、scene 的纹理投影）。这里不包含任何可直接上屏的
+ *  卡包 / 卡牌 / 卡背精灵画法 —— 拆卡画面只走 engine/three 的 3D 光栅路径
+ *  （tools/check-3d-only.mjs 会拦住重新引入的 2D 兜底）。 */
 
 export interface Rect {
   x: number;
@@ -47,12 +50,6 @@ export function roundRect(ctx: any, r: Rect, radius: number): void {
   ctx.closePath();
 }
 
-export function fillRound(ctx: any, r: Rect, radius: number, fill: string | any): void {
-  roundRect(ctx, r, radius);
-  ctx.fillStyle = fill;
-  ctx.fill();
-}
-
 /** 四角星（拆词记的母题），inner 为内半径比例 */
 export function star4(ctx: any, cx: number, cy: number, R: number, inner: number, rot: number): void {
   const k = inner === undefined ? 0.24 : inner;
@@ -68,16 +65,6 @@ export function star4(ctx: any, cx: number, cy: number, R: number, inner: number
   ctx.closePath();
 }
 
-export function fitFont(ctx: any, text: string, maxWidth: number, start: number, weight: number): number {
-  let size = start;
-  do {
-    ctx.font = `${weight} ${size}px ${FONT_STACK}`;
-    if (ctx.measureText(text).width <= maxWidth) break;
-    size -= 1;
-  } while (size > 7);
-  return size;
-}
-
 export function measureSpaced(ctx: any, text: string, spacing: number): number {
   let w = 0;
   for (const ch of text) w += ctx.measureText(ch).width + spacing;
@@ -91,76 +78,4 @@ export function spacedText(ctx: any, text: string, x: number, y: number, spacing
     cx += ctx.measureText(ch).width + spacing;
   }
   return cx - spacing;
-}
-
-/** 画一张预烘精灵；缺失时静默跳过（低端机或测试环境） */
-export function drawSprite(ctx: any, sprite: any, x: number, y: number, w: number, h: number, alpha = 1): void {
-  if (!sprite || !(sprite.width > 0)) return;
-  const prev = ctx.globalAlpha;
-  ctx.globalAlpha = prev * alpha;
-  ctx.drawImage(sprite, x, y, w, h);
-  ctx.globalAlpha = prev;
-}
-
-/* ------------------------------------------------------------------ *
- * 无离屏精灵时的矢量兜底（测试 / 极低端机）。比例与精灵版一致，只是没有纹理细节。
- * ------------------------------------------------------------------ */
-
-export function drawPackFallback(ctx: any, r: Rect, label: string, tearP: number): void {
-  const grad = ctx.createLinearGradient(r.x, r.y, r.x + r.w, r.y + r.h);
-  grad.addColorStop(0, '#3d51f6');
-  grad.addColorStop(0.55, '#2034dc');
-  grad.addColorStop(1, '#1826b6');
-  fillRound(ctx, r, 8, grad);
-
-  ctx.save();
-  roundRect(ctx, r, 8);
-  ctx.clip();
-  ctx.fillStyle = 'rgba(90,108,255,.9)';
-  ctx.fillRect(r.x, r.y, r.w, r.h * 0.12);
-  ctx.fillStyle = '#ffffff';
-  ctx.font = `700 ${Math.round(r.w * 0.08)}px ${FONT_STACK}`;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'top';
-  ctx.fillText('拆词记', r.x + r.w * 0.08, r.y + r.h * 0.035);
-  ctx.fillStyle = 'rgba(255,255,255,.6)';
-  ctx.font = `500 ${Math.round(r.w * 0.03)}px ${FONT_STACK}`;
-  ctx.fillText(label, r.x + r.w * 0.08, r.y + r.h * 0.09);
-  ctx.strokeStyle = 'rgba(247,249,255,.9)';
-  ctx.lineWidth = Math.max(1.5, r.w * 0.012);
-  ctx.beginPath();
-  ctx.moveTo(r.x, r.y + r.h * 0.11);
-  ctx.lineTo(r.x + r.w * (1 - tearP), r.y + r.h * 0.11);
-  ctx.stroke();
-  ctx.restore();
-}
-
-export function drawCardFaceFallback(ctx: any, r: Rect, face: FaceSpec, accent: string, head: string): void {
-  fillRound(ctx, r, r.w * 0.065, head);
-  ctx.fillStyle = 'rgba(255,255,255,.92)';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#14141d';
-  fitFont(ctx, face.word, r.w * 0.82, r.w * 0.14, 700);
-  ctx.fillText(face.word, r.x + r.w / 2, r.y + r.h * 0.62);
-  ctx.fillStyle = accent;
-  ctx.font = `600 ${Math.round(r.w * 0.055)}px ${FONT_STACK}`;
-  ctx.fillText(face.rarity, r.x + r.w / 2, r.y + r.h * 0.78);
-  ctx.strokeStyle = 'rgba(255,255,255,.85)';
-  ctx.lineWidth = Math.max(1, r.w * 0.012);
-  roundRect(ctx, r, r.w * 0.065);
-  ctx.stroke();
-}
-
-export function drawCardBackFallback(ctx: any, r: Rect): void {
-  const grad = ctx.createLinearGradient(r.x, r.y, r.x + r.w, r.y + r.h);
-  grad.addColorStop(0, '#5a6fff');
-  grad.addColorStop(1, '#1d2cc4');
-  fillRound(ctx, r, r.w * 0.065, grad);
-  ctx.strokeStyle = 'rgba(255,255,255,.8)';
-  ctx.lineWidth = Math.max(1, r.w * 0.012);
-  star4(ctx, r.x + r.w / 2, r.y + r.h * 0.46, r.w * 0.22, 0.24, 0);
-  ctx.stroke();
-  roundRect(ctx, { x: r.x + 1, y: r.y + 1, w: r.w - 2, h: r.h - 2 }, r.w * 0.06);
-  ctx.stroke();
 }

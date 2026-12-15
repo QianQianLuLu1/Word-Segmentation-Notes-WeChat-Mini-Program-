@@ -96,24 +96,3 @@ export function addShadowBounds(bb: BBox, layers: number, pad: number): void {
     if (y + pad > bb.y1) bb.y1 = y + pad;
   }
 }
-
-/** 接触 AO：物体「脚下」的小暗斑，贴地时更明显 */
-export function drawContactAO(
-  ctx: any,
-  view: CameraView,
-  sprite: any,
-  x: number,
-  y: number,
-  z: number,
-  radiusW: number,
-  alpha: number,
-): void {
-  if (!sprite || alpha <= 0.004) return;
-  if (!project(view, x, y, z, pj)) return;
-  const s = (radiusW * view.focal) / pj.z;
-  if (s < 2) return;
-  const prev = ctx.globalAlpha;
-  ctx.globalAlpha = prev * alpha;
-  ctx.drawImage(sprite, pj.x - s / 2, pj.y - s * 0.28, s, s * 0.56);
-  ctx.globalAlpha = prev;
-}

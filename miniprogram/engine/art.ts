@@ -46,7 +46,6 @@ export interface Art {
   glowWhite: any;
   glowGold: any;
   glowBlue: any;
-  shadow: any;
 }
 
 interface Palette {
@@ -723,11 +722,6 @@ export function buildArt(
         [0, 'rgba(150,180,255,.7)'],
         [0.4, 'rgba(90,130,255,.22)'],
         [1, 'rgba(90,130,255,0)'],
-      ]),
-      shadow: radialSprite(factory, 128, [
-        [0, 'rgba(44,32,66,.45)'],
-        [0.4, 'rgba(44,32,66,.2)'],
-        [1, 'rgba(44,32,66,0)'],
       ]),
     };
   } catch (e) {

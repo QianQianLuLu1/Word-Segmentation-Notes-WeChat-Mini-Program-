@@ -51,7 +51,8 @@ export async function playPackOpening(opts: PlayPackOpeningOptions): Promise<Pac
     tier: opts.tier,
   });
 
-  // 离屏精灵工厂：真机用 wx.createOffscreenCanvas；不可用时自动退回矢量兜底
+  // 离屏材质工厂：真机用 wx.createOffscreenCanvas；不可用时返回 null，
+  // 3D 管线会用几何纯色面兜底（不再有 2D 矢量精灵兜底）。
   const createCanvas = (w: number, h: number): any => {
     try {
       const api = typeof wx !== 'undefined' ? (wx as any) : null;

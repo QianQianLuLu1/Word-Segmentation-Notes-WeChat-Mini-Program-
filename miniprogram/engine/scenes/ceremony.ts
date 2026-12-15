@@ -48,13 +48,13 @@ import type { CardRender } from '../three/card';
 import { createFx3D, emitFx3D } from '../three/particles3d';
 import type { Fx3D } from '../three/particles3d';
 import { DrawList } from '../three/drawlist';
-import { projectShadowQuad, fillShadowQuad, addShadowBounds, drawContactAO } from '../three/shadow';
+import { projectShadowQuad, fillShadowQuad, addShadowBounds } from '../three/shadow';
 import type { BBox } from '../three/shadow';
 import { fitFor, screenToDesignX, screenToDesignY } from '../three/screen';
 import type { Fit } from '../three/screen';
-import { mat4, mat4FromEuler, mat4Multiply, mat4Point } from '../three/math3d';
+import { mat4, mat4FromEuler } from '../three/math3d';
 import type { Mat4 } from '../three/math3d';
-import { FONT_STACK, drawSprite, hexToRgba, roundRect, spacedText, star4 } from '../draw';
+import { FONT_STACK, hexToRgba, roundRect, spacedText, star4 } from '../draw';
 import { mulberry32 } from '../rng';
 import { CutGesture } from '../gesture';
 import type { Scene, SceneOptions, StageEventType } from '../events';
@@ -682,10 +682,26 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     }
 
     const pf = Math.sin(((t - cue.end.a) / 1000) * 1.2) * 8;
+    // 片尾定格卡包：直接用 3D 实体渲染，不再贴 2D 卡包精灵 / 椭圆阴影贴图
     const pw = 250;
     const phh = (pw * LAYOUT.spriteH) / LAYOUT.spriteW;
-    if (art && art.shadow) ctx.drawImage(art.shadow, DESIGN.w / 2 - pw * 0.8, 300 + phh + pf, pw * 1.6, 90);
-    if (art && art.pack) ctx.drawImage(art.pack, DESIGN.w / 2 - pw / 2, 300 + pf, pw, phh);
+    if (packR) {
+      drawPack3D(ctx, view, lights, packR, {
+        tex: art ? art.pack : null,
+        tearP: 0,
+        peelP: 0,
+        alpha: 1,
+        maxN: 4,
+        groups: 6,
+        cavity: false,
+        tiltY: -0.18,
+        tiltX: 0.05,
+        dx: 0,
+        dy: worldY(300 + phh / 2) - pf,
+        dz: 0,
+        scale: pw / LAYOUT.packW,
+      });
+    }
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffffff';
@@ -778,8 +794,6 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     }
   }
 
-  let glowOn = false;
-
   /** 阴影缓冲：1/3 分辨率画四边形，放大回屏时边缘自然变柔（比多层同心填充更省） */
   const SHADOW_K = 4;
   let shadowBuf: any = null;
@@ -855,9 +869,6 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
         );
       }
     }
-    if (glowOn) {
-      drawContactAO(ctx, view, art ? art.shadow : null, 0, LAYOUT.groundY + 2, 0, LAYOUT.cardW * LAYOUT.heroScale * 1.1, 0.18 * budget.bloom);
-    }
   }
 
   function render(t: number, idle: boolean, budget: FxBudget): void {
@@ -891,7 +902,7 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     ctx.translate(W / 2, H / 2);
     ctx.scale(cover, cover);
     if (bgFull) ctx.drawImage(bgFull, -DESIGN.w / 2, -DESIGN.h / 2);
-    else drawSprite(ctx, art ? art.bg : null, -DESIGN.w / 2, -DESIGN.h / 2, DESIGN.w, DESIGN.h);
+    else if (art && art.bg) ctx.drawImage(art.bg, -DESIGN.w / 2, -DESIGN.h / 2, DESIGN.w, DESIGN.h);
     ctx.restore();
 
     // 片尾淡入过半后就不再画 3D 场景（被蓝底整屏覆盖，省一次全屏重绘）
@@ -899,7 +910,6 @@ export function createCeremonyScene(opts: SceneOptions, mode: SceneMode): Scene 
     ensureGeom();
     updatePackState(t);
     updateSlots(t);
-    glowOn = t > cue.freeze && endMix < 1;
 
     ctx.save();
     ctx.translate(fit.ox, fit.oy);

@@ -3,15 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "拆词记 · 微信小程序（完全离线，Canvas 2D 演出）",
+  "description": "拆词记 · 微信小程序（完全离线，Canvas 2D 软件 3D 拆卡演出）",
   "scripts": {
     "build:data": "node scripts/build-data.mjs",
     "typecheck": "tsc -p tsconfig.typecheck.json",
-    "test": "node tests/gacha.test.mjs && node tests/timeline.test.mjs && node tests/study.test.mjs && node tests/data.test.mjs && node tests/practice.test.mjs && node tests/dictation.test.mjs && node tests/audio.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/seed.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/resources.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/storage.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/three3d.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/engine.smoke.mjs",
+    "test": "node tests/gacha.test.mjs && node tests/timeline.test.mjs && node tests/study.test.mjs && node tests/data.test.mjs && node tests/practice.test.mjs && node tests/dictation.test.mjs && node tests/audio.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/seed.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/resources.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/storage.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/three3d.test.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/engine.smoke.mjs && node --experimental-loader ./tests/ts-loader.mjs tests/3d-only.test.mjs",
     "check:size": "node tools/check-size.mjs",
     "check:syntax": "node tools/check-syntax.mjs",
     "check:project": "node tools/check-project.mjs",
-    "verify": "npm run build:data && npm run typecheck && npm run check:syntax && npm run check:project && npm test && npm run check:size"
+    "check:3d": "node tools/check-3d-only.mjs",
+    "verify": "npm run build:data && npm run typecheck && npm run check:syntax && npm run check:project && npm run check:3d && npm test && npm run check:size"
   },
   "devDependencies": {
     "miniprogram-api-typings": "4.0.7",
